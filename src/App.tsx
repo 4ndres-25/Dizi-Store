@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useState } from 'react'
 import Home from './pages/Home/Home'
 import ProductoSeleccionado from './pages/ProductoSelecionado/Index'
 import Favoritos from './pages/Favoritos/Index'
@@ -9,8 +10,9 @@ import SobreNosotros from './pages/SobreNosotros/Index'
 import ScrollToTop from './components/Scroll/Index'
 import LayoutConHeader from './components/LayoutConHeader/Index'
 import './App.css'
-import { useState } from 'react'
 import type {Vestido} from "./types/Vestidos"
+
+const Admin = lazy(() => import('./pages/Admin/Index'))
 
 
 function App() {
@@ -34,6 +36,14 @@ function App() {
         <Route path='/sobre-nosotros' element={<SobreNosotros/>}></Route>
         <Route path='/terminos-y-condiciones' element={<TerminosCondiciones/>}></Route>
         <Route path='/contacto' element={<Contacto/>}></Route>
+        <Route
+          path='/admin/*'
+          element={
+            <Suspense fallback={null}>
+              <Admin/>
+            </Suspense>
+          }
+        ></Route>
       </Routes>
     </BrowserRouter>
       
