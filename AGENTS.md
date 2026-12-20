@@ -1,0 +1,300 @@
+# AGENTS.md — Dizi Store
+
+Guía para agentes de IA que trabajen en este repositorio. Leer esto antes de explorar o modificar el proyecto. Mantenerlo actualizado cuando cambien tecnologías, comandos, estructura o variables de entorno.
+
+## 1. Qué es el proyecto
+
+**Dizi Store** es un catálogo online estático de ropa y accesorios (vestidos, conjuntos, tops) dirigido a Bolivia. Es una SPA de React + TypeScript + Vite.
+
+- **No** tiene backend, API, base de datos, carrito de compras ni pasarela de pago.
+- Las ventas/consultas se hacen por **WhatsApp** (`https://wa.me/59172234794`) y redes sociales.
+- Los precios están en bolivianos (`BOB`).
+- Todo el catálogo vive en un JSON local (`src/data/vestidos.json`).
+- El sitio está desplegado como SPA estática: el enlace de producto que genera el código apunta a `https://dizistore.pages.dev` (Cloudflare Pages). También existe `vercel.json` con rewrite SPA para Vercel.
+- **La web pública sigue siendo 100 % estática** (sin backend ni secretos). Además existe un **panel de administración local** en `/admin` que solo vive mientras corre `npm run dev` (middleware del servidor de desarrollo de Vite): permite crear/editar/eliminar productos, dictar campos por voz, subir imágenes a Cloudflare R2 y guardar `src/data/vestidos.json` con un solo botón. En producción `/admin` no tiene servidor detrás; ver sección 7.1.
+
+## 2. Tecnologías y versiones
+
+Runtime local conocido: **Node v22.24.0**, **npm 10.9.9**, lockfile **v3**. No usar yarn/pnpm/bun (hay `package-lock.json` de npm).
+
+Requisitos de engine: Vite 7 exige `node ^20.19.0 || >=22.12.0`; `react-router-dom` exige `node >=20.0.0`.
+
+Dependencias directas (rango en `package.json` → versión instalada real en `node_modules` / `package-lock.json`):
+
+| Paquete | package.json | Instalada |
+|---|---|---|
+| `react` | `^19.2.0` | `19.2.3` |
+| `react-dom` | `^19.2.0` | `19.2.3` |
+| `react-icons` | `^5.5.0` | `5.5.0` |
+| `react-router-dom` | `^7.12.0` | `7.12.0` |
+| `react-zoom-pan-pinch` | `^3.7.0` | `3.7.0` |
+| `vite` | `^7.2.4` | `7.3.1` |
+| `@vitejs/plugin-react` | `^5.1.1` | `5.1.2` |
+| `typescript` | `~5.9.3` | `5.9.3` |
+| `eslint` | `^9.39.1` | `9.39.2` |
+| `@eslint/js` | `^9.39.1` | `9.39.2` |
+| `typescript-eslint` | `^8.46.4` | `8.53.0` |
+| `eslint-plugin-react-hooks` | `^7.0.1` | `7.0.1` |
+| `eslint-plugin-react-refresh` | `^0.4.24` | `0.4.26` |
+| `globals` | `^16.5.0` | `16.5.0` |
+| `@types/node` | `^24.10.1` | `24.10.7` |
+| `@types/react` | `^19.2.5` | `19.2.8` |
+| `@types/react-dom` | `^19.2.3` | `19.2.3` |
+| `aws4fetch` (devDependency) | `^1.0.20` | `1.0.20` |
+
+Notas de configuración:
+
+- **Vite**: `@vitejs/plugin-react` + plugin local `adminPlugin()` (`admin/adminPlugin.ts`). `server.allowedHosts: true`. Sin alias de paths ni proxy.
+- **TypeScript**: `strict: true`, `target: ES2022`, `module: ESNext`, `moduleResolution: bundler`, `jsx: react-jsx`, `verbatimModuleSyntax: true`, `erasableSyntaxOnly: true`, `noEmit: true`. En `tsconfig.app.json` `noUnusedLocals`/`noUnusedParameters` están en `false`. `tsconfig.node.json` cubre `vite.config.ts` (y por import `admin/adminPlugin.ts`), target ES2023, types node, noUnused en true.
+- **ESLint**: flat config (`eslint.config.js`), ignora `dist`, extiende `js.recommended`, `tseslint.recommended`, `react-hooks` flat recommended y `react-refresh` vite. `admin/**/*.ts` y `vite.config.ts` usan `globals.node`.
+- **Estilos**: CSS Modules por componente/página (`*.module.css`) + `src/index.css` global. Sin Tailwind, sin librería de UI. El panel admin usa `src/pages/Admin/Admin.module.css`.
+- **Fuentes**: `Poppins` (importada en `src/index.css`) y `Zalando Sans Expanded` (link en `index.html`).
+- **Analytics**: script de Plausible en `index.html`.
+- **Sin tests**: no hay framework ni script de test.
+- **Sin backend desplegado**: la web pública no tiene API ni `fetch`; el único código de red es el panel admin local (`src/pages/Admin/api.ts` → `/api/admin/*`), servido por el middleware de `vite` en desarrollo. La subida a R2 se firma en el servidor local con `aws4fetch` (SigV4).
+
+## 3. Estructura de carpetas
+
+```text
+Dizi_Store/
+├─ admin/
+│  └─ adminPlugin.ts                # middleware local de Vite: auth, sesión, catálogo y subida R2
+├─ scripts/
+│  └─ hash-password.mjs             # genera ADMIN_PASSWORD_HASH (scrypt)
+├─ public/
+│  └─ dizi.png                      # favicon (/dizi.png)
+├─ src/
+│  ├─ main.tsx                      # entry point (StrictMode + createRoot)
+│  ├─ App.tsx                       # BrowserRouter, rutas y estado global de búsqueda
+│  ├─ App.css                       # vacío (importado por App.tsx)
+│  ├─ index.css                     # estilos globales + @import fuente Poppins
+│  ├─ assets/
+│  │  ├─ react.svg                  # sin uso
+│  │  └─ Images/
+│  │     ├─ dizi.jpg                # logo del Header
+│  │     ├─ daisy.png               # flor decorativa en Home
+│  │     ├─ bolsa-de-mano.png       # imagen de estado vacío en Favoritos
+│  │     └─ bolsaDeMano.png         # sin uso
+│  ├─ components/
+│  │  ├─ Header/                    # barra superior + buscador desktop/móvil + link Favoritos + Menu
+│  │  ├─ Menu/                      # drawer lateral de redes sociales
+│  │  ├─ Footer/                    # enlaces legales + redes sociales
+│  │  ├─ LayoutConHeader/           # Header + <Outlet /> para rutas internas
+│  │  ├─ TarjetaHome/               # tarjeta de producto con corazón de favoritos
+│  │  ├─ BotonSimple/               # botón de filtro de talla
+│  │  ├─ NotificacionFavoritos/     # toast "añadido/eliminado de favoritos"
+│  │  └─ Scroll/                    # ScrollToTop al cambiar de pathname
+│  ├─ pages/
+│  │  ├─ Home/Home.tsx              # catálogo: búsqueda, filtro talla, paginación, favoritos
+│  │  ├─ ProductoSelecionado/       # detalle /producto/:slug (¡carpeta con typo "Selecionado"!)
+│  │  ├─ Favoritos/                 # /favoritos
+│  │  ├─ Contacto/                  # /contacto
+│  │  ├─ SobreNosotros/             # /sobre-nosotros
+│  │  ├─ PoliticaPrivacidad/        # /politica-de-privacidad
+│  │  ├─ TerminosCondiciones/       # /terminos-y-condiciones
+│  │  └─ Admin/                     # /admin: panel local (Index, ProductForm, ListField, VoiceButton,
+│  │                                #   api.ts, draftUtils.ts, spanishNumber.ts, useVoiceInput.ts, types.ts, CSS module)
+│  ├─ data/
+│  │  └─ vestidos.json              # catálogo completo (218 productos)
+│  └─ types/
+│     └─ Vestidos.ts                # interface Vestido
+├─ index.html                       # título "dizi-store", favicon, fuentes, Plausible
+├─ opencode.json                    # permisos de OpenCode (deniega .env, .pem, .key)
+├─ .env.example                     # plantilla documentada (sin secretos reales)
+├─ .env                             # LOCAL Y SECRETO — PROHIBIDO LEERLO (ignorado por git)
+├─ package.json / package-lock.json # npm, lockfile v3
+├─ vite.config.ts                   # plugin react + allowedHosts
+├─ vercel.json                      # rewrite /(.*) -> /index.html (fallback SPA)
+├─ tsconfig.json / tsconfig.app.json / tsconfig.node.json
+├─ eslint.config.js
+├─ public/                          # solo favicon
+└─ README.md                        # plantilla genérica de Vite (no describe el proyecto)
+```
+
+## 4. Rutas y funcionamiento
+
+| Ruta | Página | Layout |
+|---|---|---|
+| `/` | `Home` | Dentro de `LayoutConHeader` (Header visible) |
+| `/producto/:slug` | `ProductoSelecionado` | Dentro de `LayoutConHeader` |
+| `/favoritos` | `Favoritos` | Dentro de `LayoutConHeader` (el Header la enlaza como `/Favoritos`; RR7 matchea sin distinguir mayúsculas) |
+| `/politica-de-privacidad` | `PoliticaPrivacidad` | Standalone (sin Header/Footer propios) |
+| `/terminos-y-condiciones` | `TerminosCondiciones` | Standalone |
+| `/sobre-nosotros` | `SobreNosotros` | Standalone |
+| `/contacto` | `Contacto` | Standalone |
+| `/admin` (y `/admin/*`) | `Admin` (lazy chunk) | Standalone, solo en desarrollo local; login propio |
+
+Comportamiento clave:
+
+- **Home**:
+  - `ITEMS_POR_PAGINA = 16`.
+  - Query params: `search`, `page`, `reset`. `page` arranca en 1; `reset=true` limpia `reset`/`page`, resetea la talla y hace scroll arriba.
+  - La búsqueda hace split por espacios en keywords y puntúa cada vestido según cuántos **tags** contienen cada keyword (orden descendente por coincidencias). **Solo busca en `tags`**, no en `name` ni `descripcion`.
+  - Filtro por talla con botones fijos: `Todas las tallas`, `XXS`, `XS`, `S`, `M`, `L`, `XL`, `XXL`. (El JSON también tiene `1XL` y `2XL`, pero no aparecen como botones de filtro).
+  - Favoritos: se leen/escriben en `localStorage` con clave **`"Favoritos"`**, valor JSON `number[]` de IDs.
+- **ProductoSelecionado**:
+  - Busca el vestido por `slug` en `vestidos.json`. Si no existe, muestra campos vacíos.
+  - Galería con imagen principal, miniaturas y modal con zoom/pan (`react-zoom-pan-pinch`).
+  - Botón de WhatsApp con mensaje prellenado que incluye nombre y `https://dizistore.pages.dev/producto/{slug}`.
+  - Productos relacionados: mismo dataset excluyendo el actual, ordenados por cantidad de `tags` compartidos.
+- **Favoritos**: muestra las tarjetas cuyos IDs están en `localStorage["Favoritos"]`; si está vacío, muestra imagen `bolsa-de-mano.png`.
+- **Footer**: enlaces a las 4 páginas legales/informativas + WhatsApp, TikTok (`@dizistore.bol`) y Facebook.
+
+## 5. Cómo instalar, correr, compilar y probar
+
+Desde la raíz del repo (PowerShell en Windows):
+
+```bash
+# Instalar dependencias (reproducible, usa package-lock.json)
+npm ci
+# o, si se están cambiando dependencias:
+npm install
+
+# Desarrollo con HMR (Vite, por defecto http://localhost:5173)
+npm run dev
+
+# Build de producción: typecheck (tsc -b) + bundle Vite -> dist/
+npm run build
+
+# Servir el build localmente
+npm run preview
+
+# Lint
+npm run lint
+
+# Generar ADMIN_PASSWORD_HASH para .env (pide la contraseña de forma oculta; mínimo 8 caracteres)
+npm run admin:hash-password
+```
+
+Para usar el panel admin: copia `.env.example` a `.env` (si aún no existe), completa `ADMIN_USER`, `ADMIN_PASSWORD_HASH` y las variables `R2_*`, ejecuta `npm run dev` y abre `http://localhost:5173/admin`. No hace falta configurar nada para que la web pública funcione; el panel solo se activa con `npm run dev`. Tras pulsar **Publicar cambios**, los cambios están en `src/data/vestidos.json` (y las imágenes ya en R2), pero para producción hay que hacer commit/push y redeploy.
+
+Estado actual de verificación (línea base, ya existía antes de cambios de agentes):
+
+- `npm run build`: **PASA** correctamente.
+- `npm run lint`: **FALLA** con **44 errores y 1 warning** preexistentes (archivos nuevos del panel admin no añaden errores). Principales causas: `{}` en tipos/params dispara `@typescript-eslint/no-empty-object-type` y `no-empty-pattern`; imports/variables sin usar (`Header`, `datosDesdeHeader`, etc.); `prefer-const` y `no-explicit-any` en `Header/Index.tsx`; `react-hooks/set-state-in-effect` en `Header`, `Home` y `ProductoSelecionado`; warning de `exhaustive-deps` en `Header`. No asumir que el lint está limpio; al terminar una tarea comparar contra esta base y no hacer limpiezas masivas no solicitadas.
+- **No hay tests automatizados** (`npm test` no existe). Verificación manual: `npm run build` + revisar en navegador las rutas afectadas (Home, búsqueda, paginación, tallas, favoritos, detalle con zoom y WhatsApp). Para el panel admin se probaron con servidor Vite temporal: login correcto/incorrecto, GET catálogo, PUT con catálogo sin cambios y con un producto extra, logout (401 posterior), bloqueo de `/.env` (404) y `/admin` sirviendo la SPA.
+
+## 6. Catálogo: `src/data/vestidos.json` y tipo `Vestido`
+
+Es un array de objetos con esta forma (ver `src/types/Vestidos.ts`):
+
+```ts
+interface Vestido {
+  id: number;
+  name: string;
+  category: string;
+  largo_del_producto: string;
+  descripcion: string;
+  color: string;
+  tono: string;
+  tipo_tela: string;
+  tallas: string[];
+  estado: string;          // "Disponible" | "Agotado"
+  price: number;           // BOB
+  currency: string;        // "BOB"
+  tags: string[];
+  image: string[];         // URLs absolutas; image[0] = miniatura de tarjeta
+  stock: number;
+  materiales: string[];
+  mangas: string;
+  corte: string;
+  slug: string;            // usado en /producto/:slug y en el link de WhatsApp
+}
+```
+
+Datos actuales: **218 productos**, **478 URLs de imagen** (301 en `https://cdn.dizi-store.com/...`, 177 en `https://i.imgur.com/...`). IDs entre 3 y 283 (no contiguos). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`.
+
+Reglas al editar/agregar productos:
+
+- JSON válido; cada objeto debe cumplir la interfaz `Vestido`.
+- `id` único. `slug` nuevo único, aunque el catálogo original ya traía **4 slugs duplicados** (2 apariciones cada uno): el panel y el servidor permiten conservar esos duplicados heredados sin tocarlos, pero rechazan introducir slugs duplicados nuevos. No "arregles" esos slugs en masa sin pedirlo (rompería URLs públicas existentes).
+- `image` no debe estar vacío y todas las URLs deben ser absolutas (`https://...`); `image[0]` se usa en tarjetas.
+- `tags` en minúsculas y con sinónimos relevantes: de ahí salen la búsqueda y los relacionados. Si agregas un producto que debe aparecer en búsquedas, agrega los términos a `tags`.
+- `estado` debe ser `"Disponible"` o `"Agotado"` (la vista de detalle muestra DISPONIBLE/AGOTADO según `estado === "Disponible"`).
+- `currency`: `"BOB"`, `price` numérico.
+- El filtro de tallas de Home solo muestra `XXS`–`XXL`; si se necesita filtrar `1XL`/`2XL` habría que tocar `Home.tsx`.
+
+## 7. Imágenes y Cloudflare R2 (respuesta importante)
+
+- Las imágenes del catálogo son **URLs públicas absolutas** guardadas en `vestidos.json`, mayormente bajo el dominio `https://cdn.dizi-store.com/` (probablemente bucket R2 público con dominio personalizado) y algunas de `https://i.imgur.com/`.
+- Se renderizan directamente con `<img src={...}>` (en `TarjetaHome` y `ProductoSelecionado`, entre otros). El navegador hace un **GET anónimo** al dominio público.
+- **No se necesita ninguna clave secreta para pedir las imágenes y la web pública no envía ninguna**: el sitio renderiza URLs públicas con `<img src>`; no hay URLs firmadas ni headers `Authorization` en el navegador. Las variables de entorno no se exponen al bundle (sin prefijo `VITE_`).
+- **Subida desde el panel admin local**: el navegador envía el archivo a `POST /api/admin/upload` (solo loopback + sesión autenticada); el middleware de Vite (`admin/adminPlugin.ts`) firma un `PUT` a `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com/<R2_BUCKET>/<clave>` con `aws4fetch` usando `R2_ACCESS_KEY_ID`/`R2_SECRET_ACCESS_KEY` que solo existen en el proceso Node local. El navegador nunca ve esas credenciales. Luego devuelve la URL pública `${R2_PUBLIC_URL}/${clave}` y esa URL se guarda en `image[]` de `vestidos.json`. Acepta JPG/PNG/WEBP/GIF hasta 20 MB y valida el magic number del archivo.
+- **Nunca** poner credenciales de R2 (Access Key ID / Secret Access Key) en el frontend, en `VITE_*`, en `vestidos.json` ni en `.env.example`. La única forma segura de subir sin backend desplegado es este servidor local; si algún día se necesita subir desde la web pública desplegada, haría falta un backend/Worker que guarde los secretos del lado servidor.
+- Para que las imágenes sigan cargando, el bucket/dominio `cdn.dizi-store.com` debe permanecer con lectura pública. Si se hace privado, `<img src>` dejará de funcionar (haría falta firmar URLs desde servidor).
+
+### 7.1 Panel de administración local (`/admin`)
+
+Cómo funciona:
+
+- **Dónde vive**: UI en `src/pages/Admin/` (cargada con `React.lazy` en `src/App.tsx`), API y lógica de servidor en `admin/adminPlugin.ts` (plugin de Vite activo solo con `apply: 'serve'`, es decir, `npm run dev`). El build estático (`npm run preview`/producción) no incluye el middleware; en producción `/admin` muestra un aviso de que solo funciona en local.
+- **Configuración en `.env`** (ver `.env.example`; NUNCA leer `.env` desde el agente):
+  - `ADMIN_USER` y una de estas dos opciones:
+    - `ADMIN_PASSWORD`: contraseña en claro (mínimo 8 caracteres). Es la opción cómoda; `.env` no se versiona y solo la lee el servidor local.
+    - `ADMIN_PASSWORD_HASH`: `scrypt$<salt>$<hash>` generado con `npm run admin:hash-password` (recomendada; el generador acepta cualquier contraseña de 8+ caracteres).
+    - Si existen ambas, el servidor usa `ADMIN_PASSWORD_HASH`.
+  - `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_URL` (ej. `https://cdn.dizi-store.com`), `R2_PREFIX` opcional (vacío = raíz del bucket).
+  - Las variables NO llevan prefijo `VITE_` a propósito; `adminPlugin.ts` las lee en Node con `loadEnv(mode, root, '')` + `process.env`.
+- **Seguridad**:
+  - Solo acepta peticiones desde loopback (`127.0.0.1`/`::1`); si se accede por IP de red, responde 403.
+  - Login con usuario y contraseña; la contraseña se verifica en el servidor (scrypt si hay `ADMIN_PASSWORD_HASH`, o comparación en tiempo constante si se usa `ADMIN_PASSWORD`), límite de 5 intentos fallidos por IP cada 15 min (429 con `Retry-After`).
+  - Sesión en memoria del proceso Vite (se pierde al reiniciar el servidor), token aleatorio de 32 bytes en cookie `dizi_admin_session` con `HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=28800` (8 h). Logout borra la sesión y la cookie.
+  - Las peticiones no-GET exigen `Origin` del mismo host (protección CSRF adicional a SameSite).
+  - El middleware bloquea antes que nada cualquier ruta que contenga `.env`, `.env.*` (salvo `.env.example`), `.git`, `*.pem`, `*.key` (404), complementando los `server.fs.deny` de Vite.
+  - Sesiones y rate-limit viven en memoria: suficiente para uso local de un solo administrador; reiniciar `npm run dev` cierra sesiones.
+- **Endpoints** (`/api/admin/*`, JSON):
+  - `GET /session` → `{ authenticated, configured }` (público, sin sesión).
+  - `POST /login` `{ username, password }`; `POST /logout`.
+  - `GET /catalog` → `{ products }` (requiere sesión).
+  - `PUT /catalog` `{ products }` (requiere sesión): valida todo (campos, tipos, `id` único, `estado` permitido, `tallas`/`tags`/`image` no vacíos, URLs http(s), slugs duplicados heredados permitidos) y escribe `src/data/vestidos.json` de forma atómica (archivo temporal + rename).
+  - `POST /upload` (requiere sesión): cuerpo binario de la imagen con `Content-Type` JPG/PNG/WEBP/GIF; devuelve `{ url, key }`.
+- **Flujo de trabajo en la UI**:
+  - Lista lateral con búsqueda por nombre/ID/slug/categoría/tags y botón **Nuevo**. Se pueden crear/editar varios productos en cola (borradores en memoria; no persisten al recargar: hay aviso `beforeunload` si hay cambios sin publicar). Botón **Descartar** recarga el catálogo guardado.
+  - Formulario de producto con todos los campos de `Vestido`. Cada campo de texto/número/lista tiene botón de micrófono (dictado por voz con Web Speech API, `es-ES`, Chrome/Edge; requiere permiso de micrófono y conexión al servicio del navegador). El dictado **añade** texto al final del campo. Los números aceptan palabras en español ("doscientos treinta" → 230) en `spanishNumber.ts`; estado acepta "disponible"/"agotado"; listas (`tallas`, `tags`, `materiales`) se separan por coma/punto y coma/salto de línea y se normalizan (tallas mayúsculas sin duplicados, tags minúsculas sin duplicados, materiales conservan capitalización). El slug se autogenera del nombre en productos nuevos mientras no se edite a mano (botón de varita para regenerarlo).
+  - Imágenes: por selector de archivos o arrastrar y soltar (quedan "pendientes R2" con vista previa local), o por URL pública. La primera imagen es la portada; se puede mover cualquier imagen a portada o quitarla.
+  - **Guardar en cola y crear otro** valida el borrador actual y añade uno nuevo. **Publicar cambios** (un solo botón) valida todos los productos, sube secuencialmente todas las imágenes pendientes a R2, convierte el borrador a `Vestido[]`, hace `PUT /catalog`, recarga el catálogo guardado y muestra el resultado. Si falla una subida, se detiene y conserva lo ya subido como URLs y lo pendiente como pendiente para reintentar. Las imágenes originales existentes se conservan como URLs sin volver a subirse.
+  - Tras publicar en local, la tienda en `npm run dev` ya usa el JSON nuevo; para producción queda hacer commit/push del repo (y desplegar) porque las imágenes ya están en R2.
+
+## 8. Reglas clave (no romper)
+
+1. **NUNCA leer `.env`** ni intentar acceder a su contenido por shell, `grep`, Node, scripts, ni saltar los permisos. `opencode.json` bloquea su lectura/edición. Tratar `.env` como secreto local inexistente para el agente. `.env.example` es la única plantilla válida y no contiene secretos reales.
+2. **Nunca exponer secretos en el cliente** ni en archivos versionados. No commitear `.env` (ya está en `.gitignore`). No usar variables `VITE_` para credenciales privadas.
+3. **No romper `npm run build`** (incluye `tsc -b` estricto). Verificar el build después de cambios de código o datos.
+4. **No romper el contrato de datos**: `vestidos.json` debe seguir cumpliendo `Vestido`; `id` único; `slug` único para productos nuevos (los 4 slugs duplicados heredados se toleran sin crear duplicados nuevos); `image[0]` como portada; términos de búsqueda en `tags`.
+5. **No renombrar sin actualizar imports** carpetas/archivos existentes, en particular el typo `src/pages/ProductoSelecionado/Index.tsx` (la carpeta dice "Selecionado" y el CSS dice "Seleccionado"). Mantener el patrón `Index.tsx` + `*.module.css` en componentes/páginas.
+6. **Idioma y negocio**: interfaz y textos en español; catálogo informativo sin pagos ni checkout; número de WhatsApp `+591 72234794` (`wa.me/59172234794`); precios en BOB; no inventar pasarelas de pago ni backend sin que lo pidan.
+7. **Compatibilidad de favoritos**: mantener la clave de `localStorage` `"Favoritos"` con un array JSON de IDs numéricos.
+8. **Estilos**: seguir con CSS Modules y variables/clases existentes; los estilos de cada componente/página viven en su `*.module.css`; fuente global Poppins, títulos Zalando Sans Expanded, color dorado `#C9A24D`; enfoque mobile-first (varios breakpoints en `@media (min-width: 1020px)`). No introducir Tailwind ni otra librería de estilos sin pedirlo.
+9. **SPA**: cualquier hosting debe redirigir todas las rutas a `/index.html` (como `vercel.json`) para que `/producto/:slug` funcione al recargar. No eliminar `vercel.json`.
+10. **Dependencias**: usar npm y mantener `package-lock.json` sincronizado. No actualizar versiones mayores ni mezclar gestores sin probar `npm run build` (combinación actual: React 19, React Router 7, Vite 7, TS 5.9).
+11. **Lint**: es aceptable que el lint siga con la línea base de 44 errores/1 warning mientras no se pida limpiarla; no introducir errores nuevos ni hacer refactors masivos no relacionados.
+12. **Analytics**: el script de Plausible en `index.html` es de producción; no quitarlo salvo que lo pidan.
+13. **Imports de tipos**: por `verbatimModuleSyntax`, usar `import type { Vestido } from ...` para tipos.
+14. **Panel admin**: no meter credenciales R2 en código del cliente ni en `VITE_*`; no quitar las comprobaciones de loopback, sesión, Origin, rate-limit ni el bloqueo de `.env` en `admin/adminPlugin.ts`. No hacer que `/admin` dependa de secretos para la web pública: el bundle público debe seguir funcionando sin `.env`. Los borradores del panel viven solo en memoria del navegador; no prometer persistencia entre recargas sin implementarla.
+15. **Voz**: el dictado usa la Web Speech API nativa (`SpeechRecognition`/`webkitSpeechRecognition`) sin dependencias; solo funciona en navegadores compatibles (Chrome/Edge) con micrófono y red. Si se añaden campos nuevos al producto, añadir su botón de voz y actualizar `DraftFields`/`toVestido`/validaciones en `src/pages/Admin/` y `admin/adminPlugin.ts`.
+
+## 9. Convenciones y rarezas conocidas
+
+- Componentes de función con hooks; exports default; archivos `Index.tsx` dentro de cada carpeta de componente/página (excepto `Home/Home.tsx`). Imports relativos (no hay alias).
+- Estado local con `useState`/`useMemo`; sin Redux/Zustand/Context. Favoritos vía `localStorage`.
+- Iconos siempre desde `react-icons` (`fa`, `fa6`, `io`, `io5`, `gi`, `md`, `im`).
+- `App.tsx` conserva estado global de búsqueda (`dataFiltered`, `noEncontro`, `searchClicked`) y props (`changeData`, `datosDesdeHeader`) que en gran parte son legado sin uso; `Header/Index.tsx` tiene variables muertas. Es código existente: no eliminarlo sin pedirlo.
+- `index.html` tiene `lang="en"` aunque el contenido es en español.
+- El texto de `PoliticaPrivacidad` menciona Google AdSense y Cloudflare Analytics, mientras que el script realmente cargado en `index.html` es Plausible. No asumir que uno corrige al otro sin pedirlo.
+- Hay typos visibles en UI ("Favorios" en la notificación de favoritos, "Politica" sin tilde); no son requisitos, son deuda existente.
+
+## 10. Permisos de OpenCode (`opencode.json`)
+
+- `opencode.json` define `permission.read` y `permission.edit`: allow general y **deny** para `*.env`, `*.env.*`, `.env`, `.env.*`, `*.pem`, `*.key`; `bash: "ask"`.
+- Se agregó una excepción explícita (`"*.env.example": "allow"`, `".env.example": "allow"`) al final de `read` y `edit` para poder crear/editar la plantilla `.env.example` sin abrir la puerta a `.env` ni a otros `.env.*`.
+- **Nunca debilitar** las reglas que bloquean `.env`, `*.env`, `.env.*` (excepto `.env.example`), `*.pem` o `*.key`. Si se edita `opencode.json`, mantener JSON válido y esas protecciones.
+
+## 11. Checklist al terminar una tarea
+
+- [ ] `npm run build` pasa sin errores.
+- [ ] Si se tocó UI/datos, verificar manualmente las rutas afectadas (`npm run dev`): Home, búsqueda/paginación/tallas, detalle y WhatsApp, favoritos.
+- [ ] Si se agregó/editió un producto: JSON válido, tipo `Vestido` respetado, `id` único, `slug` único (salvo duplicados heredados), imágenes absolutas y `tags` completos.
+- [ ] Si se tocó el panel admin: `npm run build` pasa, `npx eslint admin scripts src/pages/Admin src/App.tsx` sin errores, y probar con `npm run dev` login, edición/creación en cola, dictado y publicación (sin dejar `vestidos.json` de prueba).
+- [ ] No se leyó `.env` ni se filtraron secretos; `.env` sigue ignorado por git.
+- [ ] Si cambió stack, comandos, estructura o variables de entorno, actualizar este `AGENTS.md`.
+- [ ] Al reportar, indicar qué comandos se ejecutaron y su resultado (recordar que `npm run lint` ya falla en la línea base).
