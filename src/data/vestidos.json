@@ -8717,35 +8717,5 @@
     "mangas": "Manga larga",
     "corte": "Recto",
     "slug": "Vestido-corto-negro-de-glitter-con-manga-larga-y-cierre"
-  },
-  {
-    "id": 284,
-    "name": "Vestido Prueba",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido de prueba Verde",
-    "color": "Verde",
-    "tono": "Botella",
-    "tipo_tela": "Satín",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 213,
-    "currency": "BOB",
-    "tags": [
-      "verde",
-      "largo"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/7acc1910-fd2b-44e2-bf72-58dc44680f34.jpg"
-    ],
-    "stock": 1,
-    "materiales": [
-      "lentejuela"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "vestido-prueba"
   }
 ]
