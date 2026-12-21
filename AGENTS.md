@@ -97,7 +97,7 @@ Dizi_Store/
 │  │  └─ Admin/                     # /admin: panel local (Index, ProductForm, ListField, VoiceButton,
 │  │                                #   api.ts, draftUtils.ts, dictation.ts, listParsing.ts, useVoiceInput.ts, types.ts, CSS module)
 │  ├─ data/
-│  │  └─ vestidos.json              # catálogo completo (218 productos)
+│  │  └─ vestidos.json              # catálogo completo (257 productos)
 │  └─ types/
 │     └─ Vestidos.ts                # interface Vestido
 ├─ index.html                       # título "dizi-store", favicon, fuentes, Plausible
@@ -204,7 +204,7 @@ interface Vestido {
 }
 ```
 
-Datos actuales: **218 productos**, **478 URLs de imagen**, todas en `https://cdn.dizi-store.com/...` (445 únicas); **0 en Imgur** (las 177 referencias que había se migraron a R2 el 21-dic-2026). IDs entre 3 y 283 (no contiguos). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`.
+Datos actuales: **257 productos**, **551 URLs de imagen**, todas en `https://cdn.dizi-store.com/...` (475 únicas); **0 en Imgur** (última migración a R2: 21-dic-2026, 156 referencias / 146 imágenes únicas). IDs entre 3 y 323 (no contiguos). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`.
 
 Reglas al editar/agregar productos:
 
@@ -218,9 +218,9 @@ Reglas al editar/agregar productos:
 
 ## 7. Imágenes y Cloudflare R2 (respuesta importante)
 
-- Las imágenes del catálogo son **URLs públicas absolutas** guardadas en `vestidos.json`, **todas** bajo el dominio `https://cdn.dizi-store.com/` (bucket R2 público con dominio personalizado). Ya no se usa Imgur ni ningún host externo: las 177 referencias de `i.imgur.com` se migraron a R2 el 21-dic-2026 en la raíz del bucket, conservando el id original como nombre (p. ej. `https://cdn.dizi-store.com/q7bzkyD.png`, con extensión real `.png` o `.jpg`).
+- Las imágenes del catálogo son **URLs públicas absolutas** guardadas en `vestidos.json`, **todas** bajo el dominio `https://cdn.dizi-store.com/` (bucket R2 público con dominio personalizado). Ya no se usa Imgur ni ningún host externo: las referencias de `i.imgur.com` se migraron a R2 en la raíz del bucket, conservando el id original como nombre de archivo (p. ej. `https://cdn.dizi-store.com/q7bzkyD.png`, con extensión real `.png` o `.jpg`).
 - Se renderizan directamente con `<img src={...}>` (en `TarjetaHome` y `ProductoSelecionado`, entre otros). El navegador hace un **GET anónimo** al dominio público.
-- **Anti-hotlink del CDN**: `cdn.dizi-store.com` responde **403** a peticiones sin un `Referer` permitido (comprobado: `Referer: https://dizistore.pages.dev/` da 200; sin `Referer` o con `Referer: http://localhost:5173/` da 403). Los navegadores lo envían solos al cargar `<img src>` desde la web pública; cualquier verificación o script HTTP contra el CDN debe mandar ese `Referer` (además de cabeceras de navegador).
+- **Anti-hotlink del CDN (regla WAF)**: `cdn.dizi-store.com` responde **403** a peticiones sin un `Referer` permitido. Comprobado: `Referer: https://dizistore.pages.dev/`, `http://localhost:5173/` y `http://127.0.0.1:5173/` dan **200**; sin `Referer` o con `https://example.com/` da **403**. Los navegadores envían el Referer solos al cargar `<img src>` desde la web pública o el dev local; cualquier verificación o script HTTP contra el CDN debe mandar un `Referer` permitido (y cabeceras de navegador).
 - **No se necesita ninguna clave secreta para pedir las imágenes y la web pública no envía ninguna**: el sitio renderiza URLs públicas con `<img src>`; no hay URLs firmadas ni headers `Authorization` en el navegador. Las variables de entorno no se exponen al bundle (sin prefijo `VITE_`).
 - **Subida desde el panel admin local**: el navegador envía el archivo a `POST /api/admin/upload` (solo loopback + sesión autenticada); el middleware de Vite (`admin/adminPlugin.ts`) firma un `PUT` a `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com/<R2_BUCKET>/<clave>` con `aws4fetch` usando `R2_ACCESS_KEY_ID`/`R2_SECRET_ACCESS_KEY` que solo existen en el proceso Node local. El navegador nunca ve esas credenciales. Luego devuelve la URL pública `${R2_PUBLIC_URL}/${clave}` y esa URL se guarda en `image[]` de `vestidos.json`. Acepta JPG/PNG/WEBP/GIF hasta 20 MB y valida el magic number del archivo.
 - **Nunca** poner credenciales de R2 (Access Key ID / Secret Access Key) en el frontend, en `VITE_*`, en `vestidos.json` ni en `.env.example`. La única forma segura de subir sin backend desplegado es este servidor local; si algún día se necesita subir desde la web pública desplegada, haría falta un backend/Worker que guarde los secretos del lado servidor.
