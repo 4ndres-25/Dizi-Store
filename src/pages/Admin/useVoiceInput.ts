@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { joinSpeech } from './dictation'
 
 interface SpeechAlternative {
   transcript: string
@@ -40,6 +41,10 @@ type SpeechRecognitionCtor = new () => SpeechRecognitionLike
 
 let activeStop: { token: object; stop: () => void } | null = null
 
+// Limita los re-renderizados del campo mientras llegan resultados provisionales.
+const LIVE_THROTTLE_MS = 130
+const RESTART_DELAY_MS = 200
+
 function getSpeechCtor(): SpeechRecognitionCtor | null {
   if (typeof window === 'undefined') return null
   const candidate = window as unknown as {
@@ -67,6 +72,7 @@ type VoiceCallbacks = {
   /**
    * Se llama en cada resultado del dictado, también con texto provisional:
    * `finalText` es lo ya confirmado y `interimText` lo que se está reconociendo.
+   * Las actualizaciones se limitan para no saturar la interfaz en equipos lentos.
    */
   onLive?: (finalText: string, interimText: string) => void
   /** Se llama al terminar/Detener el dictado con el texto final confirmado. */
@@ -82,34 +88,18 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
   // entre renderizados mientras el dictado sigue activo).
   const callbacksRef = useRef(callbacks)
   const tokenRef = useRef<object>({})
-  const finishRef = useRef<(() => void) | null>(null)
+  const finalizeRef = useRef<(() => void) | null>(null)
+  const abortRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     callbacksRef.current = callbacks
   })
 
   const stop = useCallback(() => {
-    const recognition = recognitionRef.current
-    if (!recognition) {
-      finishRef.current = null
-      setListening(false)
-      return
-    }
-
-    const finish = finishRef.current
-    finishRef.current = null
-    recognitionRef.current = null
-    recognition.onresult = null
-    recognition.onerror = null
-    recognition.onend = null
-    try {
-      recognition.stop()
-    } catch {
-      // El reconocimiento ya estaba detenido.
-    }
-    if (activeStop?.token === tokenRef.current) activeStop = null
-    setListening(false)
-    finish?.()
+    const finalize = finalizeRef.current
+    finalizeRef.current = null
+    abortRef.current = null
+    finalize?.()
   }, [])
 
   const start = useCallback(() => {
@@ -123,88 +113,214 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
 
     activeStop?.stop()
 
-    const recognition = new Ctor()
-    recognition.lang = callbacksRef.current.lang ?? 'es-ES'
-    recognition.continuous = true
-    recognition.interimResults = true
-    recognition.maxAlternatives = 1
-
-    recognitionRef.current = recognition
-    activeStop = { token: tokenRef.current, stop }
-
-    // Web Speech va acumulando resultados; guardamos los finales por índice y
-    // juntamos los provisionales para mostrarlos en vivo mientras se habla.
-    const finalParts: string[] = []
-    let lastFinalText = ''
+    let active = true
     let finished = false
+    let committedFinal = ''
+    let sessionFinalParts: string[] = []
+    let lastInterimText = ''
+    let noSpeechNotified = false
+    let liveTimer: ReturnType<typeof setTimeout> | null = null
+    let restartTimer: ReturnType<typeof setTimeout> | null = null
+    let pendingLive: { finalText: string; interimText: string } | null = null
+    let currentRecognition: SpeechRecognitionLike | null = null
 
-    const finish = () => {
+    const clearLiveTimer = () => {
+      if (liveTimer !== null) {
+        clearTimeout(liveTimer)
+        liveTimer = null
+      }
+      pendingLive = null
+    }
+
+    const clearRestartTimer = () => {
+      if (restartTimer !== null) {
+        clearTimeout(restartTimer)
+        restartTimer = null
+      }
+    }
+
+    const confirmedText = () => {
+      const sessionFinal = sessionFinalParts.filter(Boolean).join(' ')
+      return [committedFinal, sessionFinal].filter(Boolean).join(' ')
+    }
+
+    const scheduleLive = (finalText: string, interimText: string) => {
+      if (!active) return
+      pendingLive = { finalText, interimText }
+      if (liveTimer !== null) return
+      liveTimer = setTimeout(() => {
+        liveTimer = null
+        const payload = pendingLive
+        pendingLive = null
+        if (!payload || !active) return
+        callbacksRef.current.onLive?.(payload.finalText, payload.interimText)
+      }, LIVE_THROTTLE_MS)
+    }
+
+    const detach = (recognition: SpeechRecognitionLike) => {
+      recognition.onresult = null
+      recognition.onerror = null
+      recognition.onend = null
+    }
+
+    const clearGlobalSession = (recognition: SpeechRecognitionLike | null) => {
+      if (recognition && recognitionRef.current === recognition) recognitionRef.current = null
+      if (activeStop?.token === tokenRef.current) activeStop = null
+    }
+
+    const finalize = () => {
       if (finished) return
       finished = true
-      callbacksRef.current.onFinish?.(lastFinalText)
-    }
-    finishRef.current = finish
-
-    recognition.onresult = (event) => {
-      const interimParts: string[] = []
-      for (let i = 0; i < event.results.length; i += 1) {
-        const result = event.results[i]
-        if (!result) continue
-        const clean = (result[0]?.transcript ?? '').trim()
-        if (!clean) continue
-        if (result.isFinal) finalParts[i] = clean
-        else interimParts.push(clean)
+      active = false
+      clearLiveTimer()
+      clearRestartTimer()
+      const recognition = currentRecognition
+      currentRecognition = null
+      if (recognition) {
+        detach(recognition)
+        try {
+          recognition.stop()
+        } catch {
+          // El reconocimiento ya estaba detenido.
+        }
       }
-      lastFinalText = finalParts.filter(Boolean).join(' ')
-      callbacksRef.current.onLive?.(lastFinalText, interimParts.join(' '))
-    }
-
-    recognition.onerror = (event) => {
-      if (event.error === 'aborted') return
-      callbacksRef.current.onError?.(
-        ERROR_MESSAGES[event.error] ?? `Error de dictado: ${event.error}.`,
-      )
-    }
-
-    recognition.onend = () => {
-      if (recognitionRef.current !== recognition) return
-      recognitionRef.current = null
-      finishRef.current = null
-      if (activeStop?.token === tokenRef.current) activeStop = null
+      clearGlobalSession(recognition)
+      finalizeRef.current = null
+      abortRef.current = null
+      const finalText = joinSpeech(confirmedText(), lastInterimText)
+      lastInterimText = ''
       setListening(false)
-      finish()
+      callbacksRef.current.onFinish?.(finalText)
     }
+
+    const abort = () => {
+      if (finished) return
+      finished = true
+      active = false
+      clearLiveTimer()
+      clearRestartTimer()
+      const recognition = currentRecognition
+      currentRecognition = null
+      if (recognition) {
+        detach(recognition)
+        try {
+          recognition.abort()
+        } catch {
+          // Sin acción.
+        }
+      }
+      clearGlobalSession(recognition)
+      finalizeRef.current = null
+      abortRef.current = null
+    }
+
+    const startSegment = () => {
+      if (!active) return
+      const recognition = new Ctor()
+      currentRecognition = recognition
+      recognitionRef.current = recognition
+      recognition.lang = callbacksRef.current.lang ?? 'es-ES'
+      recognition.continuous = true
+      recognition.interimResults = true
+      recognition.maxAlternatives = 1
+
+      sessionFinalParts = []
+
+      recognition.onresult = (event) => {
+        if (!active || currentRecognition !== recognition) return
+        const interimParts: string[] = []
+        for (let i = 0; i < event.results.length; i += 1) {
+          const result = event.results[i]
+          if (!result) continue
+          const clean = (result[0]?.transcript ?? '').trim()
+          if (!clean) continue
+          noSpeechNotified = false
+          if (result.isFinal) sessionFinalParts[i] = clean
+          else interimParts.push(clean)
+        }
+        lastInterimText = interimParts.join(' ')
+        scheduleLive(confirmedText(), lastInterimText)
+      }
+
+      recognition.onerror = (event) => {
+        if (!active || currentRecognition !== recognition) return
+        if (event.error === 'aborted') {
+          finalize()
+          return
+        }
+        if (event.error === 'no-speech') {
+          if (!noSpeechNotified) {
+            noSpeechNotified = true
+            callbacksRef.current.onError?.(
+              ERROR_MESSAGES[event.error] ?? `Error de dictado: ${event.error}.`,
+            )
+          }
+          return
+        }
+        callbacksRef.current.onError?.(
+          ERROR_MESSAGES[event.error] ?? `Error de dictado: ${event.error}.`,
+        )
+        finalize()
+      }
+
+      recognition.onend = () => {
+        if (currentRecognition !== recognition) return
+        currentRecognition = null
+        if (recognitionRef.current === recognition) recognitionRef.current = null
+        if (!active) return
+        // Conservamos lo confirmado y lo provisional pendiente antes de reiniciar.
+        const flushed = joinSpeech(confirmedText(), lastInterimText)
+        committedFinal = flushed
+        lastInterimText = ''
+        sessionFinalParts = []
+        if (flushed) scheduleLive(flushed, '')
+        clearRestartTimer()
+        restartTimer = setTimeout(() => {
+          restartTimer = null
+          if (!active) return
+          try {
+            startSegment()
+          } catch {
+            callbacksRef.current.onError?.('No se pudo reiniciar el micrófono. Inténtalo de nuevo.')
+            finalize()
+          }
+        }, RESTART_DELAY_MS)
+      }
+
+      try {
+        recognition.start()
+      } catch (error) {
+        if (currentRecognition === recognition) currentRecognition = null
+        if (recognitionRef.current === recognition) recognitionRef.current = null
+        detach(recognition)
+        throw error
+      }
+    }
+
+    finalizeRef.current = finalize
+    abortRef.current = abort
+    activeStop = { token: tokenRef.current, stop }
 
     try {
-      recognition.start()
+      startSegment()
       callbacksRef.current.onStart?.()
       setListening(true)
     } catch {
-      recognitionRef.current = null
-      finishRef.current = null
-      if (activeStop?.token === tokenRef.current) activeStop = null
+      active = false
+      finished = true
+      currentRecognition = null
+      clearGlobalSession(null)
+      finalizeRef.current = null
+      abortRef.current = null
       callbacksRef.current.onError?.('No se pudo iniciar el micrófono. Inténtalo de nuevo.')
     }
   }, [stop])
 
   useEffect(() => {
-    const token = tokenRef.current
     return () => {
-      const recognition = recognitionRef.current
-      finishRef.current = null
-      if (!recognition) return
-      recognitionRef.current = null
-      recognition.onresult = null
-      recognition.onerror = null
-      recognition.onend = null
-      try {
-        recognition.abort()
-      } catch {
-        // Sin acción.
-      }
-      if (activeStop?.token === token) activeStop = null
+      abortRef.current?.()
     }
-  }, [stop])
+  }, [])
 
   return { supported: isVoiceSupported(), listening, start, stop }
 }

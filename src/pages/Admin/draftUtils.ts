@@ -231,8 +231,6 @@ export function buildSuggestions(products: Vestido[]): ProductSuggestions {
     cortes: uniqueSorted(products.map((p) => p.corte)),
     colores: uniqueSorted(products.map((p) => p.color)),
     tonos: uniqueSorted(products.map((p) => p.tono)),
-    tagVocabulary: uniqueSorted(products.flatMap((p) => p.tags)),
-    materialVocabulary: uniqueSorted(products.flatMap((p) => p.materiales)),
   }
 }
 
