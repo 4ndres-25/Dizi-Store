@@ -1,6 +1,14 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import styles from './Admin.module.css'
 import VoiceButton from './VoiceButton'
+import { joinSpeech } from './dictation'
+import {
+  appendSpokenValue,
+  formatItems,
+  splitCommaText,
+  splitWordsText,
+} from './listParsing'
+import type { ListMode } from './listParsing'
 
 type Props = {
   label: string
@@ -11,24 +19,9 @@ type Props = {
   normalize?: (values: string[]) => string[]
   onError?: (message: string) => void
   inputId?: string
-}
-
-function splitListText(text: string): string[] {
-  return text
-    .split(/[,;\n]+/)
-    .map((item) => item.trim())
-    .filter(Boolean)
-}
-
-function appendSpokenValue(base: string, transcript: string): string {
-  const spoken = transcript
-    .replace(/\bpunto y coma\b/gi, ';')
-    .replace(/\bcoma\b/gi, ',')
-    .trim()
-  if (!spoken) return base
-  if (!base.trim()) return spoken
-  const needsSeparator = !/[,;\n]\s*$/.test(base)
-  return base + (needsSeparator ? ', ' : ' ') + spoken
+  mode?: ListMode
+  vocabulary?: string[]
+  enableVoice?: boolean
 }
 
 function ListField({
@@ -40,22 +33,37 @@ function ListField({
   normalize,
   onError,
   inputId,
+  mode = 'comma',
+  vocabulary = [],
+  enableVoice = false,
 }: Props) {
-  const [text, setText] = useState(() => value.join(', '))
+  const [text, setText] = useState(() => formatItems(value, mode))
+  const baseTextRef = useRef('')
 
   const commit = (nextText: string) => {
     setText(nextText)
-    const parsed = splitListText(nextText)
+    const mergedVocabulary = mode === 'words' ? [...vocabulary, ...value] : vocabulary
+    const parsed =
+      mode === 'comma' ? splitCommaText(nextText) : splitWordsText(nextText, mergedVocabulary)
     onChange(normalize ? normalize(parsed) : parsed)
   }
 
-  const handleTranscript = (transcript: string) => {
-    commit(appendSpokenValue(text, transcript))
+  const handleVoiceStart = () => {
+    baseTextRef.current = text
+  }
+
+  const handleVoiceLive = (finalText: string, interimText: string) => {
+    const speech = joinSpeech(finalText, interimText)
+    commit(appendSpokenValue(baseTextRef.current, speech, mode))
+  }
+
+  const handleVoiceFinish = (finalText: string) => {
+    commit(appendSpokenValue(baseTextRef.current, finalText, mode))
   }
 
   const removeItem = (index: number) => {
     const next = value.filter((_, itemIndex) => itemIndex !== index)
-    setText(next.join(', '))
+    setText(formatItems(next, mode))
     onChange(next)
   }
 
@@ -74,11 +82,15 @@ function ListField({
           placeholder={placeholder}
           autoComplete="off"
         />
-        <VoiceButton
-          onTranscript={handleTranscript}
-          onError={onError}
-          label={`Dictar ${label} por voz`}
-        />
+        {enableVoice && (
+          <VoiceButton
+            onStart={handleVoiceStart}
+            onLive={handleVoiceLive}
+            onFinish={handleVoiceFinish}
+            onError={onError}
+            label={`Dictar ${label} por voz`}
+          />
+        )}
       </div>
       {helper && <small className={styles.hint}>{helper}</small>}
       {value.length > 0 && (

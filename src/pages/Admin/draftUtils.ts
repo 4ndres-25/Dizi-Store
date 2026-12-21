@@ -231,7 +231,55 @@ export function buildSuggestions(products: Vestido[]): ProductSuggestions {
     cortes: uniqueSorted(products.map((p) => p.corte)),
     colores: uniqueSorted(products.map((p) => p.color)),
     tonos: uniqueSorted(products.map((p) => p.tono)),
+    tagVocabulary: uniqueSorted(products.flatMap((p) => p.tags)),
+    materialVocabulary: uniqueSorted(products.flatMap((p) => p.materiales)),
   }
+}
+
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
+/**
+ * Busca en todos los datos del producto (nombre, tags, ID, categoría, color,
+ * descripción, tallas, materiales, estado, precio, stock, slug, imágenes…).
+ * Ignora acentos y mayúsculas; si la consulta tiene varias palabras, todas
+ * deben aparecer en algún campo.
+ */
+export function draftMatchesQuery(draft: DraftProduct, query: string): boolean {
+  const terms = normalizeSearchText(query).split(/\s+/).filter(Boolean)
+  if (terms.length === 0) return true
+  const f = draft.fields
+  const imageText = draft.images
+    .map((image) => (image.kind === 'url' ? image.url : image.file.name))
+    .join(' ')
+  const haystack = normalizeSearchText(
+    [
+      f.id,
+      f.name,
+      f.category,
+      f.largo_del_producto,
+      f.descripcion,
+      f.color,
+      f.tono,
+      f.tipo_tela,
+      f.tallas.join(' '),
+      f.estado,
+      f.price,
+      f.currency,
+      f.tags.join(' '),
+      f.stock,
+      f.materiales.join(' '),
+      f.mangas,
+      f.corte,
+      f.slug,
+      imageText,
+    ].join(' '),
+  )
+  return terms.every((term) => haystack.includes(term))
 }
 
 export function firstImageSource(images: ImageItem[]): string | null {

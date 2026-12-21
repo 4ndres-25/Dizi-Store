@@ -5,12 +5,17 @@ import {
   FaCheckCircle,
   FaCloudUploadAlt,
   FaExclamationTriangle,
+  FaExchangeAlt,
+  FaEye,
+  FaEyeSlash,
   FaInfoCircle,
   FaLock,
   FaPlus,
   FaSearch,
   FaSignOutAlt,
   FaSyncAlt,
+  FaTimes,
+  FaTrash,
 } from 'react-icons/fa'
 import type { Vestido } from '../../types/Vestidos'
 import type {
@@ -35,8 +40,10 @@ import {
   collectDuplicateSlugs,
   createEmptyDraft,
   draftFromVestido,
+  draftMatchesQuery,
   firstImageSource,
   nextProductId,
+  normalizeEstado,
   revokePendingImages,
   toVestido,
   validateDraft,
@@ -55,6 +62,8 @@ const EMPTY_SUGGESTIONS: ProductSuggestions = {
   cortes: [],
   colores: [],
   tonos: [],
+  tagVocabulary: [],
+  materialVocabulary: [],
 }
 
 function AdminIndex() {
@@ -62,13 +71,17 @@ function AdminIndex() {
   const [configured, setConfigured] = useState(true)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loginLoading, setLoginLoading] = useState(false)
   const [loginError, setLoginError] = useState('')
 
   const [drafts, setDrafts] = useState<DraftProduct[]>([])
   const [suggestions, setSuggestions] = useState<ProductSuggestions>(EMPTY_SUGGESTIONS)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set())
+  const [bulkEstado, setBulkEstado] = useState('Disponible')
   const [search, setSearch] = useState('')
+  const [queueSearch, setQueueSearch] = useState('')
   const [loadingCatalog, setLoadingCatalog] = useState(false)
   const [hasChanges, setHasChanges] = useState(false)
   const [publishing, setPublishing] = useState(false)
@@ -78,6 +91,7 @@ function AdminIndex() {
   const draftsRef = useRef<DraftProduct[]>([])
   draftsRef.current = drafts
   const legacyDuplicateSlugsRef = useRef<Set<string>>(new Set())
+  const selectAllRef = useRef<HTMLInputElement>(null)
 
   const voiceSupported = isVoiceSupported()
 
@@ -85,10 +99,15 @@ function AdminIndex() {
     setNotice({ kind, message })
   }, [])
 
+  const clearSelection = useCallback(() => {
+    setSelectedKeys(new Set())
+  }, [])
+
   const expireSession = useCallback((message = 'Tu sesión expiró. Inicia sesión de nuevo.') => {
     revokePendingImages(draftsRef.current)
     setDrafts([])
     setSelectedKey(null)
+    setSelectedKeys(new Set())
     setHasChanges(false)
     setSuggestions(EMPTY_SUGGESTIONS)
     setAuthState('out')
@@ -108,6 +127,7 @@ function AdminIndex() {
         ? nextDrafts.find((draft) => Number(draft.fields.id) === selectId)?.key ?? null
         : null,
     )
+    setSelectedKeys(new Set())
     setHasChanges(false)
   }, [])
 
@@ -170,6 +190,7 @@ function AdminIndex() {
       const products = await fetchCatalog()
       applyCatalog(products)
       setPassword('')
+      setShowPassword(false)
       setAuthState('in')
       setNotice(null)
     } catch (error) {
@@ -189,10 +210,12 @@ function AdminIndex() {
     revokePendingImages(draftsRef.current)
     setDrafts([])
     setSelectedKey(null)
+    setSelectedKeys(new Set())
     setHasChanges(false)
     setSuggestions(EMPTY_SUGGESTIONS)
     setNotice(null)
     setPassword('')
+    setShowPassword(false)
     setLoginError('')
     setAuthState('out')
   }
@@ -245,7 +268,8 @@ function AdminIndex() {
     setHasChanges(true)
     setNotice({
       kind: 'info',
-      message: 'Producto en la cola. Puedes añadir el siguiente; al final pulsa "Publicar cambios".',
+      message:
+        'Producto en la cola. Puedes añadir el siguiente; el anterior queda en la lista "Nuevos en cola" de la derecha para volver a editarlo. Al final pulsa "Publicar cambios".',
     })
   }
 
@@ -260,9 +284,104 @@ function AdminIndex() {
     if (!window.confirm(message)) return
     revokePendingImages([draft])
     setDrafts((previous) => previous.filter((item) => item.key !== draft.key))
+    setSelectedKeys((previous) => {
+      const next = new Set(previous)
+      next.delete(draft.key)
+      return next
+    })
     setSelectedKey(null)
     setHasChanges(true)
     setNotice(null)
+  }
+
+  const toggleSelected = (key: string) => {
+    setSelectedKeys((previous) => {
+      const next = new Set(previous)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }
+
+  const toggleSelectAllVisible = () => {
+    const visibleKeys = filteredDrafts.map((draft) => draft.key)
+    const allSelected =
+      visibleKeys.length > 0 && visibleKeys.every((key) => selectedKeys.has(key))
+    setSelectedKeys((previous) => {
+      const next = new Set(previous)
+      if (allSelected) visibleKeys.forEach((key) => next.delete(key))
+      else visibleKeys.forEach((key) => next.add(key))
+      return next
+    })
+  }
+
+  const handleBulkDelete = () => {
+    const targets = draftsRef.current.filter((draft) => selectedKeys.has(draft.key))
+    if (targets.length === 0) return
+
+    const newDrafts = targets.filter((draft) => draft.originalId === null).length
+    const existing = targets.length - newDrafts
+    const details = [
+      existing > 0 ? `${existing} del catálogo se eliminarán al publicar.` : '',
+      newDrafts > 0 ? `${newDrafts} borrador(es) nuevos se quitarán de la cola.` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
+
+    if (
+      !window.confirm(
+        `¿Eliminar ${targets.length} producto(s) marcados?${details ? `\n\n${details}` : ''}`,
+      )
+    ) {
+      return
+    }
+
+    revokePendingImages(targets)
+    const keys = new Set(targets.map((draft) => draft.key))
+    setDrafts((previous) => previous.filter((draft) => !keys.has(draft.key)))
+    if (selectedKey && keys.has(selectedKey)) setSelectedKey(null)
+    clearSelection()
+    setHasChanges(true)
+    setNotice({
+      kind: 'info',
+      message: `${targets.length} producto(s) marcados para eliminar. Pulsa "Publicar cambios" para guardar el catálogo.`,
+    })
+  }
+
+  const handleBulkEstado = () => {
+    const targets = draftsRef.current.filter((draft) => selectedKeys.has(draft.key))
+    if (targets.length === 0) return
+
+    const changed = targets.filter(
+      (draft) => normalizeEstado(draft.fields.estado) !== bulkEstado,
+    ).length
+
+    if (changed === 0) {
+      setNotice({
+        kind: 'info',
+        message: `Los productos marcados ya están en estado "${bulkEstado}".`,
+      })
+      clearSelection()
+      return
+    }
+
+    setDrafts((previous) =>
+      previous.map((draft) =>
+        selectedKeys.has(draft.key)
+          ? {
+              ...draft,
+              fields: { ...draft.fields, estado: bulkEstado },
+              dirty: true,
+            }
+          : draft,
+      ),
+    )
+    setHasChanges(true)
+    clearSelection()
+    setNotice({
+      kind: 'success',
+      message: `${changed} producto(s) marcados como "${bulkEstado}". Pulsa "Publicar cambios" para guardar.`,
+    })
   }
 
   const handleDiscard = async () => {
@@ -421,20 +540,41 @@ function AdminIndex() {
     }
   }
 
-  const filteredDrafts = useMemo(() => {
-    const query = search.trim().toLowerCase()
-    if (!query) return drafts
-    return drafts.filter((draft) => {
-      const f = draft.fields
-      return [f.name, f.slug, f.id, f.category, f.tags.join(' ')].some((value) =>
-        value.toLowerCase().includes(query),
-      )
-    })
-  }, [drafts, search])
+  const filteredDrafts = useMemo(
+    () => drafts.filter((draft) => draftMatchesQuery(draft, search)),
+    [drafts, search],
+  )
+
+  const visibleKeys = useMemo(
+    () => filteredDrafts.map((draft) => draft.key),
+    [filteredDrafts],
+  )
+  const selectedVisibleCount = useMemo(
+    () => visibleKeys.filter((key) => selectedKeys.has(key)).length,
+    [visibleKeys, selectedKeys],
+  )
+  const allVisibleSelected =
+    visibleKeys.length > 0 && selectedVisibleCount === visibleKeys.length
+
+  useEffect(() => {
+    if (selectAllRef.current) {
+      selectAllRef.current.indeterminate =
+        selectedVisibleCount > 0 && selectedVisibleCount < visibleKeys.length
+    }
+  }, [selectedVisibleCount, visibleKeys.length])
 
   const selectedDraft = selectedKey
     ? drafts.find((draft) => draft.key === selectedKey) ?? null
     : null
+
+  const queuedDrafts = useMemo(
+    () => drafts.filter((draft) => draft.originalId === null),
+    [drafts],
+  )
+  const filteredQueuedDrafts = useMemo(
+    () => queuedDrafts.filter((draft) => draftMatchesQuery(draft, queueSearch)),
+    [queuedDrafts, queueSearch],
+  )
 
   const pendingImagesCount = drafts.reduce(
     (total, draft) => total + draft.images.filter((image) => image.kind === 'pending').length,
@@ -494,15 +634,32 @@ function AdminIndex() {
             <label htmlFor="admin-login-password" className={styles.label}>
               Contraseña
             </label>
-            <input
-              id="admin-login-password"
-              className={styles.input}
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoComplete="current-password"
-              required
-            />
+            <div className={styles.passwordWrap}>
+              <input
+                id="admin-login-password"
+                className={styles.input}
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                className={styles.passwordToggle}
+                onClick={() => setShowPassword((previous) => !previous)}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-pressed={showPassword}
+                disabled={loginLoading}
+              >
+                {showPassword ? (
+                  <FaEyeSlash aria-hidden="true" />
+                ) : (
+                  <FaEye aria-hidden="true" />
+                )}
+              </button>
+            </div>
 
             {loginError && (
               <p className={styles.loginError} role="alert">
@@ -520,8 +677,8 @@ function AdminIndex() {
           </form>
 
           <p className={styles.loginFoot}>
-            <FaLock aria-hidden="true" /> La contraseña se verifica en el servidor local con scrypt. Las
-            claves de R2 nunca llegan al navegador.
+            <FaLock aria-hidden="true" /> La contraseña se verifica en el servidor local. Las claves de
+            R2 nunca llegan al navegador.
           </p>
           <a href="/" className={styles.backLink}>
             ← Volver a la tienda
@@ -546,7 +703,7 @@ function AdminIndex() {
           <div>
             <h1 className={styles.topbarTitle}>Panel de administración</h1>
             <p className={styles.topbarSubtitle}>
-              Catálogo local · {drafts.length} producto(s)
+              Catálogo local · {drafts.length} producto(s) · {queuedDrafts.length} en cola
               {hasChanges ? ' · cambios sin publicar' : ''}
             </p>
           </div>
@@ -618,7 +775,7 @@ function AdminIndex() {
           <FaInfoCircle aria-hidden="true" />
           <div>
             El dictado por voz no está disponible en este navegador. Usa Chrome o Edge para los
-            micrófonos; el resto del panel funciona igual.
+            micrófonos de Descripción, Tags y Materiales; el resto del panel funciona igual.
           </div>
         </div>
       )}
@@ -633,8 +790,8 @@ function AdminIndex() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar por nombre, ID, tag…"
-                aria-label="Buscar producto en el catálogo"
+                placeholder="Buscar por nombre, tag, color, ID…"
+                aria-label="Buscar producto en el catálogo por cualquiera de sus datos"
               />
             </div>
             <button
@@ -648,6 +805,64 @@ function AdminIndex() {
             </button>
           </div>
 
+          <div className={styles.selectAllRow}>
+            <label className={styles.selectAllLabel}>
+              <input
+                ref={selectAllRef}
+                type="checkbox"
+                className={styles.rowCheckbox}
+                checked={allVisibleSelected}
+                onChange={toggleSelectAllVisible}
+              />
+              Seleccionar todos
+            </label>
+            <span className={styles.selectionCount}>
+              {selectedKeys.size > 0 ? `${selectedKeys.size} marcado(s)` : ''}
+            </span>
+          </div>
+
+          {selectedKeys.size > 0 && (
+            <div className={styles.bulkBar}>
+              <div className={styles.bulkEstadoRow}>
+                <select
+                  className={styles.bulkSelect}
+                  value={bulkEstado}
+                  onChange={(event) => setBulkEstado(event.target.value)}
+                  aria-label="Nuevo estado para los productos marcados"
+                >
+                  <option value="Disponible">Disponible</option>
+                  <option value="Agotado">Agotado</option>
+                </select>
+                <button
+                  type="button"
+                  className={styles.bulkStateButton}
+                  onClick={handleBulkEstado}
+                  disabled={publishing}
+                >
+                  <FaExchangeAlt aria-hidden="true" /> Cambiar estado
+                </button>
+              </div>
+              <div className={styles.bulkActions}>
+                <button
+                  type="button"
+                  className={styles.bulkDangerButton}
+                  onClick={handleBulkDelete}
+                  disabled={publishing}
+                >
+                  <FaTrash aria-hidden="true" /> Eliminar marcados
+                </button>
+                <button
+                  type="button"
+                  className={styles.bulkClearButton}
+                  onClick={clearSelection}
+                  disabled={publishing}
+                >
+                  <FaTimes aria-hidden="true" /> Limpiar
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className={styles.productList}>
             {loadingCatalog && <p className={styles.emptyList}>Cargando catálogo…</p>}
             {!loadingCatalog && filteredDrafts.length === 0 && (
@@ -659,36 +874,48 @@ function AdminIndex() {
                 const thumb = firstImageSource(draft.images)
                 const hasPending = draft.images.some((image) => image.kind === 'pending')
                 return (
-                  <button
-                    type="button"
+                  <div
                     key={draft.key}
                     className={`${styles.productRow} ${active ? styles.productRowActive : ''}`}
-                    onClick={() => setSelectedKey(draft.key)}
                   >
-                    <span className={styles.thumb}>
-                      {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span>—</span>}
-                    </span>
-                    <span className={styles.productRowText}>
-                      <span className={styles.productRowName}>
-                        {draft.fields.name.trim() || '(Sin nombre)'}
+                    <input
+                      type="checkbox"
+                      className={styles.rowCheckbox}
+                      checked={selectedKeys.has(draft.key)}
+                      onChange={() => toggleSelected(draft.key)}
+                      aria-label={`Marcar ${draft.fields.name.trim() || 'producto'}`}
+                    />
+                    <button
+                      type="button"
+                      className={styles.productRowButton}
+                      onClick={() => setSelectedKey(draft.key)}
+                    >
+                      <span className={styles.thumb}>
+                        {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span>—</span>}
                       </span>
-                      <span className={styles.productRowMeta}>
-                        #{draft.fields.id || '?'} · {draft.fields.category || 'sin categoría'} ·{' '}
-                        {draft.fields.price ? `Bs ${draft.fields.price}` : 'sin precio'}
-                      </span>
-                    </span>
-                    <span className={styles.rowBadges}>
-                      {draft.originalId === null && <span className={styles.badgeNew}>Nuevo</span>}
-                      {draft.originalId !== null && draft.dirty && (
-                        <span className={styles.badgeEdited}>Editado</span>
-                      )}
-                      {hasPending && (
-                        <span className={styles.badgePending} title="Imágenes pendientes de subir a R2">
-                          IMG
+                      <span className={styles.productRowText}>
+                        <span className={styles.productRowName}>
+                          {draft.fields.name.trim() || '(Sin nombre)'}
                         </span>
-                      )}
-                    </span>
-                  </button>
+                        <span className={styles.productRowMeta}>
+                          #{draft.fields.id || '?'} · {draft.fields.category || 'sin categoría'} ·{' '}
+                          {draft.fields.price ? `Bs ${draft.fields.price}` : 'sin precio'} ·{' '}
+                          {normalizeEstado(draft.fields.estado) || 'sin estado'}
+                        </span>
+                      </span>
+                      <span className={styles.rowBadges}>
+                        {draft.originalId === null && <span className={styles.badgeNew}>Nuevo</span>}
+                        {draft.originalId !== null && draft.dirty && (
+                          <span className={styles.badgeEdited}>Editado</span>
+                        )}
+                        {hasPending && (
+                          <span className={styles.badgePending} title="Imágenes pendientes de subir a R2">
+                            IMG
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  </div>
                 )
               })}
           </div>
@@ -727,6 +954,68 @@ function AdminIndex() {
             </div>
           )}
         </main>
+
+        <aside className={styles.queuePanel}>
+          <div className={styles.queueHeader}>
+            <h2 className={styles.queueTitle}>Nuevos en cola</h2>
+            <span className={styles.queueCount}>{queuedDrafts.length}</span>
+          </div>
+          <p className={styles.queueHint}>
+            Aquí quedan los productos nuevos guardados en cola. Haz clic en uno para volver a
+            editarlo.
+          </p>
+          <div className={styles.queueSearch}>
+            <div className={styles.searchWrap}>
+              <FaSearch className={styles.searchIcon} aria-hidden="true" />
+              <input
+                className={styles.searchInput}
+                type="search"
+                value={queueSearch}
+                onChange={(event) => setQueueSearch(event.target.value)}
+                placeholder="Buscar en cola…"
+                aria-label="Buscar producto nuevo en cola por cualquiera de sus datos"
+              />
+            </div>
+          </div>
+          <div className={styles.queueList}>
+            {queuedDrafts.length === 0 ? (
+              <p className={styles.queueEmpty}>
+                Todavía no hay productos nuevos en cola. Usa <strong>Nuevo</strong> o{' '}
+                <strong>Guardar en cola y crear otro</strong>.
+              </p>
+            ) : filteredQueuedDrafts.length === 0 ? (
+              <p className={styles.queueEmpty}>No hay productos nuevos que coincidan.</p>
+            ) : (
+              filteredQueuedDrafts.map((draft) => {
+                const active = draft.key === selectedKey
+                const thumb = firstImageSource(draft.images)
+                const hasPending = draft.images.some((image) => image.kind === 'pending')
+                return (
+                  <button
+                    type="button"
+                    key={draft.key}
+                    className={`${styles.queueRow} ${active ? styles.queueRowActive : ''}`}
+                    onClick={() => setSelectedKey(draft.key)}
+                  >
+                    <span className={styles.thumb}>
+                      {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span>—</span>}
+                    </span>
+                    <span className={styles.productRowText}>
+                      <span className={styles.productRowName}>
+                        {draft.fields.name.trim() || '(Sin nombre)'}
+                      </span>
+                      <span className={styles.productRowMeta}>
+                        #{draft.fields.id || '?'} ·{' '}
+                        {draft.fields.price ? `Bs ${draft.fields.price}` : 'sin precio'}
+                      </span>
+                    </span>
+                    {hasPending && <span className={styles.badgePending}>IMG</span>}
+                  </button>
+                )
+              })
+            )}
+          </div>
+        </aside>
       </div>
     </div>
   )
