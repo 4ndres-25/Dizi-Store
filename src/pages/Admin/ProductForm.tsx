@@ -3,9 +3,8 @@ import type { ChangeEvent, DragEvent } from 'react'
 import { FaCloudUploadAlt, FaMagic, FaPlus, FaStar, FaTimes, FaTrash } from 'react-icons/fa'
 import type { DraftFields, DraftProduct, ImageItem, NoticeKind, ProductSuggestions } from './types'
 import { makeImageId, normalizeEstado, slugify } from './draftUtils'
-import { joinSpeech, appendDictation } from './dictation'
 import ListField from './ListField'
-import VoiceButton from './VoiceButton'
+import VoiceTextarea from './VoiceTextarea'
 import styles from './Admin.module.css'
 
 const MAX_FILE_MB = 20
@@ -14,6 +13,8 @@ const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 type Props = {
   draft: DraftProduct
   suggestions: ProductSuggestions
+  tagVocabulary: string[]
+  materialVocabulary: string[]
   notify: (kind: NoticeKind, message: string) => void
   onChange: (patch: Partial<DraftFields>) => void
   onImagesChange: (images: ImageItem[]) => void
@@ -71,6 +72,8 @@ function normalizeMateriales(values: string[]): string[] {
 function ProductForm({
   draft,
   suggestions,
+  tagVocabulary,
+  materialVocabulary,
   notify,
   onChange,
   onImagesChange,
@@ -83,7 +86,6 @@ function ProductForm({
   const [urlInput, setUrlInput] = useState('')
   const [dragOver, setDragOver] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const descriptionBaseRef = useRef('')
 
   const notifyVoiceError = (message: string) => notify('error', message)
 
@@ -100,19 +102,6 @@ function ProductForm({
   const regenerateSlug = () => {
     setAutoSlug(true)
     onChange({ slug: slugify(draft.fields.name) })
-  }
-
-  const handleDescriptionVoiceStart = () => {
-    descriptionBaseRef.current = draft.fields.descripcion
-  }
-
-  const handleDescriptionVoiceLive = (finalText: string, interimText: string) => {
-    const speech = joinSpeech(finalText, interimText)
-    onChange({ descripcion: appendDictation(descriptionBaseRef.current, speech) })
-  }
-
-  const handleDescriptionVoiceFinish = (finalText: string) => {
-    onChange({ descripcion: appendDictation(descriptionBaseRef.current, finalText) })
   }
 
   const handleFiles = (files: FileList | File[]) => {
@@ -441,23 +430,14 @@ function ProductForm({
           <label htmlFor="admin-descripcion" className={styles.label}>
             Descripción
           </label>
-          <div className={styles.inputWithVoice}>
-            <textarea
-              id="admin-descripcion"
-              className={styles.textarea}
-              rows={4}
-              value={draft.fields.descripcion}
-              onChange={(event) => onChange({ descripcion: event.target.value })}
-              placeholder="Vestido corto blanco en A con encaje, con corset en toda la espalda."
-            />
-            <VoiceButton
-              onStart={handleDescriptionVoiceStart}
-              onLive={handleDescriptionVoiceLive}
-              onFinish={handleDescriptionVoiceFinish}
-              onError={notifyVoiceError}
-              label="Dictar descripción por voz"
-            />
-          </div>
+          <VoiceTextarea
+            id="admin-descripcion"
+            label="Dictar descripción por voz"
+            value={draft.fields.descripcion}
+            onChange={(descripcion) => onChange({ descripcion })}
+            onError={notifyVoiceError}
+            placeholder="Vestido corto blanco en A con encaje, con corset en toda la espalda."
+          />
         </div>
       </section>
 
@@ -480,7 +460,7 @@ function ProductForm({
             onChange={(tags) => onChange({ tags })}
             normalize={normalizeTags}
             mode="words"
-            vocabulary={suggestions.tagVocabulary}
+            vocabulary={tagVocabulary}
             enableVoice
             onError={notifyVoiceError}
             placeholder="rojo noche corset largo"
@@ -493,7 +473,7 @@ function ProductForm({
             onChange={(materiales) => onChange({ materiales })}
             normalize={normalizeMateriales}
             mode="words"
-            vocabulary={suggestions.materialVocabulary}
+            vocabulary={materialVocabulary}
             enableVoice
             onError={notifyVoiceError}
             placeholder="Corset Encaje cierre invisible"

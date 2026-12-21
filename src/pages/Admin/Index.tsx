@@ -62,8 +62,6 @@ const EMPTY_SUGGESTIONS: ProductSuggestions = {
   cortes: [],
   colores: [],
   tonos: [],
-  tagVocabulary: [],
-  materialVocabulary: [],
 }
 
 function AdminIndex() {
@@ -92,6 +90,13 @@ function AdminIndex() {
   draftsRef.current = drafts
   const legacyDuplicateSlugsRef = useRef<Set<string>>(new Set())
   const selectAllRef = useRef<HTMLInputElement>(null)
+  const vocabularyCacheRef = useRef<{
+    length: number
+    tags: string[][]
+    materials: string[][]
+    tagVocabulary: string[]
+    materialVocabulary: string[]
+  } | null>(null)
 
   const voiceSupported = isVoiceSupported()
 
@@ -540,9 +545,54 @@ function AdminIndex() {
     }
   }
 
+  const trimmedSearch = search.trim()
+  const { tagVocabulary, materialVocabulary } = useMemo(() => {
+    const previous = vocabularyCacheRef.current
+    if (
+      previous &&
+      previous.length === drafts.length &&
+      drafts.every(
+        (draft, index) =>
+          previous.tags[index] === draft.fields.tags &&
+          previous.materials[index] === draft.fields.materiales,
+      )
+    ) {
+      return {
+        tagVocabulary: previous.tagVocabulary,
+        materialVocabulary: previous.materialVocabulary,
+      }
+    }
+
+    const tags = new Set<string>()
+    const materials = new Set<string>()
+    for (const draft of drafts) {
+      for (const tag of draft.fields.tags) {
+        const value = tag.trim().toLowerCase()
+        if (value) tags.add(value)
+      }
+      for (const material of draft.fields.materiales) {
+        const value = material.trim()
+        if (value) materials.add(value)
+      }
+    }
+
+    const next = {
+      tagVocabulary: [...tags].sort((a, b) => a.localeCompare(b, 'es')),
+      materialVocabulary: [...materials].sort((a, b) => a.localeCompare(b, 'es')),
+    }
+    vocabularyCacheRef.current = {
+      length: drafts.length,
+      tags: drafts.map((draft) => draft.fields.tags),
+      materials: drafts.map((draft) => draft.fields.materiales),
+      ...next,
+    }
+    return next
+  }, [drafts])
+
   const filteredDrafts = useMemo(
-    () => drafts.filter((draft) => draftMatchesQuery(draft, search)),
-    [drafts, search],
+    () =>
+      trimmedSearch ? drafts.filter((draft) => draftMatchesQuery(draft, search)) : [],
+    [drafts, search, trimmedSearch],
   )
 
   const visibleKeys = useMemo(
@@ -813,6 +863,8 @@ function AdminIndex() {
                 className={styles.rowCheckbox}
                 checked={allVisibleSelected}
                 onChange={toggleSelectAllVisible}
+                disabled={!trimmedSearch}
+                title={trimmedSearch ? undefined : 'Busca primero para poder seleccionar productos'}
               />
               Seleccionar todos
             </label>
@@ -865,7 +917,12 @@ function AdminIndex() {
 
           <div className={styles.productList}>
             {loadingCatalog && <p className={styles.emptyList}>Cargando catálogo…</p>}
-            {!loadingCatalog && filteredDrafts.length === 0 && (
+            {!loadingCatalog && !trimmedSearch && (
+              <p className={styles.emptyList}>
+                Escribe en el buscador para ver productos del catálogo.
+              </p>
+            )}
+            {!loadingCatalog && trimmedSearch && filteredDrafts.length === 0 && (
               <p className={styles.emptyList}>No hay productos que coincidan.</p>
             )}
             {!loadingCatalog &&
@@ -927,6 +984,8 @@ function AdminIndex() {
               key={selectedDraft.key}
               draft={selectedDraft}
               suggestions={suggestions}
+              tagVocabulary={tagVocabulary}
+              materialVocabulary={materialVocabulary}
               notify={notify}
               onChange={handleFieldsChange}
               onImagesChange={handleImagesChange}

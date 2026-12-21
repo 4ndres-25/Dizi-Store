@@ -142,7 +142,25 @@ function phraseKey(text: string): string {
   return tokens.map(normalizeForMatch).join(' ')
 }
 
-function buildPhraseIndex(vocabulary: string[]): Map<string, string> {
+const SYNONYM_ENTRIES: Array<[string, string]> = (() => {
+  const entries: Array<[string, string]> = []
+  for (const [canonical, aliases] of Object.entries(PHRASE_SYNONYMS)) {
+    const canonicalKey = phraseKey(canonical)
+    if (canonicalKey) entries.push([canonicalKey, canonical])
+    for (const alias of aliases) {
+      const aliasKey = phraseKey(alias)
+      if (aliasKey) entries.push([aliasKey, canonical])
+    }
+  }
+  return entries
+})()
+
+const phraseIndexCache = new WeakMap<readonly string[], Map<string, string>>()
+
+function getPhraseIndex(vocabulary: string[]): Map<string, string> {
+  const cached = phraseIndexCache.get(vocabulary)
+  if (cached) return cached
+
   const phrases = new Map<string, string>()
   const add = (key: string, canonical: string) => {
     if (key && !phrases.has(key)) phrases.set(key, canonical)
@@ -150,17 +168,16 @@ function buildPhraseIndex(vocabulary: string[]): Map<string, string> {
 
   // 1) Lo que ya existe en el catálogo o en el producto actual manda.
   for (const raw of vocabulary) {
-    add(phraseKey(raw), raw.trim())
+    const key = phraseKey(raw)
+    if (key) add(key, raw.trim())
   }
 
   // 2) Frases canónicas del diccionario y sus sinónimos.
-  for (const [canonical, aliases] of Object.entries(PHRASE_SYNONYMS)) {
-    add(phraseKey(canonical), canonical)
-    for (const alias of aliases) {
-      add(phraseKey(alias), canonical)
-    }
+  for (const [key, canonical] of SYNONYM_ENTRIES) {
+    add(key, canonical)
   }
 
+  phraseIndexCache.set(vocabulary, phrases)
   return phrases
 }
 
@@ -180,7 +197,7 @@ export function splitWordsText(text: string, vocabulary: string[]): string[] {
   })
 
   const tokens = sanitized.split(/[\s,;]+/).map((token) => token.trim()).filter(Boolean)
-  const phrases = buildPhraseIndex(vocabulary)
+  const phrases = getPhraseIndex(vocabulary)
   const result: string[] = []
   let index = 0
 
