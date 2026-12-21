@@ -3,7 +3,7 @@ import type { ChangeEvent, DragEvent } from 'react'
 import { FaCloudUploadAlt, FaMagic, FaPlus, FaStar, FaTimes, FaTrash } from 'react-icons/fa'
 import type { DraftFields, DraftProduct, ImageItem, NoticeKind, ProductSuggestions } from './types'
 import { makeImageId, normalizeEstado, slugify } from './draftUtils'
-import { appendDictation, normalizeEstadoFromSpeech, parseSpanishNumber } from './spanishNumber'
+import { joinSpeech, appendDictation } from './dictation'
 import ListField from './ListField'
 import VoiceButton from './VoiceButton'
 import styles from './Admin.module.css'
@@ -83,6 +83,7 @@ function ProductForm({
   const [urlInput, setUrlInput] = useState('')
   const [dragOver, setDragOver] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const descriptionBaseRef = useRef('')
 
   const notifyVoiceError = (message: string) => notify('error', message)
 
@@ -101,50 +102,17 @@ function ProductForm({
     onChange({ slug: slugify(draft.fields.name) })
   }
 
-  const handleNameVoice = (transcript: string) => {
-    const next = appendDictation(draft.fields.name, transcript)
-    if (autoSlug) onChange({ name: next, slug: slugify(next) })
-    else onChange({ name: next })
+  const handleDescriptionVoiceStart = () => {
+    descriptionBaseRef.current = draft.fields.descripcion
   }
 
-  const handleSlugVoice = (transcript: string) => {
-    setAutoSlug(false)
-    onChange({ slug: slugify(transcript) })
+  const handleDescriptionVoiceLive = (finalText: string, interimText: string) => {
+    const speech = joinSpeech(finalText, interimText)
+    onChange({ descripcion: appendDictation(descriptionBaseRef.current, speech) })
   }
 
-  const handleSimpleTextVoice = (field: SimpleTextField) => (transcript: string) => {
-    const next = appendDictation(draft.fields[field], transcript)
-    onChange({ [field]: next } as Partial<DraftFields>)
-  }
-
-  const handleDescriptionVoice = (transcript: string) => {
-    const next = appendDictation(draft.fields.descripcion, transcript)
-    onChange({ descripcion: next })
-  }
-
-  const handleNumberVoice = (field: 'id' | 'price' | 'stock') => (transcript: string) => {
-    const parsed = parseSpanishNumber(transcript)
-    if (parsed === null) return
-    if (field === 'price') {
-      onChange({ price: String(parsed) })
-      return
-    }
-    onChange({ [field]: String(Math.trunc(parsed)) } as Partial<DraftFields>)
-  }
-
-  const handleEstadoVoice = (transcript: string) => {
-    const estado = normalizeEstadoFromSpeech(transcript)
-    if (estado) onChange({ estado })
-  }
-
-  const handleCurrencyVoice = (transcript: string) => {
-    const cleaned = transcript.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8)
-    if (!cleaned) return
-    onChange({ currency: cleaned === 'BOLIVIANOS' ? 'BOB' : cleaned })
-  }
-
-  const handleUrlVoice = (transcript: string) => {
-    setUrlInput((previous) => appendDictation(previous, transcript).replace(/\s+/g, ''))
+  const handleDescriptionVoiceFinish = (finalText: string) => {
+    onChange({ descripcion: appendDictation(descriptionBaseRef.current, finalText) })
   }
 
   const handleFiles = (files: FileList | File[]) => {
@@ -227,23 +195,16 @@ function ProductForm({
       <label htmlFor={`admin-${field}`} className={styles.label}>
         {label}
       </label>
-      <div className={styles.inputWithVoice}>
-        <input
-          id={`admin-${field}`}
-          className={styles.input}
-          type="text"
-          value={draft.fields[field]}
-          onChange={(event) => onChange({ [field]: event.target.value } as Partial<DraftFields>)}
-          placeholder={options?.placeholder}
-          list={options?.list}
-          autoComplete="off"
-        />
-        <VoiceButton
-          onTranscript={handleSimpleTextVoice(field)}
-          onError={notifyVoiceError}
-          label={`Dictar ${label} por voz`}
-        />
-      </div>
+      <input
+        id={`admin-${field}`}
+        className={styles.input}
+        type="text"
+        value={draft.fields[field]}
+        onChange={(event) => onChange({ [field]: event.target.value } as Partial<DraftFields>)}
+        placeholder={options?.placeholder}
+        list={options?.list}
+        autoComplete="off"
+      />
       {options?.hint && <small className={styles.hint}>{options.hint}</small>}
     </div>
   )
@@ -310,8 +271,11 @@ function ProductForm({
       </div>
 
       <p className={styles.formIntro}>
-        Escribe o pulsa el micrófono para dictar. El dictado se añade al final del campo; si quieres reemplazar
-        el texto, bórralo antes de dictar. Los cambios recién se aplican al pulsar <strong>Publicar cambios</strong>.
+        El micrófono está disponible solo en <strong>Descripción</strong>,{' '}
+        <strong>Tags de búsqueda</strong> y <strong>Materiales</strong>. El texto se escribe en el
+        campo mientras dictas (lo provisional se ajusta al confirmarse) y se añade al final; si
+        quieres reemplazar el texto, bórralo antes de dictar. Los cambios recién se aplican al
+        pulsar <strong>Publicar cambios</strong>.
       </p>
 
       <section className={styles.section}>
@@ -321,40 +285,30 @@ function ProductForm({
             <label htmlFor="admin-id" className={styles.label}>
               ID (número entero único)
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-id"
-                className={styles.input}
-                type="text"
-                inputMode="numeric"
-                value={draft.fields.id}
-                onChange={(event) => onChange({ id: event.target.value })}
-                autoComplete="off"
-              />
-              <VoiceButton
-                onTranscript={handleNumberVoice('id')}
-                onError={notifyVoiceError}
-                label="Dictar ID por voz"
-              />
-            </div>
+            <input
+              id="admin-id"
+              className={styles.input}
+              type="text"
+              inputMode="numeric"
+              value={draft.fields.id}
+              onChange={(event) => onChange({ id: event.target.value })}
+              autoComplete="off"
+            />
           </div>
 
           <div className={styles.field}>
             <label htmlFor="admin-name" className={styles.label}>
               Nombre *
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-name"
-                className={styles.input}
-                type="text"
-                value={draft.fields.name}
-                onChange={(event) => handleNameChange(event.target.value)}
-                placeholder="Vestido corto blanco en A con encaje"
-                autoComplete="off"
-              />
-              <VoiceButton onTranscript={handleNameVoice} onError={notifyVoiceError} label="Dictar nombre por voz" />
-            </div>
+            <input
+              id="admin-name"
+              className={styles.input}
+              type="text"
+              value={draft.fields.name}
+              onChange={(event) => handleNameChange(event.target.value)}
+              placeholder="Vestido corto blanco en A con encaje"
+              autoComplete="off"
+            />
           </div>
 
           <div className={styles.field}>
@@ -371,7 +325,6 @@ function ProductForm({
                 placeholder="vestido-corto-blanco-en-a-con-encaje"
                 autoComplete="off"
               />
-              <VoiceButton onTranscript={handleSlugVoice} onError={notifyVoiceError} label="Dictar slug por voz" />
               <button
                 type="button"
                 className={styles.miniButton}
@@ -391,49 +344,35 @@ function ProductForm({
             <label htmlFor="admin-category" className={styles.label}>
               Categoría *
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-category"
-                className={styles.input}
-                type="text"
-                list="admin-categories"
-                value={draft.fields.category}
-                onChange={(event) => onChange({ category: event.target.value })}
-                placeholder="vestidos"
-                autoComplete="off"
-              />
-              <VoiceButton
-                onTranscript={handleSimpleTextVoice('category')}
-                onError={notifyVoiceError}
-                label="Dictar categoría por voz"
-              />
-            </div>
+            <input
+              id="admin-category"
+              className={styles.input}
+              type="text"
+              list="admin-categories"
+              value={draft.fields.category}
+              onChange={(event) => onChange({ category: event.target.value })}
+              placeholder="vestidos"
+              autoComplete="off"
+            />
           </div>
 
           <div className={styles.field}>
             <label htmlFor="admin-estado" className={styles.label}>
               Estado *
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-estado"
-                className={styles.input}
-                type="text"
-                list="admin-estados"
-                value={draft.fields.estado}
-                onChange={(event) => onChange({ estado: event.target.value })}
-                onBlur={(event) => {
-                  const normalized = normalizeEstado(event.target.value)
-                  if (normalized !== draft.fields.estado) onChange({ estado: normalized })
-                }}
-                autoComplete="off"
-              />
-              <VoiceButton
-                onTranscript={handleEstadoVoice}
-                onError={notifyVoiceError}
-                label="Dictar estado por voz (Disponible o Agotado)"
-              />
-            </div>
+            <input
+              id="admin-estado"
+              className={styles.input}
+              type="text"
+              list="admin-estados"
+              value={draft.fields.estado}
+              onChange={(event) => onChange({ estado: event.target.value })}
+              onBlur={(event) => {
+                const normalized = normalizeEstado(event.target.value)
+                if (normalized !== draft.fields.estado) onChange({ estado: normalized })
+              }}
+              autoComplete="off"
+            />
             <small className={styles.hint}>Disponible o Agotado.</small>
           </div>
 
@@ -441,68 +380,46 @@ function ProductForm({
             <label htmlFor="admin-price" className={styles.label}>
               Precio (BOB) *
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-price"
-                className={styles.input}
-                type="text"
-                inputMode="decimal"
-                value={draft.fields.price}
-                onChange={(event) => onChange({ price: event.target.value })}
-                placeholder="230"
-                autoComplete="off"
-              />
-              <VoiceButton
-                onTranscript={handleNumberVoice('price')}
-                onError={notifyVoiceError}
-                label="Dictar precio por voz"
-              />
-            </div>
-            <small className={styles.hint}>Puedes dictar “doscientos treinta” o escribir 230.</small>
+            <input
+              id="admin-price"
+              className={styles.input}
+              type="text"
+              inputMode="decimal"
+              value={draft.fields.price}
+              onChange={(event) => onChange({ price: event.target.value })}
+              placeholder="230"
+              autoComplete="off"
+            />
           </div>
 
           <div className={styles.field}>
             <label htmlFor="admin-currency" className={styles.label}>
               Moneda *
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-currency"
-                className={styles.input}
-                type="text"
-                list="admin-currency"
-                value={draft.fields.currency}
-                onChange={(event) => onChange({ currency: event.target.value })}
-                autoComplete="off"
-              />
-              <VoiceButton
-                onTranscript={handleCurrencyVoice}
-                onError={notifyVoiceError}
-                label="Dictar moneda por voz"
-              />
-            </div>
+            <input
+              id="admin-currency"
+              className={styles.input}
+              type="text"
+              list="admin-currency"
+              value={draft.fields.currency}
+              onChange={(event) => onChange({ currency: event.target.value })}
+              autoComplete="off"
+            />
           </div>
 
           <div className={styles.field}>
             <label htmlFor="admin-stock" className={styles.label}>
               Stock *
             </label>
-            <div className={styles.inputWithVoice}>
-              <input
-                id="admin-stock"
-                className={styles.input}
-                type="text"
-                inputMode="numeric"
-                value={draft.fields.stock}
-                onChange={(event) => onChange({ stock: event.target.value })}
-                autoComplete="off"
-              />
-              <VoiceButton
-                onTranscript={handleNumberVoice('stock')}
-                onError={notifyVoiceError}
-                label="Dictar stock por voz"
-              />
-            </div>
+            <input
+              id="admin-stock"
+              className={styles.input}
+              type="text"
+              inputMode="numeric"
+              value={draft.fields.stock}
+              onChange={(event) => onChange({ stock: event.target.value })}
+              autoComplete="off"
+            />
           </div>
         </div>
       </section>
@@ -534,7 +451,9 @@ function ProductForm({
               placeholder="Vestido corto blanco en A con encaje, con corset en toda la espalda."
             />
             <VoiceButton
-              onTranscript={handleDescriptionVoice}
+              onStart={handleDescriptionVoiceStart}
+              onLive={handleDescriptionVoiceLive}
+              onFinish={handleDescriptionVoiceFinish}
               onError={notifyVoiceError}
               label="Dictar descripción por voz"
             />
@@ -551,9 +470,8 @@ function ProductForm({
             value={draft.fields.tallas}
             onChange={(tallas) => onChange({ tallas })}
             normalize={normalizeTallas}
-            onError={notifyVoiceError}
             placeholder="S, M, L"
-            helper="Separa con comas. Dicta por voz “S, M, L” o usa el micrófono y edita."
+            helper="Separa las tallas con comas."
           />
           <ListField
             label="Tags de búsqueda *"
@@ -561,9 +479,12 @@ function ProductForm({
             value={draft.fields.tags}
             onChange={(tags) => onChange({ tags })}
             normalize={normalizeTags}
+            mode="words"
+            vocabulary={suggestions.tagVocabulary}
+            enableVoice
             onError={notifyVoiceError}
-            placeholder="rojo, noche, corset, largo"
-            helper="La búsqueda de la web y los productos relacionados usan SOLO estos tags. Añade sinónimos en minúsculas separados por comas."
+            placeholder="rojo noche corset largo"
+            helper="Separa con espacios. Las frases de varias palabras y sus sinónimos se guardan en su forma conocida (ej. “espalda descubierta” → “espalda abierta”, “azul navy” → “azul marino”). Para una frase literal nueva usa comillas: “nuevo tag”."
           />
           <ListField
             label="Materiales"
@@ -571,9 +492,12 @@ function ProductForm({
             value={draft.fields.materiales}
             onChange={(materiales) => onChange({ materiales })}
             normalize={normalizeMateriales}
+            mode="words"
+            vocabulary={suggestions.materialVocabulary}
+            enableVoice
             onError={notifyVoiceError}
-            placeholder="Corset, Encaje"
-            helper="Sepáralos con comas."
+            placeholder="Corset Encaje cierre invisible"
+            helper="Separa con espacios. Los materiales de varias palabras y sus sinónimos se guardan en su forma conocida (ej. “tiras graduables” → “tiras ajustables”). Para uno nuevo usa comillas: “nuevo material”."
           />
         </div>
       </section>
@@ -632,7 +556,6 @@ function ProductForm({
               placeholder="https://cdn.dizi-store.com/imagen.png"
               autoComplete="off"
             />
-            <VoiceButton onTranscript={handleUrlVoice} onError={notifyVoiceError} label="Dictar URL por voz" />
             <button type="button" className={styles.secondaryButton} onClick={addUrlImage}>
               <FaPlus aria-hidden="true" /> Agregar URL
             </button>

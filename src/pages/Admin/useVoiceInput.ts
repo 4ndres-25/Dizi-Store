@@ -62,7 +62,15 @@ const ERROR_MESSAGES: Record<string, string> = {
 }
 
 type VoiceCallbacks = {
-  onTranscript: (transcript: string) => void
+  /** Se llama al iniciar el dictado (para capturar el texto base del campo). */
+  onStart?: () => void
+  /**
+   * Se llama en cada resultado del dictado, también con texto provisional:
+   * `finalText` es lo ya confirmado y `interimText` lo que se está reconociendo.
+   */
+  onLive?: (finalText: string, interimText: string) => void
+  /** Se llama al terminar/Detener el dictado con el texto final confirmado. */
+  onFinish?: (finalText: string) => void
   onError?: (message: string) => void
   lang?: string
 }
@@ -70,10 +78,11 @@ type VoiceCallbacks = {
 export function useVoiceInput(callbacks: VoiceCallbacks) {
   const [listening, setListening] = useState(false)
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
-  // Siempre llamamos a la versión más reciente del callback (el texto base puede cambiar
+  // Siempre llamamos a la versión más reciente de los callbacks (el texto base puede cambiar
   // entre renderizados mientras el dictado sigue activo).
   const callbacksRef = useRef(callbacks)
   const tokenRef = useRef<object>({})
+  const finishRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     callbacksRef.current = callbacks
@@ -82,10 +91,13 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
   const stop = useCallback(() => {
     const recognition = recognitionRef.current
     if (!recognition) {
+      finishRef.current = null
       setListening(false)
       return
     }
 
+    const finish = finishRef.current
+    finishRef.current = null
     recognitionRef.current = null
     recognition.onresult = null
     recognition.onerror = null
@@ -97,6 +109,7 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
     }
     if (activeStop?.token === tokenRef.current) activeStop = null
     setListening(false)
+    finish?.()
   }, [])
 
   const start = useCallback(() => {
@@ -119,17 +132,31 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
     recognitionRef.current = recognition
     activeStop = { token: tokenRef.current, stop }
 
-    // Web Speech va acumulando resultados; solo emitimos cada fragmento final una vez.
-    let emittedFinals = 0
+    // Web Speech va acumulando resultados; guardamos los finales por índice y
+    // juntamos los provisionales para mostrarlos en vivo mientras se habla.
+    const finalParts: string[] = []
+    let lastFinalText = ''
+    let finished = false
+
+    const finish = () => {
+      if (finished) return
+      finished = true
+      callbacksRef.current.onFinish?.(lastFinalText)
+    }
+    finishRef.current = finish
 
     recognition.onresult = (event) => {
-      for (let i = emittedFinals; i < event.results.length; i += 1) {
+      const interimParts: string[] = []
+      for (let i = 0; i < event.results.length; i += 1) {
         const result = event.results[i]
-        if (!result || !result.isFinal) break
-        emittedFinals = i + 1
+        if (!result) continue
         const clean = (result[0]?.transcript ?? '').trim()
-        if (clean) callbacksRef.current.onTranscript(clean)
+        if (!clean) continue
+        if (result.isFinal) finalParts[i] = clean
+        else interimParts.push(clean)
       }
+      lastFinalText = finalParts.filter(Boolean).join(' ')
+      callbacksRef.current.onLive?.(lastFinalText, interimParts.join(' '))
     }
 
     recognition.onerror = (event) => {
@@ -140,18 +167,21 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
     }
 
     recognition.onend = () => {
-      if (recognitionRef.current === recognition) {
-        recognitionRef.current = null
-        setListening(false)
-        if (activeStop?.token === tokenRef.current) activeStop = null
-      }
+      if (recognitionRef.current !== recognition) return
+      recognitionRef.current = null
+      finishRef.current = null
+      if (activeStop?.token === tokenRef.current) activeStop = null
+      setListening(false)
+      finish()
     }
 
     try {
       recognition.start()
+      callbacksRef.current.onStart?.()
       setListening(true)
     } catch {
       recognitionRef.current = null
+      finishRef.current = null
       if (activeStop?.token === tokenRef.current) activeStop = null
       callbacksRef.current.onError?.('No se pudo iniciar el micrófono. Inténtalo de nuevo.')
     }
@@ -161,6 +191,7 @@ export function useVoiceInput(callbacks: VoiceCallbacks) {
     const token = tokenRef.current
     return () => {
       const recognition = recognitionRef.current
+      finishRef.current = null
       if (!recognition) return
       recognitionRef.current = null
       recognition.onresult = null

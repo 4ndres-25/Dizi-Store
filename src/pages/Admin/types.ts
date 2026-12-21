@@ -49,6 +49,8 @@ export type ProductSuggestions = {
   cortes: string[]
   colores: string[]
   tonos: string[]
+  tagVocabulary: string[]
+  materialVocabulary: string[]
 }
 
 export type NoticeKind = 'error' | 'info' | 'success'

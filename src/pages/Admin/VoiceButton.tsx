@@ -3,13 +3,26 @@ import styles from './Admin.module.css'
 import { useVoiceInput } from './useVoiceInput'
 
 type Props = {
-  onTranscript: (transcript: string) => void
+  onStart?: () => void
+  onLive: (finalText: string, interimText: string) => void
+  onFinish?: (finalText: string) => void
   onError?: (message: string) => void
   label?: string
 }
 
-function VoiceButton({ onTranscript, onError, label = 'Dictar con voz' }: Props) {
-  const { supported, listening, start, stop } = useVoiceInput({ onTranscript, onError })
+function VoiceButton({
+  onStart,
+  onLive,
+  onFinish,
+  onError,
+  label = 'Dictar con voz',
+}: Props) {
+  const { supported, listening, start, stop } = useVoiceInput({
+    onStart,
+    onLive,
+    onFinish,
+    onError,
+  })
 
   const handleClick = () => {
     if (listening) {
