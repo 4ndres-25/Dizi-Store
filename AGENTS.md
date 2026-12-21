@@ -1,6 +1,8 @@
 # AGENTS.md — Dizi Store
 
-Guía para agentes de IA que trabajen en este repositorio. Leer esto antes de explorar o modificar el proyecto. Mantenerlo actualizado cuando cambien tecnologías, comandos, estructura o variables de entorno.
+Guía para agentes de IA que trabajen en este repositorio. Leer esto antes de explorar o modificar el proyecto.
+
+**Regla obligatoria:** al terminar cualquier tarea que cambie reglas, convenciones, arquitectura, flujos, tecnologías, comandos, estructura o variables de entorno (no ajustes menores como textos o estilos puntuales), actualiza este `AGENTS.md` en la misma tarea para reflejar el cambio, sin esperar a que el usuario lo pida. Este archivo debe seguir siendo la fuente de verdad para las próximas sesiones.
 
 ## 1. Qué es el proyecto
 
@@ -95,7 +97,7 @@ Dizi_Store/
 │  │  └─ Admin/                     # /admin: panel local (Index, ProductForm, ListField, VoiceButton,
 │  │                                #   api.ts, draftUtils.ts, dictation.ts, listParsing.ts, useVoiceInput.ts, types.ts, CSS module)
 │  ├─ data/
-│  │  └─ vestidos.json              # catálogo completo (218 productos)
+│  │  └─ vestidos.json              # catálogo completo (257 productos)
 │  └─ types/
 │     └─ Vestidos.ts                # interface Vestido
 ├─ index.html                       # título "dizi-store", favicon, fuentes, Plausible
@@ -202,13 +204,13 @@ interface Vestido {
 }
 ```
 
-Datos actuales: **218 productos**, **478 URLs de imagen** (301 en `https://cdn.dizi-store.com/...`, 177 en `https://i.imgur.com/...`). IDs entre 3 y 283 (no contiguos). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`.
+Datos actuales: **257 productos**, **551 URLs de imagen**, todas en `https://cdn.dizi-store.com/...` (475 únicas); **0 en Imgur** (última migración a R2: 21-dic-2026, 156 referencias / 146 imágenes únicas). IDs entre 3 y 323 (no contiguos). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`.
 
 Reglas al editar/agregar productos:
 
 - JSON válido; cada objeto debe cumplir la interfaz `Vestido`.
 - `id` único. `slug` nuevo único, aunque el catálogo original ya traía **4 slugs duplicados** (2 apariciones cada uno): el panel y el servidor permiten conservar esos duplicados heredados sin tocarlos, pero rechazan introducir slugs duplicados nuevos. No "arregles" esos slugs en masa sin pedirlo (rompería URLs públicas existentes).
-- `image` no debe estar vacío y todas las URLs deben ser absolutas (`https://...`); `image[0]` se usa en tarjetas.
+- `image` no debe estar vacío y todas las URLs deben ser absolutas (`https://...`); `image[0]` se usa en tarjetas. Todas las imágenes deben servirse desde Cloudflare R2 (`https://cdn.dizi-store.com/<archivo>.<ext>`, raíz del bucket o bajo `R2_PREFIX` si se define): no usar hosts externos (Imgur u otros) ni crear subcarpetas nuevas para imágenes.
 - `tags` en minúsculas y con sinónimos relevantes: de ahí salen la búsqueda y los relacionados. Si agregas un producto que debe aparecer en búsquedas, agrega los términos a `tags`.
 - `estado` debe ser `"Disponible"` o `"Agotado"` (la vista de detalle muestra DISPONIBLE/AGOTADO según `estado === "Disponible"`).
 - `currency`: `"BOB"`, `price` numérico.
@@ -216,8 +218,9 @@ Reglas al editar/agregar productos:
 
 ## 7. Imágenes y Cloudflare R2 (respuesta importante)
 
-- Las imágenes del catálogo son **URLs públicas absolutas** guardadas en `vestidos.json`, mayormente bajo el dominio `https://cdn.dizi-store.com/` (probablemente bucket R2 público con dominio personalizado) y algunas de `https://i.imgur.com/`.
+- Las imágenes del catálogo son **URLs públicas absolutas** guardadas en `vestidos.json`, **todas** bajo el dominio `https://cdn.dizi-store.com/` (bucket R2 público con dominio personalizado). Ya no se usa Imgur ni ningún host externo: las referencias de `i.imgur.com` se migraron a R2 en la raíz del bucket, conservando el id original como nombre de archivo (p. ej. `https://cdn.dizi-store.com/q7bzkyD.png`, con extensión real `.png` o `.jpg`).
 - Se renderizan directamente con `<img src={...}>` (en `TarjetaHome` y `ProductoSelecionado`, entre otros). El navegador hace un **GET anónimo** al dominio público.
+- **Anti-hotlink del CDN (regla WAF)**: `cdn.dizi-store.com` responde **403** a peticiones sin un `Referer` permitido. Comprobado: `Referer: https://dizistore.pages.dev/`, `http://localhost:5173/` y `http://127.0.0.1:5173/` dan **200**; sin `Referer` o con `https://example.com/` da **403**. Los navegadores envían el Referer solos al cargar `<img src>` desde la web pública o el dev local; cualquier verificación o script HTTP contra el CDN debe mandar un `Referer` permitido (y cabeceras de navegador).
 - **No se necesita ninguna clave secreta para pedir las imágenes y la web pública no envía ninguna**: el sitio renderiza URLs públicas con `<img src>`; no hay URLs firmadas ni headers `Authorization` en el navegador. Las variables de entorno no se exponen al bundle (sin prefijo `VITE_`).
 - **Subida desde el panel admin local**: el navegador envía el archivo a `POST /api/admin/upload` (solo loopback + sesión autenticada); el middleware de Vite (`admin/adminPlugin.ts`) firma un `PUT` a `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com/<R2_BUCKET>/<clave>` con `aws4fetch` usando `R2_ACCESS_KEY_ID`/`R2_SECRET_ACCESS_KEY` que solo existen en el proceso Node local. El navegador nunca ve esas credenciales. Luego devuelve la URL pública `${R2_PUBLIC_URL}/${clave}` y esa URL se guarda en `image[]` de `vestidos.json`. Acepta JPG/PNG/WEBP/GIF hasta 20 MB y valida el magic number del archivo.
 - **Nunca** poner credenciales de R2 (Access Key ID / Secret Access Key) en el frontend, en `VITE_*`, en `vestidos.json` ni en `.env.example`. La única forma segura de subir sin backend desplegado es este servidor local; si algún día se necesita subir desde la web pública desplegada, haría falta un backend/Worker que guarde los secretos del lado servidor.
@@ -288,16 +291,16 @@ Cómo funciona:
 
 ## 10. Permisos de OpenCode (`opencode.json`)
 
-- `opencode.json` define `permission.read` y `permission.edit`: allow general y **deny** para `*.env`, `*.env.*`, `.env`, `.env.*`, `*.pem`, `*.key`; `bash: "ask"`.
-- Se agregó una excepción explícita (`"*.env.example": "allow"`, `".env.example": "allow"`) al final de `read` y `edit` para poder crear/editar la plantilla `.env.example` sin abrir la puerta a `.env` ni a otros `.env.*`.
+- `opencode.json` define `permission.read` y `permission.edit`: allow general y **deny** para `.env`, `*.env`, `.env.*`, `.env.`, `*.pem`, `*.key`; con excepción explícita `allow` para `.env.example` y `*.env.example` (así se puede crear/editar la plantilla sin abrir la puerta a secretos).
+- `permission.bash` usa lista blanca: `allow` para comandos seguros de consulta/build (`ls`, `pwd`, `git status/diff/log/branch`, `npm run *`, `npm test*`, `npx tsc*`, `npx eslint*`, `echo *`) y `deny` para lecturas de `.env` o claves (`cat`, `head`, `tail`, `grep`, `less`, `type`, `Get-Content` sobre `.env`, `*.pem`, `*.key`); el resto de comandos pide confirmación (`ask`).
 - **Nunca debilitar** las reglas que bloquean `.env`, `*.env`, `.env.*` (excepto `.env.example`), `*.pem` o `*.key`. Si se edita `opencode.json`, mantener JSON válido y esas protecciones.
 
 ## 11. Checklist al terminar una tarea
 
 - [ ] `npm run build` pasa sin errores.
 - [ ] Si se tocó UI/datos, verificar manualmente las rutas afectadas (`npm run dev`): Home, búsqueda/paginación/tallas, detalle y WhatsApp, favoritos.
-- [ ] Si se agregó/editió un producto: JSON válido, tipo `Vestido` respetado, `id` único, `slug` único (salvo duplicados heredados), imágenes absolutas y `tags` completos.
+- [ ] Si se agregó/editió un producto: JSON válido, tipo `Vestido` respetado, `id` único, `slug` único (salvo duplicados heredados), imágenes absolutas servidas desde R2 (`cdn.dizi-store.com`, sin hosts externos) y `tags` completos.
 - [ ] Si se tocó el panel admin: `npm run build` pasa, `npx eslint admin scripts src/pages/Admin src/App.tsx` sin errores, y probar con `npm run dev` login, edición/creación en cola, dictado y publicación (sin dejar `vestidos.json` de prueba).
 - [ ] No se leyó `.env` ni se filtraron secretos; `.env` sigue ignorado por git.
-- [ ] Si cambió stack, comandos, estructura o variables de entorno, actualizar este `AGENTS.md`.
+- [ ] Si la tarea cambió reglas, convenciones, arquitectura, flujos, stack, comandos, estructura o variables de entorno (aunque sea un ajuste pequeño), actualizar este `AGENTS.md` en la misma tarea sin que el usuario lo pida.
 - [ ] Al reportar, indicar qué comandos se ejecutaron y su resultado (recordar que `npm run lint` ya falla en la línea base).

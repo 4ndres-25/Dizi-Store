@@ -3,26 +3,53 @@
   "permission": {
     "read": {
       "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
       ".env": "deny",
+      "*.env": "deny",
       ".env.*": "deny",
+      ".env.": "deny",
       "*.pem": "deny",
       "*.key": "deny",
-      "*.env.example": "allow",
-      ".env.example": "allow"
+      ".env.example": "allow",
+      "*.env.example": "allow"
     },
     "edit": {
       "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
       ".env": "deny",
+      "*.env": "deny",
       ".env.*": "deny",
+      ".env.": "deny",
       "*.pem": "deny",
       "*.key": "deny",
-      "*.env.example": "allow",
-      ".env.example": "allow"
+      ".env.example": "allow",
+      "*.env.example": "allow"
     },
-    "bash": "ask"
+    "bash": {
+      "*": "ask",
+      "ls": "allow",
+      "ls *": "allow",
+      "pwd": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git branch*": "allow",
+      "npm run *": "allow",
+      "npm test*": "allow",
+      "npx tsc*": "allow",
+      "npx eslint*": "allow",
+      "echo *": "allow",
+      "cat .env": "deny",
+      "head .env": "deny",
+      "tail .env": "deny",
+      "grep .env": "deny",
+      "less .env": "deny",
+      "type .env": "deny",
+      "Get-Content .env": "deny",
+      "cat *.pem": "deny",
+      "cat *.key": "deny",
+      "type *.pem": "deny",
+      "type *.key": "deny",
+      "Get-Content *.pem": "deny",
+      "Get-Content *.key": "deny"
+    }
   }
 }
