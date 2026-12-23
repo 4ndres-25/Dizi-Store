@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent } from 'react'
-import { FaCloudUploadAlt, FaMagic, FaPlus, FaStar, FaTimes, FaTrash } from 'react-icons/fa'
+import { FaCloudUploadAlt, FaMagic, FaPlus, FaSave, FaStar, FaTimes, FaTrash } from 'react-icons/fa'
 import type { DraftFields, DraftProduct, ImageItem, NoticeKind, ProductSuggestions } from './types'
 import { makeImageId, normalizeEstado, slugify } from './draftUtils'
 import ListField from './ListField'
@@ -19,6 +19,7 @@ type Props = {
   onChange: (patch: Partial<DraftFields>) => void
   onImagesChange: (images: ImageItem[]) => void
   onSaveAndNew: () => void
+  onSaveDraft: () => void
   onDelete: () => void
   busy?: boolean
 }
@@ -78,6 +79,7 @@ function ProductForm({
   onChange,
   onImagesChange,
   onSaveAndNew,
+  onSaveDraft,
   onDelete,
   busy = false,
 }: Props) {
@@ -264,7 +266,9 @@ function ProductForm({
         <strong>Tags de búsqueda</strong> y <strong>Materiales</strong>. El texto se escribe en el
         campo mientras dictas (lo provisional se ajusta al confirmarse) y se añade al final; si
         quieres reemplazar el texto, bórralo antes de dictar. Los cambios recién se aplican al
-        pulsar <strong>Publicar cambios</strong>.
+        pulsar <strong>Publicar cambios</strong>. Si aún te faltan datos o imágenes, pulsa{' '}
+        <strong>Guardar borrador</strong>: queda guardado en este navegador (sin publicar) para
+        terminarlo después.
       </p>
 
       <section className={styles.section}>
@@ -583,16 +587,27 @@ function ProductForm({
       </section>
 
       <div className={styles.formActions}>
-        {isNew && (
+        <div className={styles.formActionsGroup}>
+          {isNew && (
+            <button
+              type="button"
+              className={styles.primaryButton}
+              onClick={onSaveAndNew}
+              disabled={busy}
+            >
+              <FaPlus aria-hidden="true" /> Guardar en cola y crear otro
+            </button>
+          )}
           <button
             type="button"
-            className={styles.primaryButton}
-            onClick={onSaveAndNew}
+            className={styles.secondaryButton}
+            onClick={onSaveDraft}
             disabled={busy}
+            title="Guarda este producto en este navegador aunque esté incompleto; no se publica todavía"
           >
-            <FaPlus aria-hidden="true" /> Guardar en cola y crear otro
+            <FaSave aria-hidden="true" /> Guardar borrador
           </button>
-        )}
+        </div>
         <button type="button" className={styles.dangerButton} onClick={onDelete} disabled={busy}>
           <FaTrash aria-hidden="true" /> {isNew ? 'Quitar borrador' : 'Eliminar producto'}
         </button>
