@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import {
   FaBoxOpen,
   FaCheckCircle,
+  FaClock,
   FaCloudUploadAlt,
   FaExclamationTriangle,
   FaExchangeAlt,
@@ -48,6 +49,7 @@ import {
   toVestido,
   validateDraft,
 } from './draftUtils'
+import { deleteSavedDraft, listSavedDrafts, saveDraftToStorage } from './draftStorage'
 import ProductForm from './ProductForm'
 import { isVoiceSupported } from './useVoiceInput'
 import styles from './Admin.module.css'
@@ -74,11 +76,14 @@ function AdminIndex() {
   const [loginError, setLoginError] = useState('')
 
   const [drafts, setDrafts] = useState<DraftProduct[]>([])
+  const [savedDrafts, setSavedDrafts] = useState<DraftProduct[]>([])
   const [suggestions, setSuggestions] = useState<ProductSuggestions>(EMPTY_SUGGESTIONS)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set())
   const [bulkEstado, setBulkEstado] = useState('Disponible')
   const [search, setSearch] = useState('')
+  const [listMode, setListMode] = useState<'search' | 'latest'>('search')
+  const [latestCount, setLatestCount] = useState('10')
   const [queueSearch, setQueueSearch] = useState('')
   const [loadingCatalog, setLoadingCatalog] = useState(false)
   const [hasChanges, setHasChanges] = useState(false)
@@ -88,6 +93,9 @@ function AdminIndex() {
 
   const draftsRef = useRef<DraftProduct[]>([])
   draftsRef.current = drafts
+  const savedDraftsRef = useRef<DraftProduct[]>([])
+  savedDraftsRef.current = savedDrafts
+  const catalogRef = useRef<Vestido[]>([])
   const legacyDuplicateSlugsRef = useRef<Set<string>>(new Set())
   const selectAllRef = useRef<HTMLInputElement>(null)
   const vocabularyCacheRef = useRef<{
@@ -122,6 +130,7 @@ function AdminIndex() {
   }, [])
 
   const applyCatalog = useCallback((products: Vestido[], selectId: number | null = null) => {
+    catalogRef.current = products
     legacyDuplicateSlugsRef.current = collectDuplicateSlugs(products)
     revokePendingImages(draftsRef.current)
     const nextDrafts = products.map(draftFromVestido)
@@ -172,6 +181,28 @@ function AdminIndex() {
   useEffect(() => {
     return () => {
       revokePendingImages(draftsRef.current)
+      revokePendingImages(savedDraftsRef.current)
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+
+    void listSavedDrafts()
+      .then((items) => {
+        if (cancelled) return
+        setSavedDrafts((previous) => {
+          // Si el usuario ya guardó algo mientras se leía IndexedDB, no lo pisamos.
+          if (previous.length > 0) return previous
+          return items
+        })
+      })
+      .catch(() => {
+        // Sin IndexedDB el panel funciona igual; solo no hay borradores persistentes.
+      })
+
+    return () => {
+      cancelled = true
     }
   }, [])
 
@@ -276,6 +307,131 @@ function AdminIndex() {
       message:
         'Producto en la cola. Puedes añadir el siguiente; el anterior queda en la lista "Nuevos en cola" de la derecha para volver a editarlo. Al final pulsa "Publicar cambios".',
     })
+  }
+
+  const handleSaveDraft = async () => {
+    if (publishing) return
+    const current = draftsRef.current.find((draft) => draft.key === selectedKey)
+    if (!current) return
+
+    try {
+      await saveDraftToStorage(current)
+    } catch (error) {
+      setNotice({
+        kind: 'error',
+        message: error instanceof Error ? error.message : 'No se pudo guardar el borrador.',
+      })
+      return
+    }
+
+    const original =
+      current.originalId !== null
+        ? catalogRef.current.find((product) => product.id === current.originalId)
+        : undefined
+    const restored = original ? draftFromVestido(original) : null
+    const remaining = draftsRef.current.filter((draft) => draft.key !== current.key)
+    const nextDrafts = restored ? [...remaining, restored] : remaining
+
+    setDrafts(nextDrafts)
+    setSavedDrafts((previous) => [
+      { ...current, dirty: true },
+      ...previous.filter((draft) => draft.key !== current.key),
+    ])
+    setSelectedKeys((previous) => {
+      const next = new Set(previous)
+      next.delete(current.key)
+      return next
+    })
+    setSelectedKey(restored ? restored.key : null)
+    setHasChanges(nextDrafts.some((draft) => draft.originalId === null || draft.dirty))
+    setNotice({
+      kind: 'success',
+      message:
+        'Borrador guardado en este navegador aunque esté incompleto. Está en «Borradores guardados» y sobrevive a recargas; ábrelo cuando quieras terminarlo y publicarlo.',
+    })
+  }
+
+  const handleOpenSavedDraft = (key: string) => {
+    const saved = savedDraftsRef.current.find((draft) => draft.key === key)
+    if (!saved) return
+
+    const existing =
+      saved.originalId !== null
+        ? draftsRef.current.find((draft) => draft.originalId === saved.originalId)
+        : draftsRef.current.find((draft) => draft.key === saved.key)
+
+    if (
+      existing &&
+      existing.dirty &&
+      !window.confirm(
+        'Ya tienes cambios sin publicar en este producto. ¿Reemplazarlos con el borrador guardado?',
+      )
+    ) {
+      return
+    }
+
+    const reopened: DraftProduct = { ...saved, dirty: true }
+    const nextDrafts = existing
+      ? draftsRef.current.map((draft) => (draft.key === existing.key ? reopened : draft))
+      : [...draftsRef.current, reopened]
+
+    if (existing) revokePendingImages([existing])
+
+    setDrafts(nextDrafts)
+    setSavedDrafts((previous) => previous.filter((draft) => draft.key !== key))
+    setSelectedKey(reopened.key)
+    setHasChanges(true)
+    setNotice({
+      kind: 'info',
+      message:
+        'Borrador abierto en el editor. Revisa los datos y pulsa «Publicar cambios» cuando esté listo.',
+    })
+    void deleteSavedDraft(key).catch(() => {
+      // Si no se pudo borrar del almacenamiento, reaparecerá al recargar; no bloquea la edición.
+    })
+  }
+
+  const handleDeleteSavedDraft = (key: string) => {
+    const target = savedDraftsRef.current.find((draft) => draft.key === key)
+    if (!target) return
+    const name = target.fields.name.trim() || 'este borrador'
+    if (!window.confirm(`¿Eliminar el borrador guardado "${name}"?`)) return
+
+    revokePendingImages([target])
+    setSavedDrafts((previous) => previous.filter((draft) => draft.key !== key))
+    setNotice({ kind: 'info', message: 'Borrador guardado eliminado.' })
+    void deleteSavedDraft(key).catch((error) => {
+      setNotice({
+        kind: 'error',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'No se pudo eliminar el borrador guardado del navegador.',
+      })
+    })
+  }
+
+  const handleToggleLatest = () => {
+    if (listMode === 'latest' && !search.trim()) {
+      setListMode('search')
+      return
+    }
+    setSearch('')
+    setListMode('latest')
+  }
+
+  const handleLatestCountChange = (value: string) => {
+    setLatestCount(value)
+    if (value.trim()) {
+      setSearch('')
+      setListMode('latest')
+    }
+  }
+
+  const handleLatestPreset = (value: number) => {
+    setLatestCount(String(value))
+    setSearch('')
+    setListMode('latest')
   }
 
   const handleDelete = () => {
@@ -589,11 +745,33 @@ function AdminIndex() {
     return next
   }, [drafts])
 
-  const filteredDrafts = useMemo(
-    () =>
-      trimmedSearch ? drafts.filter((draft) => draftMatchesQuery(draft, search)) : [],
-    [drafts, search, trimmedSearch],
-  )
+  const latestLimit = useMemo(() => {
+    const parsed = Number.parseInt(latestCount, 10)
+    if (!Number.isFinite(parsed) || parsed < 1) return 10
+    return Math.min(parsed, 9999)
+  }, [latestCount])
+
+  const latestDrafts = useMemo(() => {
+    const sorted = [...drafts].sort((a, b) => {
+      const idA = Number.parseInt(a.fields.id.trim(), 10)
+      const idB = Number.parseInt(b.fields.id.trim(), 10)
+      const validA = Number.isFinite(idA)
+      const validB = Number.isFinite(idB)
+      if (validA && validB) return idB - idA
+      if (validA) return -1
+      if (validB) return 1
+      return 0
+    })
+    return sorted.slice(0, latestLimit)
+  }, [drafts, latestLimit])
+
+  const showingLatest = listMode === 'latest' && !trimmedSearch
+
+  const filteredDrafts = useMemo(() => {
+    if (trimmedSearch) return drafts.filter((draft) => draftMatchesQuery(draft, search))
+    if (listMode === 'latest') return latestDrafts
+    return []
+  }, [drafts, search, trimmedSearch, listMode, latestDrafts])
 
   const visibleKeys = useMemo(
     () => filteredDrafts.map((draft) => draft.key),
@@ -754,6 +932,7 @@ function AdminIndex() {
             <h1 className={styles.topbarTitle}>Panel de administración</h1>
             <p className={styles.topbarSubtitle}>
               Catálogo local · {drafts.length} producto(s) · {queuedDrafts.length} en cola
+              {savedDrafts.length > 0 ? ` · ${savedDrafts.length} borrador(es) guardado(s)` : ''}
               {hasChanges ? ' · cambios sin publicar' : ''}
             </p>
           </div>
@@ -855,6 +1034,53 @@ function AdminIndex() {
             </button>
           </div>
 
+          <div className={styles.latestBar}>
+            <button
+              type="button"
+              className={`${styles.latestButton} ${
+                showingLatest ? styles.latestButtonActive : ''
+              }`}
+              onClick={handleToggleLatest}
+              aria-pressed={showingLatest}
+              title="Mostrar los productos más recientes según el ID (de mayor a menor)"
+            >
+              <FaClock aria-hidden="true" /> Últimos
+            </button>
+            <label className={styles.latestCountLabel}>
+              Cantidad
+              <input
+                className={styles.latestCount}
+                type="number"
+                min={1}
+                max={9999}
+                inputMode="numeric"
+                value={latestCount}
+                onChange={(event) => handleLatestCountChange(event.target.value)}
+                onBlur={() => {
+                  if (latestCount.trim() !== String(latestLimit)) {
+                    setLatestCount(String(latestLimit))
+                  }
+                }}
+                aria-label="Cantidad de últimos productos a mostrar"
+              />
+            </label>
+            <div className={styles.latestPresets}>
+              {[5, 10, 15].map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={`${styles.latestPreset} ${
+                    latestLimit === value ? styles.latestPresetActive : ''
+                  }`}
+                  onClick={() => handleLatestPreset(value)}
+                  aria-pressed={latestLimit === value}
+                >
+                  {value}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className={styles.selectAllRow}>
             <label className={styles.selectAllLabel}>
               <input
@@ -863,13 +1089,21 @@ function AdminIndex() {
                 className={styles.rowCheckbox}
                 checked={allVisibleSelected}
                 onChange={toggleSelectAllVisible}
-                disabled={!trimmedSearch}
-                title={trimmedSearch ? undefined : 'Busca primero para poder seleccionar productos'}
+                disabled={filteredDrafts.length === 0}
+                title={
+                  filteredDrafts.length === 0
+                    ? 'Busca o pulsa «Últimos» para poder seleccionar productos'
+                    : undefined
+                }
               />
               Seleccionar todos
             </label>
             <span className={styles.selectionCount}>
-              {selectedKeys.size > 0 ? `${selectedKeys.size} marcado(s)` : ''}
+              {selectedKeys.size > 0
+                ? `${selectedKeys.size} marcado(s)`
+                : showingLatest
+                  ? `Últimos ${filteredDrafts.length}`
+                  : ''}
             </span>
           </div>
 
@@ -917,13 +1151,14 @@ function AdminIndex() {
 
           <div className={styles.productList}>
             {loadingCatalog && <p className={styles.emptyList}>Cargando catálogo…</p>}
-            {!loadingCatalog && !trimmedSearch && (
+            {!loadingCatalog && filteredDrafts.length === 0 && (
               <p className={styles.emptyList}>
-                Escribe en el buscador para ver productos del catálogo.
+                {trimmedSearch
+                  ? 'No hay productos que coincidan.'
+                  : listMode === 'latest'
+                    ? 'El catálogo está vacío.'
+                    : 'Escribe en el buscador para ver productos del catálogo, o pulsa «Últimos».'}
               </p>
-            )}
-            {!loadingCatalog && trimmedSearch && filteredDrafts.length === 0 && (
-              <p className={styles.emptyList}>No hay productos que coincidan.</p>
             )}
             {!loadingCatalog &&
               filteredDrafts.map((draft) => {
@@ -990,6 +1225,7 @@ function AdminIndex() {
               onChange={handleFieldsChange}
               onImagesChange={handleImagesChange}
               onSaveAndNew={handleSaveAndNew}
+              onSaveDraft={() => void handleSaveDraft()}
               onDelete={handleDelete}
               busy={publishing}
             />
@@ -1070,6 +1306,63 @@ function AdminIndex() {
                     </span>
                     {hasPending && <span className={styles.badgePending}>IMG</span>}
                   </button>
+                )
+              })
+            )}
+          </div>
+
+          <div className={styles.savedHeader}>
+            <h2 className={styles.queueTitle}>Borradores guardados</h2>
+            <span className={styles.queueCount}>{savedDrafts.length}</span>
+          </div>
+          <p className={styles.savedHint}>
+            Productos incompletos guardados en este navegador (sobreviven a recargas). Haz clic para
+            abrirlos en el editor.
+          </p>
+          <div className={styles.savedList}>
+            {savedDrafts.length === 0 ? (
+              <p className={styles.queueEmpty}>
+                Usa <strong>Guardar borrador</strong> en el formulario para guardar un producto
+                incompleto y terminarlo después.
+              </p>
+            ) : (
+              savedDrafts.map((draft) => {
+                const thumb = firstImageSource(draft.images)
+                const hasPending = draft.images.some((image) => image.kind === 'pending')
+                return (
+                  <div key={draft.key} className={styles.savedRowWrap}>
+                    <button
+                      type="button"
+                      className={styles.queueRow}
+                      onClick={() => handleOpenSavedDraft(draft.key)}
+                      title="Abrir en el editor"
+                    >
+                      <span className={styles.thumb}>
+                        {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span>—</span>}
+                      </span>
+                      <span className={styles.productRowText}>
+                        <span className={styles.productRowName}>
+                          {draft.fields.name.trim() || '(Sin nombre)'}
+                        </span>
+                        <span className={styles.productRowMeta}>
+                          #{draft.fields.id || '?'} ·{' '}
+                          {draft.fields.price ? `Bs ${draft.fields.price}` : 'sin precio'}
+                        </span>
+                      </span>
+                      {hasPending && <span className={styles.badgePending}>IMG</span>}
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.savedDelete}
+                      onClick={() => handleDeleteSavedDraft(draft.key)}
+                      title="Eliminar borrador guardado"
+                      aria-label={`Eliminar borrador guardado ${
+                        draft.fields.name.trim() || 'sin nombre'
+                      }`}
+                    >
+                      <FaTrash aria-hidden="true" />
+                    </button>
+                  </div>
                 )
               })
             )}
