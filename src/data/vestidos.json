@@ -683,7 +683,7 @@
   },
   {
     "id": 27,
-    "name": "Vestido corto café con beige ",
+    "name": "Vestido corto café con beige",
     "category": "vestidos",
     "largo_del_producto": "Corto",
     "descripcion": "Vestido corto café con beige , con nudo en cuello, con espalda escotada.",
@@ -1206,7 +1206,7 @@
   },
   {
     "id": 47,
-    "name": "Vestido 3/4 blanco de satin ",
+    "name": "Vestido 3/4 blanco de satin",
     "category": "vestidos",
     "largo_del_producto": "3/4",
     "descripcion": "Vestido 3/4 blanco de satin, con drapeado en busto y abdomen, con abertura en falda baja.",
@@ -1564,7 +1564,7 @@
   },
   {
     "id": 63,
-    "name": "Vestido corto blanco con encage ",
+    "name": "Vestido corto blanco con encage",
     "category": "vestidos",
     "largo_del_producto": "Corto",
     "descripcion": "Vestido corto blanco con encage, strapless.",
@@ -1642,7 +1642,7 @@
     "name": "Vestido 3/4 azul electrico con corset",
     "category": "vestidos",
     "largo_del_producto": "3/4",
-    "descripcion": "Vestido 3/4 azul electrico con corset y push up ",
+    "descripcion": "Vestido 3/4 azul electrico con corset y push up",
     "color": "Azul",
     "tono": "Azul electrico",
     "tipo_tela": "Satin",
@@ -1871,7 +1871,7 @@
     "name": "Vestido largo corte sirena con lentejuelas hombros descubiertos con holanes en hombros",
     "category": "vestidos",
     "largo_del_producto": "Largo",
-    "descripcion": " Vestido largo corte sirena con lentejuelas hombros descubiertos con holanes en hombros",
+    "descripcion": "Vestido largo corte sirena con lentejuelas hombros descubiertos con holanes en hombros",
     "color": "Azul marino",
     "tono": "Azul marino",
     "tipo_tela": "algodón",
@@ -3056,7 +3056,7 @@
   },
   {
     "id": 134,
-    "name": "Vestido corto de glitter con mangas largas ",
+    "name": "Vestido corto de glitter con mangas largas",
     "category": "vestidos",
     "largo_del_producto": "Corto",
     "descripcion": "Vestido corto de glitter con mangas largas y espalda cerrada.",
@@ -3398,7 +3398,7 @@
   },
   {
     "id": 147,
-    "name": "Vestido largo strapless con cancan y lentejuelas con corset ",
+    "name": "Vestido largo strapless con cancan y lentejuelas con corset",
     "category": "vestidos",
     "largo_del_producto": "Largo",
     "descripcion": "Vestido largo strapless con cancan y lentejuelas con corset y cierre",
@@ -6169,44 +6169,6 @@
     "mangas": "Sin mangas",
     "corte": "Sirena",
     "slug": "Vestido-largo-Corte-en-A-con-manga-caida,-varillas-y-abertura"
-  },
-  {
-    "id": 220,
-    "name": "Vestido largo verde olivo strapless con perlas en busto",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo verde olivo con perlas en busto, corte sirena con abertura strapless",
-    "color": "Verde",
-    "tono": "Olivo",
-    "tipo_tela": "Satin",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 270,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "verde claro",
-      "verdes",
-      "verde olivo",
-      "largo",
-      "largos",
-      "strapless",
-      "perlas"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260728_221834.png",
-      "https://cdn.dizi-store.com/IMG_20260728_221844.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Perlas"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-verde-olivo-strapless-con-perlas-en-busto"
   },
   {
     "id": 221,
@@ -9012,44 +8974,6 @@
     "slug": "Vestido-largo-Corte-en-A-asimetrico-de-gaza-con-abertura-y-drapeado"
   },
   {
-    "id": 294,
-    "name": "Vestido largo Corte en A asimetrico de gaza con abertura y drapeado",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo Corte en A asimetrico de gaza con abertura y drapeado",
-    "color": "Azul petroleo",
-    "tono": "Azul petroleo",
-    "tipo_tela": "Gaza",
-    "tallas": [
-      "M"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "largo",
-      "a",
-      "azul petroleo",
-      "azules",
-      "asimetrico",
-      "con abertura",
-      "drapeado",
-      "azul acero"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "A",
-    "slug": "Vestido-largo-Corte-en-A-asimetrico-de-gaza-con-abertura-y-drapeado"
-  },
-  {
     "id": 295,
     "name": "Vestido largo corte en A asimetrico de gaza con abertura con corset",
     "category": "vestidos",
@@ -9389,6 +9313,44 @@
     "slug": "Vestido-largo-corte-sirena-con-perlas,-varillas-y-abertira-al-medio"
   },
   {
+    "id": 220,
+    "name": "Vestido largo verde olivo strapless con perlas en busto",
+    "category": "vestidos",
+    "largo_del_producto": "Largo",
+    "descripcion": "Vestido largo verde olivo con perlas en busto, corte sirena con abertura strapless",
+    "color": "Verde",
+    "tono": "Olivo",
+    "tipo_tela": "Satin",
+    "tallas": [
+      "XS"
+    ],
+    "estado": "Disponible",
+    "price": 280,
+    "currency": "BOB",
+    "tags": [
+      "fiesta",
+      "noche",
+      "verde claro",
+      "verdes",
+      "verde olivo",
+      "largo",
+      "largos",
+      "strapless",
+      "perlas"
+    ],
+    "image": [
+      "https://cdn.dizi-store.com/8531f77f-be26-4ac2-b500-08d774357f96.jpg",
+      "https://cdn.dizi-store.com/ea65a495-8934-4356-896d-3c96101c8370.png"
+    ],
+    "stock": 1,
+    "materiales": [
+      "Perlas"
+    ],
+    "mangas": "Sin mangas",
+    "corte": "Sirena",
+    "slug": "Vestido-largo-verde-olivo-strapless-con-perlas-en-busto"
+  },
+  {
     "id": 304,
     "name": "Vestido largo Corte en A con abertura, corset, cola y push up",
     "category": "vestidos",
@@ -9401,7 +9363,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9414,8 +9376,8 @@
       "push up"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/afdbbbe8-f676-4c5f-a4da-2cce379fe393.png",
+      "https://cdn.dizi-store.com/5ca9c215-33af-4e27-b77f-1776b24288a4.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9451,8 +9413,8 @@
       "perlas"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/8b2e899e-6b9b-49f2-b915-f47e3fcf07e7.png",
+      "https://cdn.dizi-store.com/eec7086c-6d69-482b-ad49-da0120c1a5f2.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9475,7 +9437,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9488,8 +9450,8 @@
       "straples"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/72954dcb-fc60-4eb1-ab3b-3521c42344b5.png",
+      "https://cdn.dizi-store.com/d1ea54fa-8e2a-439b-858d-7db9a2c95eff.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9512,7 +9474,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9525,8 +9487,8 @@
       "tull"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/b44929e5-9b26-4e44-be03-f3c159ad1d6a.png",
+      "https://cdn.dizi-store.com/93ea269e-03ac-439f-822b-9768989ea852.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9549,7 +9511,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9561,8 +9523,8 @@
       "largo"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/b3f91ad3-55ea-4e39-b837-967bfd488787.png",
+      "https://cdn.dizi-store.com/1e8c9d99-4646-4e70-a152-c692679107f4.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9585,7 +9547,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 850,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9597,8 +9559,8 @@
       "capa"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/20079243-0662-4f42-96c0-a2724f32a77c.png",
+      "https://cdn.dizi-store.com/352e06a8-daf3-44b4-85ae-9559192b84da.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9607,6 +9569,44 @@
     "mangas": "Sin mangas",
     "corte": "Sirena",
     "slug": "Vestido-largo-corte-sirena-con-perlas,-canutillos-y-lentejeulas,-con-capa-de-tull-y-abertura"
+  },
+  {
+    "id": 294,
+    "name": "Vestido largo Corte en A asimetrico de gaza con abertura y drapeado",
+    "category": "vestidos",
+    "largo_del_producto": "Largo",
+    "descripcion": "Vestido largo Corte en A asimetrico de gaza con abertura y drapeado",
+    "color": "Azul petroleo",
+    "tono": "Azul petroleo",
+    "tipo_tela": "Gaza",
+    "tallas": [
+      "M"
+    ],
+    "estado": "Disponible",
+    "price": 250,
+    "currency": "BOB",
+    "tags": [
+      "noche",
+      "largo",
+      "a",
+      "azul petroleo",
+      "azules",
+      "asimetrico",
+      "con abertura",
+      "drapeado",
+      "azul acero"
+    ],
+    "image": [
+      "https://cdn.dizi-store.com/3fd54afb-1e5e-464a-935a-31eab96f6979.png",
+      "https://cdn.dizi-store.com/017bcca0-f9d2-43a2-9e4d-94aa41de48d6.png"
+    ],
+    "stock": 1,
+    "materiales": [
+      "Cierre"
+    ],
+    "mangas": "Sin mangas",
+    "corte": "A",
+    "slug": "Vestido-largo-Corte-en-A-asimetrico-de-gaza-con-abertura-y-drapeado"
   },
   {
     "id": 310,
@@ -9621,7 +9621,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9633,8 +9633,8 @@
       "cierre"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/f8cb6e57-8282-428e-ab73-b37e765837bc.png",
+      "https://cdn.dizi-store.com/36a13e7f-27e7-4be9-98d6-faac393a29c2.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9657,7 +9657,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9669,8 +9669,8 @@
       "corset"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/0af7c499-288d-4d15-8001-1385f3aa2980.png",
+      "https://cdn.dizi-store.com/68a66bf9-3eb9-499f-a32d-bebecba3923a.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9693,7 +9693,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9705,8 +9705,8 @@
       "corset"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/d6db624a-a1aa-40b4-92e6-622bdefc2318.png",
+      "https://cdn.dizi-store.com/0fab4d82-a33f-458e-a08c-fbe7b0b8e3c5.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9729,7 +9729,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9741,8 +9741,8 @@
       "corset"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/104e9eea-f2a2-48e6-a423-a7c5433715df.png",
+      "https://cdn.dizi-store.com/65aa5a70-5519-4da7-89fb-6091a13edd56.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9765,7 +9765,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 300,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9778,8 +9778,8 @@
       "lila"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/fd8697d1-8222-4bc3-90a2-d3bc85d8f7b0.png",
+      "https://cdn.dizi-store.com/21d6d024-de6a-4906-9b51-498f873beaf7.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9802,7 +9802,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9815,8 +9815,8 @@
       "push up"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/6ea65719-f914-47e8-8199-1294bb25f7b0.png",
+      "https://cdn.dizi-store.com/cd89c8d9-8661-400b-a756-d519b03b1a30.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9839,7 +9839,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9851,8 +9851,8 @@
       "cierre"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/6249e618-fca3-4205-a5e6-e4a6650cf802.png",
+      "https://cdn.dizi-store.com/fd7b0e52-feed-470e-a242-b209749a53f8.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9875,7 +9875,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9887,8 +9887,8 @@
       "cierre"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/eaf111a2-56ed-4e1c-93e9-6dc8293715b2.png",
+      "https://cdn.dizi-store.com/c61b2a09-722d-402c-9a21-085224f0c42e.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9911,7 +9911,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9923,8 +9923,8 @@
       "tiras regulables"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/e7e846cd-1850-41c8-965b-9840b9011d8e.png",
+      "https://cdn.dizi-store.com/3c99f596-21a8-4b7e-9942-85cf017945ca.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9947,7 +9947,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9959,8 +9959,8 @@
       "corset"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/432b6730-063e-4b2e-8ff6-cdc1212c8d05.png",
+      "https://cdn.dizi-store.com/7b3c9c14-f5d3-4d53-b9e7-e0a37d93eefb.png"
     ],
     "stock": 1,
     "materiales": [
@@ -9983,7 +9983,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 320,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9995,8 +9995,8 @@
       "cierre"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/305d7ba2-d16f-4a15-ac17-44096d35b537.png",
+      "https://cdn.dizi-store.com/c083ef93-1422-4566-9838-cb74f775f50d.png"
     ],
     "stock": 1,
     "materiales": [
@@ -10019,7 +10019,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -10031,8 +10031,8 @@
       "tableado"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/7035c3f7-00e0-4ca0-a816-eb331864fa9c.png",
+      "https://cdn.dizi-store.com/13193318-286c-4957-9b36-b973bf5afcb7.png"
     ],
     "stock": 1,
     "materiales": [
@@ -10055,7 +10055,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -10066,8 +10066,8 @@
       "con abertura"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/5c3cbe96-89fc-498d-ae75-096c07ba7251.png",
+      "https://cdn.dizi-store.com/449efd83-5cab-4e6e-bb77-d09fa562f406.png"
     ],
     "stock": 1,
     "materiales": [
@@ -10090,7 +10090,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -10102,8 +10102,8 @@
       "straples"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/0add5d96-21f8-4068-953c-3415d61d2632.png",
+      "https://cdn.dizi-store.com/266b5d97-b804-4c33-9734-8771b1a827bb.png"
     ],
     "stock": 1,
     "materiales": [
