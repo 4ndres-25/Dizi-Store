@@ -6,6 +6,8 @@ import type { Plugin } from 'vite'
 import { loadEnv } from 'vite'
 import { AwsClient } from 'aws4fetch'
 import type { Vestido } from '../src/types/Vestidos'
+import type { PriceList, PricingConfig } from '../src/types/Precios'
+import { createDefaultPricing, STANDARD_LIST_ID } from '../src/utils/precios'
 
 /**
  * Panel de administración local.
@@ -30,6 +32,7 @@ const LOGIN_WINDOW_MS = 15 * 60 * 1000
 const MAX_LOGIN_ATTEMPTS = 5
 const MIN_PLAIN_PASSWORD_LENGTH = 8
 const CATALOG_RELATIVE_PATH = path.join('src', 'data', 'vestidos.json')
+const PRICING_RELATIVE_PATH = path.join('src', 'data', 'precios.json')
 
 const ALLOWED_IMAGES: Record<string, { ext: string }> = {
   'image/jpeg': { ext: 'jpg' },
@@ -474,6 +477,122 @@ function validateProducts(input: unknown, legacyDuplicateSlugs: Set<string>): Ve
   return products
 }
 
+function validatePricing(input: unknown): PricingConfig {
+  if (!isRecord(input)) throw new HttpError(400, 'La configuración de precios debe ser un objeto.')
+
+  const errors: string[] = []
+  const activeListId = typeof input.activeListId === 'string' ? input.activeListId.trim() : ''
+  if (!activeListId) errors.push('"activeListId" debe ser el id de una lista de precios.')
+
+  const lists: PriceList[] = []
+  const seenIds = new Set<string>()
+
+  if (!Array.isArray(input.lists) || input.lists.length === 0) {
+    errors.push('"lists" debe ser una lista con al menos la lista estándar.')
+  } else {
+    input.lists.forEach((raw, index) => {
+      const position = `Lista de precios #${index + 1}`
+      if (!isRecord(raw)) {
+        errors.push(`${position}: debe ser un objeto.`)
+        return
+      }
+
+      const fieldErrors: string[] = []
+      const id = typeof raw.id === 'string' ? raw.id.trim() : ''
+      const name = typeof raw.name === 'string' ? raw.name.trim() : ''
+      const percent = typeof raw.percent === 'number' ? raw.percent : Number.NaN
+      const isStandard = typeof raw.isStandard === 'boolean' ? raw.isStandard : null
+
+      if (!id) fieldErrors.push('"id" no puede estar vacío.')
+      else if (!/^[A-Za-z0-9_-]+$/.test(id)) fieldErrors.push('"id" solo puede usar letras, números, guiones y guion bajo.')
+      if (!name) fieldErrors.push('"name" no puede estar vacío.')
+      if (isStandard === null) fieldErrors.push('"isStandard" debe ser booleano.')
+      if (!Number.isFinite(percent)) fieldErrors.push('"percent" debe ser un número.')
+      else if (isStandard && percent !== 0) fieldErrors.push('La lista estándar debe tener "percent" 0.')
+      else if (!isStandard && (percent <= -100 || percent > 1000)) {
+        fieldErrors.push('El ajuste porcentual debe ser mayor que -100% y menor o igual a 1000%.')
+      }
+
+      const overrides: Record<string, number> = {}
+      if (!isRecord(raw.overrides)) {
+        fieldErrors.push('"overrides" debe ser un objeto por ID de producto.')
+      } else {
+        for (const [productId, value] of Object.entries(raw.overrides)) {
+          if (!/^\d+$/.test(productId)) {
+            fieldErrors.push(`ID de producto inválido en precios manuales: "${productId}".`)
+          } else if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+            fieldErrors.push(`El precio manual del producto ${productId} debe ser un número mayor o igual a 0.`)
+          } else {
+            overrides[productId] = value
+          }
+        }
+        if (isStandard && Object.keys(raw.overrides).length > 0) {
+          fieldErrors.push('La lista estándar no admite precios editados manualmente.')
+        }
+      }
+
+      if (id) {
+        if (seenIds.has(id)) fieldErrors.push(`El id de lista "${id}" está repetido.`)
+        seenIds.add(id)
+      }
+
+      if (fieldErrors.length > 0) {
+        errors.push(`${position}${name ? ` (${name})` : ''}: ${fieldErrors.join(' ')}`)
+        return
+      }
+
+      lists.push({
+        id,
+        name,
+        percent: isStandard ? 0 : percent,
+        isStandard: Boolean(isStandard),
+        overrides: isStandard ? {} : overrides,
+      })
+    })
+  }
+
+  const standardLists = lists.filter((list) => list.isStandard)
+  if (lists.length > 0) {
+    if (standardLists.length !== 1) {
+      errors.push('Debe existir exactamente una lista de precios estándar.')
+    } else if (standardLists[0]?.id !== STANDARD_LIST_ID) {
+      errors.push(`La lista estándar debe tener id "${STANDARD_LIST_ID}".`)
+    }
+    if (activeListId && !lists.some((list) => list.id === activeListId)) {
+      errors.push(`"activeListId" apunta a una lista inexistente: "${activeListId}".`)
+    }
+  }
+
+  if (errors.length > 0) {
+    const visibleErrors = errors.slice(0, 12)
+    const suffix = errors.length > visibleErrors.length ? `\n... y ${errors.length - visibleErrors.length} errores más.` : ''
+    throw new HttpError(400, `No se guardó la configuración de precios por errores de validación:\n${visibleErrors.join('\n')}${suffix}`)
+  }
+
+  return {
+    version: 1,
+    activeListId: activeListId || STANDARD_LIST_ID,
+    lists,
+  }
+}
+
+function prunePricing(pricing: PricingConfig, products: Vestido[]): PricingConfig {
+  const productIds = new Set(products.map((product) => String(product.id)))
+  return {
+    ...pricing,
+    lists: pricing.lists.map((list) =>
+      list.isStandard
+        ? { ...list, percent: 0, overrides: {} }
+        : {
+            ...list,
+            overrides: Object.fromEntries(
+              Object.entries(list.overrides).filter(([productId]) => productIds.has(productId)),
+            ),
+          },
+    ),
+  }
+}
+
 async function readCatalog(root: string): Promise<Vestido[]> {
   const filePath = path.join(root, CATALOG_RELATIVE_PATH)
   const contents = await fs.readFile(filePath, 'utf8')
@@ -482,10 +601,33 @@ async function readCatalog(root: string): Promise<Vestido[]> {
   return parsed as Vestido[]
 }
 
-async function writeCatalog(root: string, products: Vestido[]): Promise<void> {
-  const filePath = path.join(root, CATALOG_RELATIVE_PATH)
+async function readPricing(root: string): Promise<PricingConfig> {
+  const filePath = path.join(root, PRICING_RELATIVE_PATH)
+  let contents: string
+  try {
+    contents = await fs.readFile(filePath, 'utf8')
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return createDefaultPricing()
+    throw error
+  }
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(contents) as unknown
+  } catch {
+    throw new HttpError(500, 'precios.json no contiene JSON válido.')
+  }
+
+  try {
+    return validatePricing(parsed)
+  } catch (error) {
+    throw new HttpError(500, error instanceof Error ? error.message : 'precios.json no es válido.')
+  }
+}
+
+async function writeJsonAtomic(filePath: string, data: unknown): Promise<void> {
   const tempPath = `${filePath}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`
-  const contents = `${JSON.stringify(products, null, 2)}\n`
+  const contents = `${JSON.stringify(data, null, 2)}\n`
 
   await fs.writeFile(tempPath, contents, 'utf8')
   try {
@@ -494,6 +636,14 @@ async function writeCatalog(root: string, products: Vestido[]): Promise<void> {
     await fs.copyFile(tempPath, filePath)
     await fs.unlink(tempPath).catch(() => undefined)
   }
+}
+
+async function writeCatalog(root: string, products: Vestido[]): Promise<void> {
+  await writeJsonAtomic(path.join(root, CATALOG_RELATIVE_PATH), products)
+}
+
+async function writePricing(root: string, pricing: PricingConfig): Promise<void> {
+  await writeJsonAtomic(path.join(root, PRICING_RELATIVE_PATH), pricing)
 }
 
 async function handleAdminRequest(
@@ -573,8 +723,8 @@ async function handleAdminRequest(
   requireSession(req)
 
   if (route === '/catalog' && method === 'GET') {
-    const products = await readCatalog(root)
-    sendJson(res, 200, { products })
+    const [products, pricing] = await Promise.all([readCatalog(root), readPricing(root)])
+    sendJson(res, 200, { products, pricing })
     return
   }
 
@@ -595,8 +745,13 @@ async function handleAdminRequest(
       // Si no se puede leer el catálogo actual, no se permiten slugs duplicados.
     }
     const products = validateProducts(body.products, legacyDuplicateSlugs)
+    const pricing = prunePricing(
+      body.pricing === undefined ? await readPricing(root) : validatePricing(body.pricing),
+      products,
+    )
     await writeCatalog(root, products)
-    sendJson(res, 200, { ok: true, count: products.length })
+    await writePricing(root, pricing)
+    sendJson(res, 200, { ok: true, count: products.length, pricing })
     return
   }
 

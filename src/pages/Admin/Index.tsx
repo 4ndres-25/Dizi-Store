@@ -15,9 +15,11 @@ import {
   FaSearch,
   FaSignOutAlt,
   FaSyncAlt,
+  FaTag,
   FaTimes,
   FaTrash,
 } from 'react-icons/fa'
+import type { PricingConfig } from '../../types/Precios'
 import type { Vestido } from '../../types/Vestidos'
 import type {
   DraftFields,
@@ -27,6 +29,7 @@ import type {
   NoticeKind,
   ProductSuggestions,
 } from './types'
+import type { CatalogPayload } from './api'
 import {
   ApiError,
   fetchCatalog,
@@ -51,7 +54,9 @@ import {
 } from './draftUtils'
 import { deleteSavedDraft, listSavedDrafts, saveDraftToStorage } from './draftStorage'
 import ProductForm from './ProductForm'
+import PricingPanel from './PricingPanel'
 import { isVoiceSupported } from './useVoiceInput'
+import { createDefaultPricing, getActivePriceList } from '../../utils/precios'
 import styles from './Admin.module.css'
 
 type AuthState = 'checking' | 'out' | 'in'
@@ -90,11 +95,15 @@ function AdminIndex() {
   const [publishing, setPublishing] = useState(false)
   const [publishProgress, setPublishProgress] = useState('')
   const [notice, setNotice] = useState<Notice | null>(null)
+  const [pricing, setPricing] = useState<PricingConfig>(() => createDefaultPricing())
+  const [pricingOpen, setPricingOpen] = useState(false)
 
   const draftsRef = useRef<DraftProduct[]>([])
   draftsRef.current = drafts
   const savedDraftsRef = useRef<DraftProduct[]>([])
   savedDraftsRef.current = savedDrafts
+  const pricingRef = useRef<PricingConfig>(pricing)
+  pricingRef.current = pricing
   const catalogRef = useRef<Vestido[]>([])
   const legacyDuplicateSlugsRef = useRef<Set<string>>(new Set())
   const selectAllRef = useRef<HTMLInputElement>(null)
@@ -127,11 +136,18 @@ function AdminIndex() {
     setLoginError(message)
     setNotice(null)
     setPublishProgress('')
+    setPricingOpen(false)
+    const defaultPricing = createDefaultPricing()
+    pricingRef.current = defaultPricing
+    setPricing(defaultPricing)
   }, [])
 
-  const applyCatalog = useCallback((products: Vestido[], selectId: number | null = null) => {
+  const applyCatalog = useCallback((data: CatalogPayload, selectId: number | null = null) => {
+    const { products, pricing: nextPricing } = data
     catalogRef.current = products
     legacyDuplicateSlugsRef.current = collectDuplicateSlugs(products)
+    pricingRef.current = nextPricing
+    setPricing(nextPricing)
     revokePendingImages(draftsRef.current)
     const nextDrafts = products.map(draftFromVestido)
     setDrafts(nextDrafts)
@@ -157,9 +173,9 @@ function AdminIndex() {
           setAuthState('out')
           return
         }
-        const products = await fetchCatalog()
+        const catalog = await fetchCatalog()
         if (cancelled) return
-        applyCatalog(products)
+        applyCatalog(catalog)
         setAuthState('in')
       } catch (error) {
         if (cancelled) return
@@ -223,8 +239,8 @@ function AdminIndex() {
     setLoginError('')
     try {
       await login(username, password)
-      const products = await fetchCatalog()
-      applyCatalog(products)
+      const catalog = await fetchCatalog()
+      applyCatalog(catalog)
       setPassword('')
       setShowPassword(false)
       setAuthState('in')
@@ -254,7 +270,28 @@ function AdminIndex() {
     setShowPassword(false)
     setLoginError('')
     setAuthState('out')
+    setPricingOpen(false)
+    const defaultPricing = createDefaultPricing()
+    pricingRef.current = defaultPricing
+    setPricing(defaultPricing)
   }
+
+  const handlePricingChange = useCallback((next: PricingConfig) => {
+    pricingRef.current = next
+    setPricing(next)
+    setHasChanges(true)
+  }, [])
+
+  const handleStandardPriceChange = useCallback((draftKey: string, value: string) => {
+    setDrafts((previous) =>
+      previous.map((draft) =>
+        draft.key === draftKey
+          ? { ...draft, fields: { ...draft.fields, price: value }, dirty: true }
+          : draft,
+      ),
+    )
+    setHasChanges(true)
+  }, [])
 
   const handleNewProduct = () => {
     const draft = createEmptyDraft(nextProductId(draftsRef.current))
@@ -550,9 +587,12 @@ function AdminIndex() {
     if (!window.confirm('¿Descartar todos los cambios sin publicar?')) return
     setLoadingCatalog(true)
     try {
-      const products = await fetchCatalog()
-      applyCatalog(products)
-      setNotice({ kind: 'info', message: 'Cambios descartados. Se recargó el catálogo guardado.' })
+      const catalog = await fetchCatalog()
+      applyCatalog(catalog)
+      setNotice({
+        kind: 'info',
+        message: 'Cambios descartados. Se recargaron el catálogo y los precios guardados.',
+      })
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
         expireSession()
@@ -668,9 +708,10 @@ function AdminIndex() {
         }
       }
 
-      setPublishProgress('Guardando src/data/vestidos.json…')
+      setPublishProgress('Guardando catálogo y precios…')
       const products = working.map(toVestido)
-      const saved = await saveCatalog(products)
+      const activeListName = getActivePriceList(pricingRef.current).name
+      const saved = await saveCatalog(products, pricingRef.current)
 
       setPublishProgress('Recargando catálogo guardado…')
       const fresh = await fetchCatalog()
@@ -682,7 +723,7 @@ function AdminIndex() {
 
       setNotice({
         kind: 'success',
-        message: `Publicado: ${saved.count} productos guardados en vestidos.json${
+        message: `Publicado: ${saved.count} productos guardados en vestidos.json con la lista de precios «${activeListName}»${
           uploaded > 0 ? ` y ${uploaded} imagen(es) subidas a Cloudflare R2` : ''
         }. En desarrollo la tienda se actualiza al instante; para producción haz commit y push/deploy.`,
       })
@@ -808,6 +849,7 @@ function AdminIndex() {
     (total, draft) => total + draft.images.filter((image) => image.kind === 'pending').length,
     0,
   )
+  const activePriceList = getActivePriceList(pricing)
 
   if (authState === 'checking') {
     return (
@@ -933,6 +975,7 @@ function AdminIndex() {
             <p className={styles.topbarSubtitle}>
               Catálogo local · {drafts.length} producto(s) · {queuedDrafts.length} en cola
               {savedDrafts.length > 0 ? ` · ${savedDrafts.length} borrador(es) guardado(s)` : ''}
+              {` · Precios: ${activePriceList.name}`}
               {hasChanges ? ' · cambios sin publicar' : ''}
             </p>
           </div>
@@ -942,6 +985,15 @@ function AdminIndex() {
           {pendingImagesCount > 0 && (
             <span className={styles.pendingBadge}>{pendingImagesCount} imagen(es) pendiente(s)</span>
           )}
+          <button
+            type="button"
+            className={styles.secondaryButton}
+            onClick={() => setPricingOpen(true)}
+            disabled={publishing}
+            title="Gestionar listas de precios y editar precios por producto"
+          >
+            <FaTag aria-hidden="true" /> Precios
+          </button>
           <button
             type="button"
             className={styles.secondaryButton}
@@ -1369,6 +1421,23 @@ function AdminIndex() {
           </div>
         </aside>
       </div>
+
+      {pricingOpen && (
+        <PricingPanel
+          drafts={drafts}
+          pricing={pricing}
+          onChangePricing={handlePricingChange}
+          onStandardPriceChange={handleStandardPriceChange}
+          onClose={() => setPricingOpen(false)}
+          onPublish={() => void handlePublish()}
+          publishing={publishing}
+          hasChanges={hasChanges}
+          notice={notice}
+          notify={notify}
+          onDismissNotice={() => setNotice(null)}
+          publishProgress={publishProgress}
+        />
+      )}
     </div>
   )
 }

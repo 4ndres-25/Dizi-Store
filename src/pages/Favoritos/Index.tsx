@@ -1,5 +1,6 @@
 import Header from '../../components/Header/Index';
 import vestidos from '../../data/vestidos.json'
+import { precioDeCatalogo } from '../../utils/precioCatalogo'
 import type {Vestido} from "../../types/Vestidos"
 import TarjetaHome from '../../components/TarjetaHome/Index';
 import { useState, useEffect } from 'react';
@@ -80,6 +81,7 @@ function Favoritos({}: Props) {
             imagen={item.image[0]} 
             nombreProducto={item.name} 
             slug={item.slug} 
+            precio={precioDeCatalogo(item)}
             handleFavoritos={()=>funcionFavoritos(item.id)}
             id={item.id}></TarjetaHome>
           }

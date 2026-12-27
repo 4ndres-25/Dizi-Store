@@ -1,3 +1,4 @@
+import type { PricingConfig } from '../../types/Precios'
 import type { Vestido } from '../../types/Vestidos'
 
 const API_BASE = '/api/admin'
@@ -68,25 +69,39 @@ export async function logout(): Promise<void> {
   await parseJsonResponse(response)
 }
 
-export async function fetchCatalog(): Promise<Vestido[]> {
+export type CatalogPayload = {
+  products: Vestido[]
+  pricing: PricingConfig
+}
+
+export async function fetchCatalog(): Promise<CatalogPayload> {
   const response = await fetch(`${API_BASE}/catalog`, {
     method: 'GET',
     credentials: 'same-origin',
     cache: 'no-store',
   })
-  const data = await parseJsonResponse<{ products?: unknown }>(response)
+  const data = await parseJsonResponse<{ products?: unknown; pricing?: unknown }>(response)
   if (!Array.isArray(data?.products)) {
     throw new ApiError(503, 'El servidor local devolvió un catálogo inválido.')
   }
-  return data.products as Vestido[]
+  if (!data.pricing || typeof data.pricing !== 'object') {
+    throw new ApiError(503, 'El servidor local devolvió una configuración de precios inválida.')
+  }
+  return {
+    products: data.products as Vestido[],
+    pricing: data.pricing as PricingConfig,
+  }
 }
 
-export async function saveCatalog(products: Vestido[]): Promise<{ count: number }> {
+export async function saveCatalog(
+  products: Vestido[],
+  pricing: PricingConfig,
+): Promise<{ count: number }> {
   const response = await fetch(`${API_BASE}/catalog`, {
     method: 'PUT',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ products }),
+    body: JSON.stringify({ products, pricing }),
   })
   return parseJsonResponse(response)
 }

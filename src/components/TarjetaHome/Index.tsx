@@ -3,6 +3,7 @@ import styles from "./TarjetaHome.module.css"
 import { useEffect, useState } from "react";
 import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
+import { formatPrice } from "../../utils/precios";
 
 type Props = {
     imagen: string;
@@ -10,10 +11,11 @@ type Props = {
     slug: string;
     clase?: string
     id?: number
+    precio?: number
     handleFavoritos?: (id: number) => void
 }
 
-function TarjetaHome({imagen, nombreProducto, slug, clase="", handleFavoritos, id=-1}: Props) { 
+function TarjetaHome({imagen, nombreProducto, slug, clase="", handleFavoritos, id=-1, precio}: Props) { 
     const [nombreUpercase, setNombreUpercase] = useState("")  
     const [click, setClick] = useState(false)
 
@@ -56,6 +58,9 @@ function TarjetaHome({imagen, nombreProducto, slug, clase="", handleFavoritos, i
             <Link to={`/producto/${slug}`} className={styles.tarjetaHome__link}>
                 <p className={styles.tarjetaHome__name}>{nombreUpercase}</p>
             </Link>
+            {typeof precio === "number" && (
+              <p className={styles.tarjetaHome__price}>{formatPrice(precio)}</p>
+            )}
           </div>
         </div>
   )

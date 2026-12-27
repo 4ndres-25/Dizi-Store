@@ -371,7 +371,7 @@ function ProductForm({
 
           <div className={styles.field}>
             <label htmlFor="admin-price" className={styles.label}>
-              Precio (BOB) *
+              Precio estándar (BOB) *
             </label>
             <input
               id="admin-price"
@@ -383,6 +383,10 @@ function ProductForm({
               placeholder="230"
               autoComplete="off"
             />
+            <small className={styles.hint}>
+              Es el precio de la lista «Estándar»; las demás listas de precios se calculan desde
+              aquí. Para editar precios en masa usa el botón «Precios» de la barra superior.
+            </small>
           </div>
 
           <div className={styles.field}>

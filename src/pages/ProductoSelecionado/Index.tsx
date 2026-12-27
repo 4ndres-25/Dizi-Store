@@ -2,6 +2,8 @@ import { useEffect, useState, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 import type {Vestido} from '../../types/Vestidos'
 import vestidos from '../../data/vestidos.json'
+import { precioDeCatalogo } from '../../utils/precioCatalogo'
+import { formatPrice } from '../../utils/precios'
 import styles from './ProductoSeleccionado.module.css'
 import TarjetaHome from '../../components/TarjetaHome/Index'
 import { ImWhatsapp } from "react-icons/im";
@@ -109,6 +111,15 @@ function ProductoSeleccionado({}: Props) {
     <div className={styles.productoSeleccionado}>
         <NotificacionFavoritos estado={notificacionFavoritos} coincide={coincide}></NotificacionFavoritos>
         <h1 className={styles.productoSeleccionado__h1NameProducto}>{datosProducto?.name}</h1>
+        {datosProducto && (
+            <div className={styles.productoSeleccionado__precioWrap}>
+                <div className={styles.productoSeleccionado__precioTag}>
+                    <span className={styles.productoSeleccionado__precioValor}>
+                        {formatPrice(precioDeCatalogo(datosProducto))}
+                    </span>
+                </div>
+            </div>
+        )}
         <div className={styles.productoSeleccionado__filaH3}>
             <h3 className={styles.productoSeleccionado__tallas}> Tallas: {tallas} </h3>
             <h3 className={styles.productoSeleccionado__h2Disponible}>{datosProducto?.estado==="Disponible"? "DISPONIBLE": "AGOTADO"}</h3>
@@ -197,6 +208,7 @@ function ProductoSeleccionado({}: Props) {
                         imagen={element.image[0]} 
                         nombreProducto={element.name} 
                         slug={element.slug}
+                        precio={precioDeCatalogo(element)}
                         clase='tarjetaHome__container--carrusel'
                         handleFavoritos={()=>funcionFavoritos(element.id)}
                         id={element.id}
