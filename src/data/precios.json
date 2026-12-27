@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "activeListId": "estandar",
+  "lists": [
+    {
+      "id": "estandar",
+      "name": "Estándar",
+      "percent": 0,
+      "isStandard": true,
+      "overrides": {}
+    },
+    {
+      "id": "lista-my68dkhq-brp6kz",
+      "name": "precion nuevo",
+      "percent": 50,
+      "isStandard": false,
+      "overrides": {}
+    }
+  ]
+}

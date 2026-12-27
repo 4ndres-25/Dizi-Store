@@ -3,6 +3,7 @@ import styles from './Home.module.css'
 import TarjetaHome from "../../components/TarjetaHome/Index"
 import type { Vestido } from "../../types/Vestidos"
 import vestidos from "../../data/vestidos.json";
+import { precioDeCatalogo } from "../../utils/precioCatalogo";
 import { useEffect, useState, useMemo } from "react"
 import Footer from "../../components/Footer/Index"
 import NotificacionFavoritos from "../../components/NotificacionFavoritos/Index"
@@ -192,6 +193,7 @@ const Home = ({ datosDesdeHeader, setNoEncontro, setSearchClicked }: Props) => {
             imagen={producto.image[0]}
             nombreProducto={producto.name}
             slug={producto.slug}
+            precio={precioDeCatalogo(producto)}
             handleFavoritos={funcionFavoritos}
             id={producto.id}
           />

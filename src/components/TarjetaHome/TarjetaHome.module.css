@@ -36,7 +36,7 @@
     flex-direction: column;
 }
 .tarjetaHome__img-container{
-    height: 90%;
+    height: 84%;
     width: 100%;  
     position: relative;
     background-color: white;
@@ -90,16 +90,29 @@
 
 .tarjetaHome__p-container{  
     display: flex;
+    flex-direction: column;
     align-items: center;
-    padding-left: 5px;
-    padding-right: 10px;
-    height: 10%;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 8px 0;
+    height: 16%;
     width: 100%;
+    overflow: hidden;
 }
 
 .tarjetaHome__p-container p{
     padding: 0 10px 0 10px;  
     
+}
+
+.tarjetaHome__price{
+    margin: 0;
+    padding: 0 !important;
+    color: #C9A24D;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .tarjetaHome__name{    
@@ -119,6 +132,10 @@
     .tarjetaHome__container{
         width: 25%;
         height: 36.5dvw;
+    }
+
+    .tarjetaHome__price{
+        font-size: 13px;
     }
 }
 

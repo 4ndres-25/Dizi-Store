@@ -13,7 +13,7 @@ Guía para agentes de IA que trabajen en este repositorio. Leer esto antes de ex
 - Los precios están en bolivianos (`BOB`).
 - Todo el catálogo vive en un JSON local (`src/data/vestidos.json`).
 - El sitio está desplegado como SPA estática: el enlace de producto que genera el código apunta a `https://dizistore.pages.dev` (Cloudflare Pages). También existe `vercel.json` con rewrite SPA para Vercel.
-- **La web pública sigue siendo 100 % estática** (sin backend ni secretos). Además existe un **panel de administración local** en `/admin` que solo vive mientras corre `npm run dev` (middleware del servidor de desarrollo de Vite): permite crear/editar/eliminar productos, dictar campos por voz, subir imágenes a Cloudflare R2 y guardar `src/data/vestidos.json` con un solo botón. En producción `/admin` no tiene servidor detrás; ver sección 7.1.
+- **La web pública sigue siendo 100 % estática** (sin backend ni secretos). Además existe un **panel de administración local** en `/admin` que solo vive mientras corre `npm run dev` (middleware del servidor de desarrollo de Vite): permite crear/editar/eliminar productos, gestionar listas de precios (porcentajes y precios individuales) y elegir cuál se muestra en la tienda, dictar campos por voz, subir imágenes a Cloudflare R2 y guardar `src/data/vestidos.json` + `src/data/precios.json` con un solo botón. En producción `/admin` no tiene servidor detrás; ver secciones 7.1 y 7.2.
 
 ## 2. Tecnologías y versiones
 
@@ -94,12 +94,17 @@ Dizi_Store/
 │  │  ├─ SobreNosotros/             # /sobre-nosotros
 │  │  ├─ PoliticaPrivacidad/        # /politica-de-privacidad
 │  │  ├─ TerminosCondiciones/       # /terminos-y-condiciones
-│  │  └─ Admin/                     # /admin: panel local (Index, ProductForm, ListField, VoiceButton,
+│  │  └─ Admin/                     # /admin: panel local (Index, ProductForm, PricingPanel, ListField, VoiceButton,
 │  │                                #   VoiceTextarea, api.ts, draftStorage.ts, draftUtils.ts, dictation.ts, listParsing.ts, useVoiceInput.ts, types.ts, CSS module)
 │  ├─ data/
-│  │  └─ vestidos.json              # catálogo completo (257 productos)
-│  └─ types/
-│     └─ Vestidos.ts                # interface Vestido
+│  │  ├─ vestidos.json              # catálogo completo (244 productos; `price` = precio estándar/base)
+│  │  └─ precios.json               # listas de precios y lista activa en el catálogo
+│  ├─ types/
+│  │  ├─ Vestidos.ts                # interface Vestido
+│  │  └─ Precios.ts                 # PriceList / PricingConfig
+│  └─ utils/
+│     ├─ precios.ts                 # lógica pura: resolver precio, redondeo, formato, lista activa
+│     └─ precioCatalogo.ts          # precio público según `src/data/precios.json`
 ├─ index.html                       # título "dizi-store", favicon, fuentes, Plausible
 ├─ opencode.json                    # permisos de OpenCode (deniega .env, .pem, .key)
 ├─ .env.example                     # plantilla documentada (sin secretos reales)
@@ -134,12 +139,14 @@ Comportamiento clave:
   - La búsqueda hace split por espacios en keywords y puntúa cada vestido según cuántos **tags** contienen cada keyword (orden descendente por coincidencias). **Solo busca en `tags`**, no en `name` ni `descripcion`.
   - Filtro por talla con botones fijos: `Todas las tallas`, `XXS`, `XS`, `S`, `M`, `L`, `XL`, `XXL`. (El JSON también tiene `1XL` y `2XL`, pero no aparecen como botones de filtro).
   - Favoritos: se leen/escriben en `localStorage` con clave **`"Favoritos"`**, valor JSON `number[]` de IDs.
+  - El precio visible de cada tarjeta es el de la lista activa en `src/data/precios.json` (`precioDeCatalogo(producto)`), formateado como `Bs ...`.
 - **ProductoSelecionado**:
   - Busca el vestido por `slug` en `vestidos.json`. Si no existe, muestra campos vacíos.
   - Galería con imagen principal, miniaturas y modal con zoom/pan (`react-zoom-pan-pinch`).
+  - Muestra el precio de la lista activa debajo del título como una etiqueta colgante dorada con punta, agujero y rayas diagonales (solo el precio en texto oscuro), con un vaivén sutil anclado a la punta (se desactiva con `prefers-reduced-motion`), para que no se confunda con el título dorado.
   - Botón de WhatsApp con mensaje prellenado que incluye nombre y `https://dizistore.pages.dev/producto/{slug}`.
-  - Productos relacionados: mismo dataset excluyendo el actual, ordenados por cantidad de `tags` compartidos.
-- **Favoritos**: muestra las tarjetas cuyos IDs están en `localStorage["Favoritos"]`; si está vacío, muestra imagen `bolsa-de-mano.png`.
+  - Productos relacionados: mismo dataset excluyendo el actual, ordenados por cantidad de `tags` compartidos; sus tarjetas también muestran el precio activo.
+- **Favoritos**: muestra las tarjetas cuyos IDs están en `localStorage["Favoritos"]` (con el precio activo); si está vacío, muestra imagen `bolsa-de-mano.png`.
 - **Footer**: enlaces a las 4 páginas legales/informativas + WhatsApp, TikTok (`@dizistore.bol`) y Facebook.
 
 ## 5. Cómo instalar, correr, compilar y probar
@@ -204,11 +211,12 @@ interface Vestido {
 }
 ```
 
-Datos actuales: **257 productos**, **551 URLs de imagen**, todas en `https://cdn.dizi-store.com/...` (475 únicas); **0 en Imgur** (última migración a R2: 21-dic-2026, 156 referencias / 146 imágenes únicas). IDs entre 3 y 323 (no contiguos). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`.
+Datos actuales: **244 productos** (IDs entre 3 y 323, no contiguos), todos los precios en `price` son el **precio estándar/base** en BOB (la lista activa se resuelve con `src/data/precios.json`, ver 7.2). Categorías vistas: `vestidos`, `Conjunto`, `top`. Tallas vistas: `S`, `M`, `L`, `XS`, `XL`, `XXS`, `XXL`, `1XL`, `2XL`. Las URLs de imagen son todas de Cloudflare R2 (`https://cdn.dizi-store.com/...`).
 
 Reglas al editar/agregar productos:
 
 - JSON válido; cada objeto debe cumplir la interfaz `Vestido`.
+- `price` en `vestidos.json` es el precio de la lista «Estándar» (base para los ajustes porcentuales); no guarda el precio de la lista activa.
 - `id` único. `slug` nuevo único, aunque el catálogo original ya traía **4 slugs duplicados** (2 apariciones cada uno): el panel y el servidor permiten conservar esos duplicados heredados sin tocarlos, pero rechazan introducir slugs duplicados nuevos. No "arregles" esos slugs en masa sin pedirlo (rompería URLs públicas existentes).
 - `image` no debe estar vacío y todas las URLs deben ser absolutas (`https://...`); `image[0]` se usa en tarjetas. Todas las imágenes deben servirse desde Cloudflare R2 (`https://cdn.dizi-store.com/<archivo>.<ext>`, raíz del bucket o bajo `R2_PREFIX` si se define): no usar hosts externos (Imgur u otros) ni crear subcarpetas nuevas para imágenes.
 - `tags` en minúsculas y con sinónimos relevantes: de ahí salen la búsqueda y los relacionados. Si agregas un producto que debe aparecer en búsquedas, agrega los términos a `tags`.
@@ -248,8 +256,8 @@ Cómo funciona:
 - **Endpoints** (`/api/admin/*`, JSON):
   - `GET /session` → `{ authenticated, configured }` (público, sin sesión).
   - `POST /login` `{ username, password }`; `POST /logout`.
-  - `GET /catalog` → `{ products }` (requiere sesión).
-  - `PUT /catalog` `{ products }` (requiere sesión): valida todo (campos, tipos, `id` único, `estado` permitido, `tallas`/`tags`/`image` no vacíos, URLs http(s), slugs duplicados heredados permitidos) y escribe `src/data/vestidos.json` de forma atómica (archivo temporal + rename).
+  - `GET /catalog` → `{ products, pricing }` (requiere sesión).
+  - `PUT /catalog` `{ products, pricing }` (requiere sesión): valida ambos (productos: campos, tipos, `id` único, `estado` permitido, `tallas`/`tags`/`image` no vacíos, URLs http(s), slugs duplicados heredados permitidos; precios: una única lista estándar `id: "estandar"`, ids únicos, `activeListId` existente, porcentajes en rango, `overrides` numéricos por ID de producto) y escribe `src/data/vestidos.json` y `src/data/precios.json` de forma atómica (archivo temporal + rename). Si `pricing` falta, conserva el archivo actual; al guardar poda `overrides` de productos eliminados.
   - `POST /upload` (requiere sesión): cuerpo binario de la imagen con `Content-Type` JPG/PNG/WEBP/GIF; devuelve `{ url, key }`.
 - **Flujo de trabajo en la UI**:
   - Lista lateral con búsqueda por **cualquier dato del producto** (nombre, ID, slug, categoría, descripción, color, tono, tela, tallas, estado, precio, moneda, tags, stock, materiales, mangas, corte e imágenes; sin distinguir mayúsculas ni acentos y exigiendo todas las palabras de la consulta). La lista arranca **vacía** y solo muestra productos cuando hay texto en el buscador (así no renderiza las 257 tarjetas de golpe); sin búsqueda, "Seleccionar todos" está deshabilitado. Tiene casillas para marcar varios productos, botón **Nuevo** y botón **Descartar** (recarga el catálogo guardado). Con productos marcados aparecen las acciones en bloque **Cambiar estado** (Disponible ↔ Agotado) y **Eliminar marcados** (pide confirmación). Se pueden crear/editar varios productos en cola (los borradores activos viven en memoria; hay aviso `beforeunload` si hay cambios sin publicar).
@@ -262,13 +270,24 @@ Cómo funciona:
   - **Guardar en cola y crear otro** valida el borrador actual y añade uno nuevo; el anterior queda en el panel derecho **Nuevos en cola** para reabrirlo. **Publicar cambios** (un solo botón) valida todos los productos, sube secuencialmente todas las imágenes pendientes a R2, convierte el borrador a `Vestido[]`, hace `PUT /catalog`, recarga el catálogo guardado y muestra el resultado. Si falla una subida, se detiene y conserva lo ya subido como URLs y lo pendiente como pendiente para reintentar. Las imágenes originales existentes se conservan como URLs sin volver a subirse.
   - **Guardar borrador** (botón en el formulario, tanto en productos nuevos como editados): guarda el borrador **aunque esté incompleto** (sin nombre, precio, tags, imágenes, etc.) en **IndexedDB** (`dizi-admin-drafts`, módulo `draftStorage.ts`, conservando también las imágenes pendientes como `Blob`), lo saca de la lista activa y lo muestra en **Borradores guardados** del panel derecho. Si era la edición de un producto existente, en la lista activa se restaura el producto original sin cambios; así un borrador incompleto no bloquea ni invalida «Publicar cambios». Los borradores guardados sobreviven a recargas y reinicios del servidor (y al logout), no se escriben en `vestidos.json` ni se suben a R2. Al abrir uno desde **Borradores guardados** se elimina de IndexedDB y vuelve al editor como borrador activo (si ya hay cambios sin publicar en ese producto, pide confirmación antes de reemplazarlos); también se puede eliminar individualmente con la papelera (pide confirmación). Ojo: los borradores guardados **no** se validan al publicar porque no están en la lista activa; hay que abrirlos para completarlos y publicarlos.
   - Tras publicar en local, la tienda en `npm run dev` ya usa el JSON nuevo; para producción queda hacer commit/push del repo (y desplegar) porque las imágenes ya están en R2.
+  - Botón **Precios** en la barra superior: abre el panel secundario `PricingPanel.tsx` (modal sobre el admin, ancho hasta 1480 px) con las listas de precios y una tabla editable de todos los vestidos (título, ID/slug, miniatura grande del producto, precio estándar y precio en la lista que se está editando). Los cambios de precios entran en `hasChanges`, activan el aviso `beforeunload` y se guardan junto con el catálogo al pulsar **Publicar cambios** (también hay botón dentro del panel). Responsive: en ≤1120 px las listas pasan encima de la tabla con scroll del cuerpo del modal; en ≤760 px las filas de la tabla se convierten en tarjetas con etiquetas, las listas son un carrusel horizontal y los campos usan 16 px para evitar zoom en iOS.
+
+### 7.2 Listas de precios (`src/data/precios.json`)
+
+- **Modelo** (`src/types/Precios.ts`): `PricingConfig { version: 1, activeListId, lists: PriceList[] }`; cada `PriceList` tiene `id`, `name`, `percent` (ajuste respecto al precio estándar), `isStandard` y `overrides: Record<string, number>` (precios editados manualmente por ID de producto, solo listas no estándar).
+- **Lista por defecto**: `id: "estandar"`, `name: "Estándar"`, `percent: 0`, `isStandard: true`, `overrides: {}`. Su precio para cada producto es `Vestido.price` en `vestidos.json`. No se puede eliminar ni editar su porcentaje; sí se pueden editar sus precios individuales desde la tabla del panel (eso modifica el borrador del producto en `vestidos.json`).
+- **Cálculo del precio**: para una lista no estándar, si el producto tiene override manual se usa ese número; si no, `roundPrice(precioEstándar * (1 + percent / 100))` (redondeo a 2 decimales). La lista «Estándar» devuelve siempre `Vestido.price`. Funciones puras en `src/utils/precios.ts`; lectura pública en `src/utils/precioCatalogo.ts` usando el JSON importado en build.
+- **Crear precio**: el panel pide nombre, dirección (aumentar/disminuir) y porcentaje (> 0; para disminuir, < 100%). Crea una lista nueva calculada sobre el precio estándar de todos los productos; **no** se aplica automáticamente al catálogo. Nombres de listas únicos (sin distinguir mayúsculas/acentos). Las listas no estándar se pueden renombrar o cambiar de porcentaje (si había precios manuales se pide confirmación y se restablecen) y eliminar (confirmación; si era la activa se vuelve a «Estándar»). La lista estándar no se elimina.
+- **Seleccionar/aplicar**: el botón **Aplicar** de una lista actualiza `activeListId` en el borrador del panel; la tienda pública usa la lista activa recién cuando se pulsa **Publicar cambios** (que escribe `precios.json` y `vestidos.json`). `Descartar` recarga ambos archivos guardados.
+- **Precios individuales**: la tabla del panel muestra todos los productos y permite editar el precio de cada uno en la lista que se está viendo (en estándar cambia el precio base; en una lista no estándar crea/actualiza un override marcado como «Manual», con botón para restablecer al cálculo porcentual). En listas no estándar también se pueden restablecer todos los manuales. Un producto nuevo o eliminado no rompe las listas: los porcentajes se calculan al vuelo y los overrides huérfanos se podan al publicar.
+- **Catálogo público**: `TarjetaHome`, `ProductoSelecionado` y `Favoritos` muestran `formatPrice(precioDeCatalogo(producto))` (precio de la lista activa). `vestidos.json` sigue guardando `price` base/estándar. Tras publicar en local la tienda se actualiza al instante; para producción hay que commit/push/deploy como siempre.
 
 ## 8. Reglas clave (no romper)
 
 1. **NUNCA leer `.env`** ni intentar acceder a su contenido por shell, `grep`, Node, scripts, ni saltar los permisos. `opencode.json` bloquea su lectura/edición. Tratar `.env` como secreto local inexistente para el agente. `.env.example` es la única plantilla válida y no contiene secretos reales.
 2. **Nunca exponer secretos en el cliente** ni en archivos versionados. No commitear `.env` (ya está en `.gitignore`). No usar variables `VITE_` para credenciales privadas.
 3. **No romper `npm run build`** (incluye `tsc -b` estricto). Verificar el build después de cambios de código o datos.
-4. **No romper el contrato de datos**: `vestidos.json` debe seguir cumpliendo `Vestido`; `id` único; `slug` único para productos nuevos (los 4 slugs duplicados heredados se toleran sin crear duplicados nuevos); `image[0]` como portada; términos de búsqueda en `tags`.
+4. **No romper el contrato de datos**: `vestidos.json` debe seguir cumpliendo `Vestido`; `id` único; `slug` único para productos nuevos (los 4 slugs duplicados heredados se toleran sin crear duplicados nuevos); `image[0]` como portada; términos de búsqueda en `tags`. `precios.json` debe cumplir `PricingConfig` (exactamente una lista estándar `estandar`, `activeListId` existente, overrides no negativos) y `vestidos.json.price` es siempre el precio estándar/base.
 5. **No renombrar sin actualizar imports** carpetas/archivos existentes, en particular el typo `src/pages/ProductoSelecionado/Index.tsx` (la carpeta dice "Selecionado" y el CSS dice "Seleccionado"). Mantener el patrón `Index.tsx` + `*.module.css` en componentes/páginas.
 6. **Idioma y negocio**: interfaz y textos en español; catálogo informativo sin pagos ni checkout; número de WhatsApp `+591 72234794` (`wa.me/59172234794`); precios en BOB; no inventar pasarelas de pago ni backend sin que lo pidan.
 7. **Compatibilidad de favoritos**: mantener la clave de `localStorage` `"Favoritos"` con un array JSON de IDs numéricos.
@@ -280,6 +299,7 @@ Cómo funciona:
 13. **Imports de tipos**: por `verbatimModuleSyntax`, usar `import type { Vestido } from ...` para tipos.
 14. **Panel admin**: no meter credenciales R2 en código del cliente ni en `VITE_*`; no quitar las comprobaciones de loopback, sesión, Origin, rate-limit ni el bloqueo de `.env` en `admin/adminPlugin.ts`. No hacer que `/admin` dependa de secretos para la web pública: el bundle público debe seguir funcionando sin `.env`. Los borradores activos viven en memoria del navegador; solo los **Borradores guardados** (botón «Guardar borrador») persisten en IndexedDB del navegador local (nunca en `vestidos.json` ni en el servidor). No prometer persistencia de los borradores activos entre recargas.
 15. **Voz**: el dictado usa la Web Speech API nativa (`SpeechRecognition`/`webkitSpeechRecognition`) sin dependencias; solo funciona en navegadores compatibles (Chrome/Edge) con micrófono y red. Hay micrófono **solo** en Descripción, Tags de búsqueda y Materiales. `useVoiceInput`/`VoiceButton` entregan `onLive(finalText, interimText)` mientras se habla (con throttle de ~130 ms y reinicio automático tras cortes por pausa) y `onFinish(finalText)` al terminar; los campos capturan su texto base al iniciar (`onStart`) para escribir en vivo sin duplicar. Los campos muestran lo provisional en estado local y solo actualizan el borrador al confirmarse frases finales o al detener, para no re-renderizar el formulario en cada evento. Si se añaden campos nuevos al producto, actualizar `DraftFields`/`toVestido`/validaciones en `src/pages/Admin/` y `admin/adminPlugin.ts`; añadir `VoiceButton` únicamente si se pide. Para listas, usar `ListField` con `mode="words"` (tags/materiales) o `mode="comma"` (tallas) y ampliar `PHRASE_SYNONYMS` en `listParsing.ts` si hacen falta frases o sinónimos. Las sugerencias de Tags/Materiales se calculan en `AdminIndex` desde los tags/materiales actuales de todos los borradores (con caché por referencias, sin acumular prefijos parciales) y se pasan por `vocabulary` a `ListField`.
+16. **Precios**: las listas viven en `src/data/precios.json` y se resuelven con `src/utils/precios.ts`; no duplicar precios activos dentro de `vestidos.json` (su `price` es el estándar). Cualquier cambio en el modelo de precios debe actualizar `PriceList`/`PricingConfig`, `validatePricing` de `admin/adminPlugin.ts`, el panel `PricingPanel.tsx` y la lectura pública `precioCatalogo.ts`. No eliminar la lista estándar ni permitir que `activeListId` apunte a una lista inexistente. Los precios del catálogo público deben salir siempre de la lista activa mediante `precioDeCatalogo` (no leer `producto.price` directo en la UI pública).
 
 ## 9. Convenciones y rarezas conocidas
 
@@ -302,6 +322,7 @@ Cómo funciona:
 - [ ] `npm run build` pasa sin errores.
 - [ ] Si se tocó UI/datos, verificar manualmente las rutas afectadas (`npm run dev`): Home, búsqueda/paginación/tallas, detalle y WhatsApp, favoritos.
 - [ ] Si se agregó/editió un producto: JSON válido, tipo `Vestido` respetado, `id` único, `slug` único (salvo duplicados heredados), imágenes absolutas servidas desde R2 (`cdn.dizi-store.com`, sin hosts externos) y `tags` completos.
+- [ ] Si se tocaron precios: `precios.json` cumple `PricingConfig` (lista `estandar` presente y `activeListId` válido), el catálogo público muestra el precio de la lista activa y `vestidos.json.price` sigue siendo el precio estándar/base.
 - [ ] Si se tocó el panel admin: `npm run build` pasa, `npx eslint admin scripts src/pages/Admin src/App.tsx` sin errores, y probar con `npm run dev` login, edición/creación en cola, dictado y publicación (sin dejar `vestidos.json` de prueba).
 - [ ] No se leyó `.env` ni se filtraron secretos; `.env` sigue ignorado por git.
 - [ ] Si la tarea cambió reglas, convenciones, arquitectura, flujos, stack, comandos, estructura o variables de entorno (aunque sea un ajuste pequeño), actualizar este `AGENTS.md` en la misma tarea sin que el usuario lo pida.

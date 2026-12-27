@@ -1523,6 +1523,553 @@
   gap: 8px;
 }
 
+/* ---------- Pricing panel ---------- */
+
+.pricingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(4, 6, 10, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.pricingPanel {
+  width: min(1480px, 100%);
+  max-width: 100%;
+  height: min(940px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #2b3342;
+  border-radius: 16px;
+  background: #111620;
+  color: #e7eaf1;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+.pricingHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid #262e3c;
+  background: #151b27;
+}
+
+.pricingHeaderText {
+  min-width: 0;
+}
+
+.pricingTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #f1f3f8;
+}
+
+.pricingTitle svg {
+  color: #d3ae62;
+}
+
+.pricingSubtitle {
+  margin: 0;
+  max-width: 850px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #9aa4b8;
+}
+
+.pricingNotice {
+  margin: 10px 20px 0;
+  flex: none;
+}
+
+.pricingBody {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 350px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 22px;
+}
+
+.pricingSidebar {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.pricingSidebarHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+}
+
+.pricingSectionTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f3f8;
+}
+
+.pricingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid #3a4456;
+  border-radius: 11px;
+  background: #171d29;
+}
+
+.pricingFormField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pricingFormRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.pricingFormRow .pricingFormField {
+  min-width: 108px;
+}
+
+.pricingPercentWrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pricingPercentWrap .input {
+  flex: 1;
+}
+
+.pricingPercentWrap span {
+  font-size: 12px;
+  color: #9aa4b8;
+}
+
+.pricingFormError {
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid #5c2b32;
+  border-radius: 8px;
+  background: #2a1518;
+  color: #ff9b9b;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.pricingFormActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pricingFormActions .primaryButton,
+.pricingFormActions .secondaryButton {
+  padding: 7px 10px;
+  font-size: 11.5px;
+}
+
+.pricingListCards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricingListCard {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid #2b3342;
+  border-radius: 11px;
+  background: #151b27;
+}
+
+.pricingListCardEditing {
+  border-color: #8a6d2f;
+  background: #1b1a15;
+  box-shadow: 0 0 0 1px rgba(211, 174, 98, 0.15);
+}
+
+.pricingListTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pricingListText {
+  min-width: 0;
+}
+
+.pricingListName {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f1f3f8;
+  overflow-wrap: anywhere;
+}
+
+.pricingListMeta {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #8f99ad;
+}
+
+.pricingBadgeActive {
+  flex: none;
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid #2c5a3d;
+  border-radius: 999px;
+  background: #12251a;
+  color: #8ee0a8;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pricingListActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.pricingActionButton,
+.pricingApplyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid #333c4d;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.pricingActionButton {
+  background: #1b2130;
+  color: #cfd6e3;
+}
+
+.pricingActionButton:hover:not(:disabled) {
+  background: #242c3d;
+}
+
+.pricingActionButton:disabled {
+  background: #221f16;
+  border-color: #5a4a25;
+  color: #e8cf9a;
+  opacity: 1;
+  cursor: default;
+}
+
+.pricingApplyButton {
+  background: #d3ae62;
+  border-color: #d3ae62;
+  color: #17130a;
+}
+
+.pricingApplyButton:hover:not(:disabled) {
+  background: #e2c27e;
+}
+
+.pricingListActions .miniButton {
+  width: 28px;
+  height: 28px;
+  font-size: 10.5px;
+}
+
+.pricingDeleteButton {
+  color: #ff9b9b;
+  border-color: #5c2b32;
+  background: #2a1518;
+}
+
+.pricingDeleteButton:hover:not(:disabled) {
+  background: #371a1e;
+}
+
+.pricingMain {
+  min-width: 0;
+  min-height: 0;
+}
+
+.pricingTableCard {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #293141;
+  border-radius: 12px;
+  background: #141923;
+  overflow: hidden;
+}
+
+.pricingTableHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #232b39;
+  background: #171d29;
+}
+
+.pricingTableTitleWrap {
+  min-width: 220px;
+  flex: 1;
+}
+
+.pricingTableHint {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #8f99ad;
+}
+
+.pricingTableTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 1 1 280px;
+}
+
+.pricingTableTools .secondaryButton {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.pricingTableTools .searchWrap {
+  flex: 1 1 220px;
+  max-width: 380px;
+}
+
+.pricingTableScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pricingEmpty {
+  margin: 0;
+  padding: 30px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #8f99ad;
+}
+
+.pricingTable {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.pricingTable th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 16px;
+  border-bottom: 1px solid #2b3342;
+  background: #10151e;
+  color: #9aa4b8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pricingTable td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #202836;
+  vertical-align: middle;
+}
+
+.pricingRow:hover {
+  background: #181f2c;
+}
+
+.pricingProductCell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 280px;
+}
+
+.pricingThumb {
+  flex: none;
+  width: 84px;
+  height: 108px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1e2634;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #768096;
+  font-size: 13px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.pricingThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pricingProductText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pricingProductName {
+  font-weight: 600;
+  font-size: 13px;
+  color: #e7eaf1;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pricingProductMeta {
+  font-size: 10.5px;
+  color: #7f8a9f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 440px;
+}
+
+.pricingBasePrice {
+  color: #8f99ad;
+  white-space: nowrap;
+}
+
+.pricingPriceEditor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 190px;
+}
+
+.pricingCurrency {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9aa4b8;
+}
+
+.pricingPriceInput {
+  width: 102px;
+  padding: 9px 10px;
+  border: 1px solid #3a4456;
+  border-radius: 8px;
+  background: #0f131a;
+  color: #f1f3f8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pricingPriceInput:focus {
+  outline: 2px solid rgba(211, 174, 98, 0.35);
+  border-color: #d3ae62;
+}
+
+.pricingManualTag {
+  padding: 3px 6px;
+  border: 1px solid #4a3c1c;
+  border-radius: 999px;
+  background: #2a2314;
+  color: #e8cf9a;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pricingResetButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #333c4d;
+  border-radius: 8px;
+  background: #1b2130;
+  color: #d3ae62;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pricingResetButton:hover {
+  background: #242c3d;
+}
+
+.pricingFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 22px;
+  border-top: 1px solid #262e3c;
+  background: #151b27;
+}
+
+.pricingFooterInfo {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #9aa4b8;
+}
+
+.pricingFooterActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1360px) {
@@ -1597,5 +2144,434 @@
 
   .topbarActions .primaryButton {
     flex: 1;
+  }
+}
+
+/* ---------- Pricing panel responsive ---------- */
+
+@media (max-height: 620px) {
+  .pricingOverlay {
+    padding: 6px;
+  }
+
+  .pricingPanel {
+    height: calc(100dvh - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+
+  .pricingHeader {
+    padding: 10px 16px 9px;
+  }
+
+  .pricingTitle {
+    margin-bottom: 2px;
+    font-size: 17px;
+  }
+
+  .pricingSubtitle {
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+
+  .pricingFooter {
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .pricingBody {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content;
+    align-content: start;
+    gap: 12px;
+    padding: 14px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .pricingSidebar {
+    min-height: auto;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .pricingListCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    align-items: start;
+  }
+
+  .pricingMain {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pricingTableCard {
+    height: auto;
+    min-height: 0;
+  }
+
+  .pricingTable {
+    min-width: 0;
+  }
+
+  .pricingTable th {
+    position: static;
+  }
+
+  .pricingTableScroll {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .pricingProductMeta {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .pricingOverlay {
+    padding: 6px;
+  }
+
+  .pricingPanel {
+    width: 100%;
+    height: calc(100dvh - 12px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 12px;
+  }
+
+  .pricingHeader {
+    gap: 10px;
+    padding: 12px 14px 10px;
+  }
+
+  .pricingTitle {
+    margin-bottom: 2px;
+    font-size: 17px;
+  }
+
+  .pricingSubtitle {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .pricingNotice {
+    margin: 8px 12px 0;
+    padding: 9px 10px;
+    font-size: 11.5px;
+  }
+
+  .pricingBody {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .pricingListCards {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 1px 1px 6px;
+    scroll-snap-type: x proximity;
+  }
+
+  .pricingListCard {
+    flex: 0 0 min(82vw, 330px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .pricingSidebarHead .secondaryButton {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .pricingFormRow .pricingFormField {
+    min-width: 120px;
+  }
+
+  .pricingListActions .pricingActionButton,
+  .pricingListActions .pricingApplyButton {
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+
+  .pricingListActions .miniButton {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .pricingTableHeader {
+    gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .pricingTableTitleWrap {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .pricingTableHint {
+    font-size: 11px;
+  }
+
+  .pricingTableTools {
+    flex: 1 1 100%;
+    justify-content: stretch;
+  }
+
+  .pricingTableTools .secondaryButton {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .pricingTableTools .searchWrap {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .pricingTableTools .searchInput {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .pricingPanel .input,
+  .pricingPanel .bulkSelect,
+  .pricingPanel .searchInput,
+  .pricingPanel .pricingPriceInput {
+    font-size: 16px;
+  }
+
+  .pricingTable {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pricingTable thead {
+    display: none;
+  }
+
+  .pricingTable tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .pricingRow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #2b3342;
+    border-radius: 12px;
+    background: #151b27;
+  }
+
+  .pricingRow:hover {
+    background: #151b27;
+  }
+
+  .pricingTable td {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .pricingTable td[data-label]::before {
+    content: attr(data-label);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    color: #8f99ad;
+    text-transform: uppercase;
+  }
+
+  .pricingTable td.pricingProductTd {
+    display: block;
+  }
+
+  .pricingProductCell {
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .pricingThumb {
+    width: 80px;
+    height: 102px;
+    border-radius: 9px;
+  }
+
+  .pricingProductName {
+    font-size: 13px;
+  }
+
+  .pricingProductMeta {
+    max-width: 100%;
+    font-size: 10.5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pricingBasePrice {
+    font-size: 12.5px;
+  }
+
+  .pricingPriceEditor {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pricingPriceInput {
+    flex: 0 1 128px;
+    width: 128px;
+    padding: 10px 11px;
+  }
+
+  .pricingManualTag {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .pricingResetButton {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .pricingEmpty {
+    padding: 24px 12px;
+    font-size: 12px;
+  }
+
+  .pricingFooter {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .pricingFooterInfo {
+    flex: 1 1 100%;
+    font-size: 10.5px;
+  }
+
+  .pricingFooterActions {
+    width: 100%;
+  }
+
+  .pricingFooterActions .secondaryButton,
+  .pricingFooterActions .primaryButton {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .pricingOverlay {
+    padding: 4px;
+  }
+
+  .pricingPanel {
+    height: calc(100dvh - 8px);
+    max-height: calc(100dvh - 8px);
+    border-radius: 10px;
+  }
+
+  .pricingHeader {
+    padding: 10px 12px 9px;
+  }
+
+  .pricingTitle {
+    font-size: 16px;
+  }
+
+  .pricingBody {
+    padding: 8px 10px;
+  }
+
+  .pricingFormRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pricingFormRow .pricingFormField {
+    min-width: 0;
+  }
+
+  .pricingTableHeader {
+    padding: 10px;
+  }
+
+  .pricingTable tbody {
+    padding: 8px;
+  }
+
+  .pricingRow {
+    padding: 10px;
+  }
+
+  .pricingThumb {
+    width: 74px;
+    height: 94px;
+  }
+
+  .pricingFooter {
+    padding: 9px 10px;
+  }
+
+  .pricingFooterActions .secondaryButton,
+  .pricingFooterActions .primaryButton {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-height: 480px) {
+  .pricingHeader {
+    padding: 8px 12px;
+  }
+
+  .pricingSubtitle {
+    display: none;
+  }
+
+  .pricingNotice {
+    margin-top: 6px;
+  }
+
+  .pricingFooter {
+    padding: 7px 12px;
+  }
+
+  .pricingFooterInfo {
+    display: none;
+  }
+
+  .pricingFooterActions {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .pricingFooterActions .secondaryButton,
+  .pricingFooterActions .primaryButton {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 }
