@@ -2456,47 +2456,6 @@
     "slug": "Vestido-semilargo-corte-suelto-en-degrade"
   },
   {
-    "id": 101,
-    "name": "Vestido largo de satin azul petroleo",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo de satin azul petroleo, sin abertura, con drapeado en busto, con push up en busto, strapless y espalda cerrada.",
-    "color": "Azul",
-    "tono": "Petroleo",
-    "tipo_tela": "Satín",
-    "tallas": [
-      "M"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "largo",
-      "largos",
-      "azul",
-      "azules",
-      "petroleo",
-      "sirena",
-      "strapless",
-      "cerrado",
-      "cerrados"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/rL0XV7E.png",
-      "https://cdn.dizi-store.com/8pBAaTR.png",
-      "https://cdn.dizi-store.com/pqlCcsw.jpg"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Push up"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-de-satin-azul-petroleo"
-  },
-  {
     "id": 105,
     "name": "Vestido largo corte en A sin abertura verde claro con cierre",
     "category": "vestidos",
@@ -3097,47 +3056,6 @@
     "mangas": "Larga",
     "corte": "Recto",
     "slug": "Vestido-corto-de-glitter-con-mangas-largas"
-  },
-  {
-    "id": 136,
-    "name": "Vestido largo de satin con cola",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo de satin con cola, con broche en el cuello con escote en gota y cierre en la espalda",
-    "color": "Azul",
-    "tono": "Marino",
-    "tipo_tela": "Satín",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 260,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "azul",
-      "azules",
-      "marino",
-      "marinos",
-      "satin",
-      "largo",
-      "largos",
-      "cola",
-      "colas"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/Lnb41Dl.png",
-      "https://cdn.dizi-store.com/RmwohEI.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre",
-      "Broches"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-de-satin-con-cola"
   },
   {
     "id": 137,
@@ -6636,46 +6554,6 @@
     "mangas": "Sin mangas",
     "corte": "Sirena",
     "slug": "Vestido-largo-corte-sirena-con-lentejuelas-cobre-y-plateado-sin-abertura-con-cierre"
-  },
-  {
-    "id": 233,
-    "name": "Vestido largo azul marino con drapeado y abertura al costado",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo azul marino con drapeado y abertura al costado, con cierre y push up",
-    "color": "Azul",
-    "tono": "Marino",
-    "tipo_tela": "Satin",
-    "tallas": [
-      "XS",
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 210,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "azul marino",
-      "azul",
-      "azules",
-      "espalda cerrada",
-      "abertura",
-      "tubo",
-      "largo",
-      "escote recto"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/1788019705786.png",
-      "https://cdn.dizi-store.com/1788019705738.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Satin"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-largo-azul-marino-con-drapeado-y-abertura-al-costado"
   },
   {
     "id": 234,
