@@ -298,47 +298,6 @@
     "slug": "Vestido-corto-de-flores-con-corset"
   },
   {
-    "id": 14,
-    "name": "Vestido corto rojo de lentejuelas",
-    "category": "vestidos",
-    "largo_del_producto": "Corto",
-    "descripcion": "Vestido corto rojo de lentejuelas, con push up en busto y cierre en la espalda.",
-    "color": "Rojo",
-    "tono": "Rojo",
-    "tipo_tela": "Lentejuela",
-    "tallas": [
-      "L"
-    ],
-    "estado": "Disponible",
-    "price": 200,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "lentejela",
-      "lentejuelas",
-      "corto",
-      "rojo",
-      "escote",
-      "v",
-      "recto",
-      "cortos",
-      "rojos",
-      "rectos"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/1hNncSk.png",
-      "https://cdn.dizi-store.com/qDyTUoU.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Lentejuelas",
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "vestido-corto-rojo-de-lentejuelas"
-  },
-  {
     "id": 15,
     "name": "Vestido corto azul marino con lentejuelas strapless con cierre",
     "category": "vestidos",
@@ -597,47 +556,6 @@
     "slug": "Vestido-semilargo-de-flores-con-lentejuela-y-mostazillas"
   },
   {
-    "id": 24,
-    "name": "Vestido largo corte sirena asimetrico con abertura y corset",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte sirena asimetrico con abertura y corset",
-    "color": "Magenta",
-    "tono": "Magenta",
-    "tipo_tela": "Piel de sirena",
-    "tallas": [
-      "S",
-      "M",
-      "L"
-    ],
-    "estado": "Disponible",
-    "price": 180,
-    "currency": "BOB",
-    "tags": [
-      "dia",
-      "noche",
-      "largo",
-      "largos",
-      "magenta",
-      "magentas",
-      "sirena",
-      "abertura",
-      "corset",
-      "asimetrico"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/fNGetdL.png",
-      "https://cdn.dizi-store.com/1ZcTniA.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Corset"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-sirena-asimetrico-con-abertura-y-corset"
-  },
-  {
     "id": 26,
     "name": "Vestido corto fucsia",
     "category": "vestidos",
@@ -680,48 +598,6 @@
     "mangas": "Sin mangas",
     "corte": "Recto",
     "slug": "Vestido-corto-fucsia"
-  },
-  {
-    "id": 27,
-    "name": "Vestido corto café con beige",
-    "category": "vestidos",
-    "largo_del_producto": "Corto",
-    "descripcion": "Vestido corto café con beige , con nudo en cuello, con espalda escotada.",
-    "color": "Café",
-    "tono": "Beige",
-    "tipo_tela": "Seda",
-    "tallas": [
-      "L"
-    ],
-    "estado": "Disponible",
-    "price": 160,
-    "currency": "BOB",
-    "tags": [
-      "dia",
-      "noche",
-      "espalda",
-      "escotada",
-      "cafe",
-      "beige",
-      "corto",
-      "seda",
-      "café",
-      "cafes",
-      "cafés",
-      "cortos",
-      "sedas"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/gHcxd5R.png",
-      "https://cdn.dizi-store.com/yz2OgQO.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Nudo en cuello"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-corto-café-con-beige"
   },
   {
     "id": 28,
@@ -2289,43 +2165,6 @@
     "mangas": "Una manga",
     "corte": "Sirena",
     "slug": "Vestido-largo-corte-sirena-celeste-grisaceo-asimetrico-con-1-manga-y-lentejuela-con-corset"
-  },
-  {
-    "id": 96,
-    "name": "Vestido largo licra cafe con espalda escotada",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo licra cafe con espalda escotada y abertura en falda baja",
-    "color": "Cafe",
-    "tono": "Café",
-    "tipo_tela": "Licra",
-    "tallas": [
-      "M"
-    ],
-    "estado": "Disponible",
-    "price": 250,
-    "currency": "BOB",
-    "tags": [
-      "dia",
-      "cafe",
-      "cafes",
-      "licra",
-      "estampado",
-      "largo",
-      "espalda abierta",
-      "escotado"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/1788019704801.png",
-      "https://cdn.dizi-store.com/1788019704901.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Tiras regulables"
-    ],
-    "mangas": "Larga",
-    "corte": "Recto",
-    "slug": "Vestido-largo-licra-cafe-con-espalda-escotada"
   },
   {
     "id": 97,
@@ -5454,48 +5293,6 @@
     "slug": "Vestido-verde-esmeralda-en-corte-A-con-corset"
   },
   {
-    "id": 204,
-    "name": "Vestido largo corte sirena cafe con verde asimetrico sin abertura",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte sirena cafe con verde asimetrico sin abertura",
-    "color": "Verde",
-    "tono": "Café",
-    "tipo_tela": "Licra",
-    "tallas": [
-      "S",
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 260,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "verde",
-      "verdes",
-      "verde",
-      "olivo",
-      "largo",
-      "dia",
-      "sin abertura",
-      "asimetrico",
-      "cafe",
-      "cafes"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_155316.png",
-      "https://cdn.dizi-store.com/IMG_20260918_155332.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-sirena-cafe-con-verde-asimetrico-sin-abertura"
-  },
-  {
     "id": 205,
     "name": "Vestido semi largo corte A con perlas y lentejuelas",
     "category": "vestidos",
@@ -5698,45 +5495,6 @@
     "slug": "Vestido-largo-floreado-cafe-con-guindo-con-espalda-descubierta"
   },
   {
-    "id": 210,
-    "name": "Vestido largo corte A con abertura con cierre rosa pastel",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte A con abertura con cierre rosa pastel",
-    "color": "Rosa",
-    "tono": "Rosado",
-    "tipo_tela": "Gaza",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 240,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "rosa",
-      "rosado",
-      "rosados",
-      "abertura",
-      "cierre",
-      "espalda cerrada",
-      "rosa pastel",
-      "palo de rosa"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_162618.png",
-      "https://cdn.dizi-store.com/IMG_20260918_162604.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "A",
-    "slug": "Vestido-largo-corte-A-con-abertura-con-cierre-rosa-pastel"
-  },
-  {
     "id": 211,
     "name": "Vestido largo guindo de lentejuelas con manga larga",
     "category": "vestidos",
@@ -5764,9 +5522,8 @@
       "manga larga"
     ],
     "image": [
-      "https://cdn.dizi-store.com/Qj4Qw7r.png",
-      "https://cdn.dizi-store.com/naPJR5z.png",
-      "https://cdn.dizi-store.com/7DB5EA4.jpg"
+      "https://cdn.dizi-store.com/27c0a1a1-839c-4201-a3c8-40793932b7b9.jpg",
+      "https://cdn.dizi-store.com/2527916c-9934-477e-9df0-6c07d32391f1.jpg"
     ],
     "stock": 1,
     "materiales": [
@@ -5897,44 +5654,6 @@
     "slug": "Vestido-largo-verde-limon-con-perlas-y-mostazillas"
   },
   {
-    "id": 215,
-    "name": "Vestido corto negro con piedras blancas",
-    "category": "vestidos",
-    "largo_del_producto": "Corto",
-    "descripcion": "Vestido corto negro con piedras blancas, con cierre sin abertura",
-    "color": "Negro",
-    "tono": "Negro",
-    "tipo_tela": "Algodón",
-    "tallas": [
-      "M"
-    ],
-    "estado": "Disponible",
-    "price": 250,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "negro",
-      "negros",
-      "piedras",
-      "corto",
-      "cortos",
-      "cierre"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/Qj4Qw7r.png",
-      "https://cdn.dizi-store.com/naPJR5z.png",
-      "https://cdn.dizi-store.com/7DB5EA4.jpg"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-corto-negro-con-piedras-blancas"
-  },
-  {
     "id": 216,
     "name": "Vestido corto color rosa salmon de lentejuelas con corset",
     "category": "vestidos",
@@ -5961,7 +5680,6 @@
       "push up"
     ],
     "image": [
-      "https://cdn.dizi-store.com/Qj4Qw7r.png",
       "https://cdn.dizi-store.com/IMG_20260728_222204.png"
     ],
     "stock": 1,
@@ -6438,44 +6156,6 @@
     "mangas": "Sin mangas",
     "corte": "Sirena",
     "slug": "Vestido-largo-blanco-sirena-de-novia-con-espalda-abierta-con-botones"
-  },
-  {
-    "id": 230,
-    "name": "Vestido largo negro corte tubo con espalda abierta",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo negro corte tubo con espalda abierta, con abertura",
-    "color": "Negro",
-    "tono": "Negro",
-    "tipo_tela": "Algodón",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 270,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "negro",
-      "negros",
-      "tubo",
-      "espalda abierta",
-      "abertura",
-      "arruchado",
-      "largo"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/1788019705490.png",
-      "https://cdn.dizi-store.com/1788019705512.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Broche"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-largo-negro-corte-tubo-con-espalda-abierta"
   },
   {
     "id": 231,
@@ -8016,8 +7696,7 @@
     "tono": "Pastel",
     "tipo_tela": "Perlas",
     "tallas": [
-      "S",
-      "M"
+      "S"
     ],
     "estado": "Disponible",
     "price": 230,
@@ -8234,8 +7913,8 @@
       "novia"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260812_223617.png",
-      "https://cdn.dizi-store.com/IMG_20260812_223633.png"
+      "https://cdn.dizi-store.com/5dba5ded-41b7-4f87-9af1-b887511dd6de.jpg",
+      "https://cdn.dizi-store.com/739de4b5-26c1-47a2-957a-c425b277e392.jpg"
     ],
     "stock": 1,
     "materiales": [
@@ -8283,44 +7962,6 @@
     "mangas": "Sin mangas",
     "corte": "A",
     "slug": "Vestido-corto-azul-maino-en-A-con-lentejuelas-y-corset"
-  },
-  {
-    "id": 279,
-    "name": "Vestido corto azul electrico en A con corset",
-    "category": "vestidos",
-    "largo_del_producto": "Corto",
-    "descripcion": "Vestido corto azul electrico en A con corset",
-    "color": "Azul",
-    "tono": "Eléctrico",
-    "tipo_tela": "Gaza",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "gala",
-      "azul electrico",
-      "azules",
-      "azul",
-      "corset",
-      "corto",
-      "cortos",
-      "a"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260812_223617.png",
-      "https://cdn.dizi-store.com/IMG_20260812_223633.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Corset"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "A",
-    "slug": "Vestido-corto-azul-electrico-en-A-con-corset"
   },
   {
     "id": 280,
@@ -8693,8 +8334,8 @@
       "abertura"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
+      "https://cdn.dizi-store.com/7190b016-060d-492b-82e6-02dd24c3a0bd.jpg",
+      "https://cdn.dizi-store.com/d2a253b4-260f-43b7-9ff7-be4354f738d7.jpg"
     ],
     "stock": 1,
     "materiales": [
@@ -9003,45 +8644,6 @@
     "slug": "Vestido-largo-corte-semi-A-cuello-hulter-con-encaje,-perlas-y-transparecia,-con-abertura"
   },
   {
-    "id": 299,
-    "name": "Vestido largo corte sirena con piedras, varillas, transparencia, corset y abertura",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte sirena con piedras, varillas, transparencia, corset y abertura",
-    "color": "Celeste",
-    "tono": "Celeste",
-    "tipo_tela": "Piel de sirena",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "largo",
-      "celeste",
-      "celestes",
-      "corset",
-      "push up",
-      "con abertura",
-      "piedras",
-      "transparencia",
-      "varillas"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20261213_222510.png",
-      "https://cdn.dizi-store.com/IMG_20261213_222549.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Corset"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-sirena-con-piedras,-varillas,-transparencia,-corset-y-abertura"
-  },
-  {
     "id": 300,
     "name": "Vestido largo corte sirena con varillas, corset y abertura con cola",
     "category": "vestidos",
@@ -9152,43 +8754,6 @@
     "mangas": "Sin mangas",
     "corte": "Sirena",
     "slug": "Vestido-largo-corte-sirena-asimetrico-de-lentejuela-sin-abertura"
-  },
-  {
-    "id": 303,
-    "name": "Vestido largo corte sirena con perlas, varillas y abertira al medio",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte sirena con perlas, varillas y abertira al medio",
-    "color": "Verde",
-    "tono": "Menta",
-    "tipo_tela": "Lentejuela",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "perlas",
-      "verde agua",
-      "verde",
-      "cierre",
-      "con abertura",
-      "largo",
-      "straples"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_170736.png",
-      "https://cdn.dizi-store.com/IMG_20260918_170657.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-sirena-con-perlas,-varillas-y-abertira-al-medio"
   },
   {
     "id": 220,
@@ -9990,5 +9555,42 @@
     "mangas": "Sin mangas",
     "corte": "Sirena con cola",
     "slug": "Vestido-largo-corte-sirena-strapless-con-varillas-externas,-abertura-y-cola"
+  },
+  {
+    "id": 279,
+    "name": "Vestido corto azul electrico en A con corset",
+    "category": "vestidos",
+    "largo_del_producto": "Corto",
+    "descripcion": "Vestido corto azul electrico en A con corset",
+    "color": "Azul",
+    "tono": "Eléctrico",
+    "tipo_tela": "Gaza",
+    "tallas": [
+      "XS"
+    ],
+    "estado": "Disponible",
+    "price": 230,
+    "currency": "BOB",
+    "tags": [
+      "noche",
+      "gala",
+      "azul electrico",
+      "azules",
+      "azul",
+      "corset",
+      "corto",
+      "cortos",
+      "a"
+    ],
+    "image": [
+      "https://cdn.dizi-store.com/2afe9c80-fcbd-4aa2-87f7-e60779871eff.jpg"
+    ],
+    "stock": 1,
+    "materiales": [
+      "Corset"
+    ],
+    "mangas": "Sin mangas",
+    "corte": "A",
+    "slug": "Vestido-corto-azul-electrico-en-A-con-corset"
   }
 ]
