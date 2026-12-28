@@ -11,11 +11,12 @@ type Props = {
     slug: string;
     clase?: string
     id?: number
-    precio?: number
+    precio?: number | null
+    precioAnterior?: number | null
     handleFavoritos?: (id: number) => void
 }
 
-function TarjetaHome({imagen, nombreProducto, slug, clase="", handleFavoritos, id=-1, precio}: Props) { 
+function TarjetaHome({imagen, nombreProducto, slug, clase="", handleFavoritos, id=-1, precio, precioAnterior}: Props) { 
     const [nombreUpercase, setNombreUpercase] = useState("")  
     const [click, setClick] = useState(false)
 
@@ -58,8 +59,21 @@ function TarjetaHome({imagen, nombreProducto, slug, clase="", handleFavoritos, i
             <Link to={`/producto/${slug}`} className={styles.tarjetaHome__link}>
                 <p className={styles.tarjetaHome__name}>{nombreUpercase}</p>
             </Link>
-            {typeof precio === "number" && (
-              <p className={styles.tarjetaHome__price}>{formatPrice(precio)}</p>
+            {typeof precio === "number" && Number.isFinite(precio) && (
+              <p className={styles.tarjetaHome__priceRow}>
+                {typeof precioAnterior === "number" && Number.isFinite(precioAnterior) && precioAnterior > precio && (
+                  <span className={styles.tarjetaHome__priceAntes}>{formatPrice(precioAnterior)}</span>
+                )}
+                <span
+                  className={
+                    typeof precioAnterior === "number" && precioAnterior > precio
+                      ? styles.tarjetaHome__priceOferta
+                      : styles.tarjetaHome__price
+                  }
+                >
+                  {formatPrice(precio)}
+                </span>
+              </p>
             )}
           </div>
         </div>

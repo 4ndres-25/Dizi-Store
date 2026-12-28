@@ -3,7 +3,7 @@ import styles from './Home.module.css'
 import TarjetaHome from "../../components/TarjetaHome/Index"
 import type { Vestido } from "../../types/Vestidos"
 import vestidos from "../../data/vestidos.json";
-import { precioDeCatalogo } from "../../utils/precioCatalogo";
+import { infoPrecioCatalogo } from "../../utils/precioCatalogo";
 import { useEffect, useState, useMemo } from "react"
 import Footer from "../../components/Footer/Index"
 import NotificacionFavoritos from "../../components/NotificacionFavoritos/Index"
@@ -187,17 +187,21 @@ const Home = ({ datosDesdeHeader, setNoEncontro, setSearchClicked }: Props) => {
       {renderPaginacion()}
 
       <div className={styles["home__cards-container"]}>
-        {productosPaginados.map((producto) => (
-          <TarjetaHome
-            key={producto.id}
-            imagen={producto.image[0]}
-            nombreProducto={producto.name}
-            slug={producto.slug}
-            precio={precioDeCatalogo(producto)}
-            handleFavoritos={funcionFavoritos}
-            id={producto.id}
-          />
-        ))}
+        {productosPaginados.map((producto) => {
+          const precio = infoPrecioCatalogo(producto)
+          return (
+            <TarjetaHome
+              key={producto.id}
+              imagen={producto.image[0]}
+              nombreProducto={producto.name}
+              slug={producto.slug}
+              precio={precio.mostrar ? precio.precio : null}
+              precioAnterior={precio.mostrar ? precio.precioAnterior : null}
+              handleFavoritos={funcionFavoritos}
+              id={producto.id}
+            />
+          )
+        })}
       </div>
 
       {/* Paginación Inferior Sincronizada */}

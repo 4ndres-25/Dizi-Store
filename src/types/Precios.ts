@@ -14,5 +14,9 @@ export type PriceList = {
 export type PricingConfig = {
   version: 1
   activeListId: string
+  /** Si es false, la tienda pública no muestra ningún precio. */
+  showPrices: boolean
   lists: PriceList[]
+  /** Descuentos activos por ID de producto: porcentaje entre 1 y 99. */
+  offers: Record<string, number>
 }

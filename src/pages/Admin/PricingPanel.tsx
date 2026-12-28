@@ -5,6 +5,8 @@ import {
   FaCheckCircle,
   FaEdit,
   FaExclamationTriangle,
+  FaEye,
+  FaEyeSlash,
   FaInfoCircle,
   FaPlus,
   FaSearch,
@@ -177,11 +179,23 @@ function PricingPanel({
   }
 
   const handleApplyList = (list: PriceList) => {
-    if (list.id === pricing.activeListId) return
-    onChangePricing({ ...pricing, activeListId: list.id })
+    if (list.id === pricing.activeListId && pricing.showPrices) return
+    const wasHidden = !pricing.showPrices
+    onChangePricing({ ...pricing, activeListId: list.id, showPrices: true })
     notify(
       'success',
-      `Lista "${list.name}" seleccionada para el catálogo. Pulsa "Publicar cambios" para aplicar los precios en la tienda.`,
+      `Lista "${list.name}" seleccionada para el catálogo${wasHidden ? ' (se volverán a mostrar los precios)' : ''}. Pulsa "Publicar cambios" para aplicar los precios en la tienda.`,
+    )
+  }
+
+  const handleSetShowPrices = (next: boolean) => {
+    if (next === pricing.showPrices) return
+    onChangePricing({ ...pricing, showPrices: next })
+    notify(
+      next ? 'success' : 'info',
+      next
+        ? `Se volverán a mostrar los precios de la lista «${activeList.name}» en la tienda. Pulsa "Publicar cambios" para aplicarlo.`
+        : 'Modo «Sin precios» activado: la tienda pública no mostrará ningún precio (ni en tarjetas ni en el detalle). Pulsa "Publicar cambios" para aplicarlo.',
     )
   }
 
@@ -495,6 +509,45 @@ function PricingPanel({
             )}
 
             <div className={styles.pricingListCards}>
+              <div
+                className={`${styles.pricingListCard} ${
+                  !pricing.showPrices ? styles.pricingNoPricesCardActive : ''
+                }`}
+              >
+                <div className={styles.pricingListTop}>
+                  <div className={styles.pricingListText}>
+                    <p className={styles.pricingListName}>Sin precios</p>
+                    <p className={styles.pricingListMeta}>
+                      No se muestra ningún precio en la tienda pública.
+                    </p>
+                  </div>
+                  {!pricing.showPrices && (
+                    <span className={styles.pricingBadgeActive}>En catálogo</span>
+                  )}
+                </div>
+                <div className={styles.pricingListActions}>
+                  {pricing.showPrices ? (
+                    <button
+                      type="button"
+                      className={styles.pricingActionButton}
+                      onClick={() => handleSetShowPrices(false)}
+                      disabled={publishing}
+                    >
+                      <FaEyeSlash aria-hidden="true" /> Poner sin precios
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className={styles.pricingApplyButton}
+                      onClick={() => handleSetShowPrices(true)}
+                      disabled={publishing}
+                    >
+                      <FaEye aria-hidden="true" /> Volver a mostrar precios
+                    </button>
+                  )}
+                </div>
+              </div>
+
               {pricing.lists.map((list) => {
                 const isEditing = list.id === editingList.id
                 const isActive = list.id === pricing.activeListId
@@ -514,7 +567,9 @@ function PricingPanel({
                           {manualCount > 0 ? ` · ${manualCount} precio(s) manual(es)` : ''}
                         </p>
                       </div>
-                      {isActive && <span className={styles.pricingBadgeActive}>En catálogo</span>}
+                      {isActive && pricing.showPrices && (
+                        <span className={styles.pricingBadgeActive}>En catálogo</span>
+                      )}
                     </div>
 
                     {metaEditId === list.id ? (
@@ -621,7 +676,7 @@ function PricingPanel({
                         >
                           {isEditing ? 'Mostrando precios' : 'Editar precios'}
                         </button>
-                        {!isActive && (
+                        {!isActive || !pricing.showPrices ? (
                           <button
                             type="button"
                             className={styles.pricingApplyButton}
@@ -630,7 +685,7 @@ function PricingPanel({
                           >
                             <FaCheck aria-hidden="true" /> Aplicar
                           </button>
-                        )}
+                        ) : null}
                         {!list.isStandard && (
                           <>
                             <button
@@ -672,7 +727,9 @@ function PricingPanel({
                   </h3>
                   <p className={styles.pricingTableHint}>
                     {editingList.id === pricing.activeListId
-                      ? 'Esta es la lista seleccionada para mostrarse en la tienda.'
+                      ? pricing.showPrices
+                        ? 'Esta es la lista seleccionada para mostrarse en la tienda.'
+                        : 'Esta lista está seleccionada, pero el catálogo está en modo «Sin precios»: no se muestra ningún importe.'
                       : 'Esta lista no está aplicada al catálogo; puedes editarla o pulsar «Aplicar».'}
                     {editingList.isStandard
                       ? ' Editar aquí un precio cambia el precio estándar del producto.'
@@ -835,7 +892,11 @@ function PricingPanel({
           <p className={styles.pricingFooterInfo}>
             {publishing && publishProgress
               ? publishProgress
-              : `${drafts.length} producto(s) · Lista seleccionada para el catálogo: «${activeList.name}»`}
+              : `${drafts.length} producto(s) · ${
+                  pricing.showPrices
+                    ? `Lista seleccionada para el catálogo: «${activeList.name}»`
+                    : 'Catálogo sin precios (no se muestra ningún importe)'
+                }`}
           </p>
           <div className={styles.pricingFooterActions}>
             <button

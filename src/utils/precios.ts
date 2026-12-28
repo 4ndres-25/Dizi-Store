@@ -6,6 +6,7 @@ export function createDefaultPricing(): PricingConfig {
   return {
     version: 1,
     activeListId: STANDARD_LIST_ID,
+    showPrices: true,
     lists: [
       {
         id: STANDARD_LIST_ID,
@@ -15,6 +16,7 @@ export function createDefaultPricing(): PricingConfig {
         overrides: {},
       },
     ],
+    offers: {},
   }
 }
 
@@ -49,6 +51,21 @@ export function getActivePriceList(pricing: PricingConfig): PriceList {
   const active = pricing.lists.find((list) => list.id === pricing.activeListId)
   if (active) return active
   return getStandardList(pricing)
+}
+
+/** Devuelve el porcentaje de descuento activo del producto, o null si no tiene oferta. */
+export function getOfferPercent(pricing: PricingConfig, productId: number | string): number | null {
+  const value = pricing.offers?.[String(productId)]
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0 || value >= 100) {
+    return null
+  }
+  return value
+}
+
+/** Precio final tras aplicar un descuento porcentual (1–99). */
+export function resolveOfferPrice(price: number, discountPercent: number): number {
+  if (!Number.isFinite(price)) return Number.NaN
+  return roundPrice(price * (1 - discountPercent / 100))
 }
 
 export function formatPrice(value: number): string {
