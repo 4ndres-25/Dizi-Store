@@ -4171,44 +4171,6 @@
     "slug": "Vestido-3/4-verde-oscuro-asimetrico"
   },
   {
-    "id": 174,
-    "name": "Vestido largo gamuzado de lentejuelas con manga larga",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo gamuzado de lentejuelas con manga larga, con abetura y cierre",
-    "color": "Rojo",
-    "tono": "Rojo",
-    "tipo_tela": "Gamuza",
-    "tallas": [
-      "XL"
-    ],
-    "estado": "Disponible",
-    "price": 350,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "rojo",
-      "rojos",
-      "abertura",
-      "gamuza",
-      "lentejela",
-      "lentejuelas",
-      "manga larga"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/1787356618126.png",
-      "https://cdn.dizi-store.com/1787356618112.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Manga larga",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-gamuzado-de-lentejuelas-con-manga-larga"
-  },
-  {
     "id": 175,
     "name": "Vestido corto negro con magas transparentes con perlas",
     "category": "vestidos",
@@ -4613,8 +4575,8 @@
       "push up"
     ],
     "image": [
-      "https://cdn.dizi-store.com/1787356618529.png",
-      "https://cdn.dizi-store.com/1787356618556.png"
+      "https://cdn.dizi-store.com/bb187729-6137-4220-b697-44d3e98d2f20.jpg",
+      "https://cdn.dizi-store.com/ddafeade-a574-46fe-afef-b2ff53d426f0.jpg"
     ],
     "stock": 1,
     "materiales": [
@@ -5532,46 +5494,6 @@
     "mangas": "Manga larga",
     "corte": "Sirena",
     "slug": "Vestido-largo-guindo-de-lentejuelas-con-manga-larga"
-  },
-  {
-    "id": 212,
-    "name": "Vestido lila largo de lentejuelas sin abertura",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido lila largo de lentejuelas sin aberturam con cierre",
-    "color": "Lila",
-    "tono": "Lila",
-    "tipo_tela": "Lentejuela",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 290,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "lila",
-      "lilas",
-      "lentejuelas",
-      "lentejuela",
-      "sin abertura",
-      "espalda cerrada",
-      "recto",
-      "sin abertura"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/Qj4Qw7r.png",
-      "https://cdn.dizi-store.com/naPJR5z.png",
-      "https://cdn.dizi-store.com/7DB5EA4.jpg"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-lila-largo-de-lentejuelas-sin-abertura"
   },
   {
     "id": 213,
@@ -6590,44 +6512,6 @@
     "slug": "Vestido-blanco-fajero-strapless-con-plumas"
   },
   {
-    "id": 243,
-    "name": "Vestido largo en a verde con mariposas y glitter",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo en a verde con mariposas y glitter, con cierre y transparencia",
-    "color": "Verde",
-    "tono": "Verde",
-    "tipo_tela": "Gaza",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 300,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "verde",
-      "verde limon",
-      "a",
-      "mariposas",
-      "verdes",
-      "sin abertura",
-      "gaza"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260728_221834.png",
-      "https://cdn.dizi-store.com/IMG_20260728_221844.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Mariposas"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "A",
-    "slug": "Vestido-largo-en-a-verde-con-mariposas-y-glitter"
-  },
-  {
     "id": 244,
     "name": "Vestido largo de lentejuelas sin abertura con cierre",
     "category": "vestidos",
@@ -6958,49 +6842,6 @@
     "slug": "Vestido-sirena-sin-abertura-celeste-con-corset"
   },
   {
-    "id": 252,
-    "name": "Vestido largo corte en A sin abertura con capa en espalda con push up",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte en A sin abertura con capa en espalda con push up",
-    "color": "Rosa",
-    "tono": "Rosado",
-    "tipo_tela": "Gaza",
-    "tallas": [
-      "L"
-    ],
-    "estado": "Disponible",
-    "price": 270,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "Sirena",
-      "gala",
-      "rosa pastel",
-      "rosa",
-      "rosados",
-      "rosado",
-      "cierre",
-      "espalda cerrada",
-      "largo",
-      "largos",
-      "pastel",
-      "pasteles",
-      "A"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_163958.png",
-      "https://cdn.dizi-store.com/IMG_20260918_164123.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "A",
-    "slug": "Vestido-largo-corte-en-A-sin-abertura-con-capa-en-espalda-con-push-up"
-  },
-  {
     "id": 253,
     "name": "Vestido semilargo verde oliva de encaje con cierre",
     "category": "vestidos",
@@ -7038,44 +6879,6 @@
     "mangas": "Sin mangas",
     "corte": "Recto",
     "slug": "Vestido-semilargo-verde-oliva-de-amcaje-con-cierre"
-  },
-  {
-    "id": 254,
-    "name": "Vestido largo cafe sin abertura con espalda cerrada",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo cafe sin abertura con espalda cerrada",
-    "color": "Cafe",
-    "tono": "Café",
-    "tipo_tela": "Licra",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 260,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "largo",
-      "gala",
-      "largos",
-      "cafe",
-      "cafes",
-      "sin abertura",
-      "espalda cerrada"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/FjhE2rr.png",
-      "https://cdn.dizi-store.com/WaRb97l.png",
-      "https://cdn.dizi-store.com/1IrDHP7.jpg"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Licra"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-largo-cafe-sin-abertura-con-espalda-cerrada"
   },
   {
     "id": 256,
@@ -8605,45 +8408,6 @@
     "slug": "Vestido-largo-corte-sinera-con-abertura,-con-capa-y-cadenas-en-los-hombros"
   },
   {
-    "id": 298,
-    "name": "Vestido largo corte semi A cuello hulter con encaje, perlas y transparecia, con abertura",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte semi A cuello hulter con encaje, perlas y transparecia, con abertura",
-    "color": "Terracota",
-    "tono": "Ladrillo",
-    "tipo_tela": "Gaza",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "largo",
-      "terracota",
-      "ladrillo",
-      "cierre",
-      "push up",
-      "con abertura",
-      "perlas",
-      "transparencia",
-      "encaje"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20261213_222304.png",
-      "https://cdn.dizi-store.com/IMG_20261213_222317.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "A",
-    "slug": "Vestido-largo-corte-semi-A-cuello-hulter-con-encaje,-perlas-y-transparecia,-con-abertura"
-  },
-  {
     "id": 300,
     "name": "Vestido largo corte sirena con varillas, corset y abertura con cola",
     "category": "vestidos",
@@ -8940,42 +8704,6 @@
     "mangas": "Sin mangas",
     "corte": "Sirena",
     "slug": "Vestido-largo-corte-sirena-sin-abertura-de-lentejuelas-con-tull-en-base"
-  },
-  {
-    "id": 308,
-    "name": "Vestido largo corte siena con abertura con espalda cerrada con transparencia",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte siena con abertura con espalda cerrada con transparencia",
-    "color": "Negro",
-    "tono": "Negro",
-    "tipo_tela": "Lentejuela",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 250,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "sastre licra",
-      "negro",
-      "transparencia",
-      "sin cierre",
-      "con abertura",
-      "largo"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/b3f91ad3-55ea-4e39-b837-967bfd488787.png",
-      "https://cdn.dizi-store.com/1e8c9d99-4646-4e70-a152-c692679107f4.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Gaza"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-siena-con-abertura-con-espalda-cerrada-con-transparencia"
   },
   {
     "id": 309,
@@ -9340,42 +9068,6 @@
     "mangas": "Sin mangas",
     "corte": "A",
     "slug": "Vestido-largo-corte-en-A,-sin-escote,-sin-abertura,-con-encaje-y-piedras"
-  },
-  {
-    "id": 318,
-    "name": "Vestido largo corte sirena sin abertura con espalda abierta",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte sirena sin abertura con espalda abierta",
-    "color": "Fucsia",
-    "tono": "Fucsia",
-    "tipo_tela": "Gamuza",
-    "tallas": [
-      "L"
-    ],
-    "estado": "Disponible",
-    "price": 260,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "gamuza",
-      "fucsia",
-      "espalda abierta",
-      "sirena",
-      "sin abertura",
-      "tiras regulables"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/e7e846cd-1850-41c8-965b-9840b9011d8e.png",
-      "https://cdn.dizi-store.com/3c99f596-21a8-4b7e-9942-85cf017945ca.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-sirena-sin-abertura-con-espalda-abierta"
   },
   {
     "id": 319,
