@@ -105,12 +105,39 @@
     
 }
 
-.tarjetaHome__price{
+.tarjetaHome__priceRow{
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
     margin: 0;
     padding: 0 !important;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.tarjetaHome__price{
     color: #C9A24D;
     font-size: 12px;
     font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.tarjetaHome__priceAntes{
+    color: #8c8c8c;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    white-space: nowrap;
+}
+
+.tarjetaHome__priceOferta{
+    color: #D32F2F;
+    font-size: 12px;
+    font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
 }
@@ -134,8 +161,13 @@
         height: 36.5dvw;
     }
 
-    .tarjetaHome__price{
+    .tarjetaHome__price,
+    .tarjetaHome__priceOferta{
         font-size: 13px;
+    }
+
+    .tarjetaHome__priceAntes{
+        font-size: 11.5px;
     }
 }
 

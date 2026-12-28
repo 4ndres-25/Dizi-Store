@@ -1,6 +1,7 @@
 {
   "version": 1,
   "activeListId": "estandar",
+  "showPrices": true,
   "lists": [
     {
       "id": "estandar",
@@ -16,5 +17,6 @@
       "isStandard": false,
       "overrides": {}
     }
-  ]
+  ],
+  "offers": {}
 }

@@ -11,6 +11,7 @@ import {
   FaEyeSlash,
   FaInfoCircle,
   FaLock,
+  FaPercent,
   FaPlus,
   FaSearch,
   FaSignOutAlt,
@@ -55,6 +56,7 @@ import {
 import { deleteSavedDraft, listSavedDrafts, saveDraftToStorage } from './draftStorage'
 import ProductForm from './ProductForm'
 import PricingPanel from './PricingPanel'
+import OffersPanel from './OffersPanel'
 import { isVoiceSupported } from './useVoiceInput'
 import { createDefaultPricing, getActivePriceList } from '../../utils/precios'
 import styles from './Admin.module.css'
@@ -97,6 +99,7 @@ function AdminIndex() {
   const [notice, setNotice] = useState<Notice | null>(null)
   const [pricing, setPricing] = useState<PricingConfig>(() => createDefaultPricing())
   const [pricingOpen, setPricingOpen] = useState(false)
+  const [offersOpen, setOffersOpen] = useState(false)
 
   const draftsRef = useRef<DraftProduct[]>([])
   draftsRef.current = drafts
@@ -137,6 +140,7 @@ function AdminIndex() {
     setNotice(null)
     setPublishProgress('')
     setPricingOpen(false)
+    setOffersOpen(false)
     const defaultPricing = createDefaultPricing()
     pricingRef.current = defaultPricing
     setPricing(defaultPricing)
@@ -271,6 +275,7 @@ function AdminIndex() {
     setLoginError('')
     setAuthState('out')
     setPricingOpen(false)
+    setOffersOpen(false)
     const defaultPricing = createDefaultPricing()
     pricingRef.current = defaultPricing
     setPricing(defaultPricing)
@@ -711,6 +716,11 @@ function AdminIndex() {
       setPublishProgress('Guardando catálogo y precios…')
       const products = working.map(toVestido)
       const activeListName = getActivePriceList(pricingRef.current).name
+      const offersCount = Object.keys(pricingRef.current.offers ?? {}).length
+      const pricingSummary =
+        pricingRef.current.showPrices !== false
+          ? `con la lista de precios «${activeListName}»`
+          : 'en modo «Sin precios» (sin importes visibles)'
       const saved = await saveCatalog(products, pricingRef.current)
 
       setPublishProgress('Recargando catálogo guardado…')
@@ -723,7 +733,9 @@ function AdminIndex() {
 
       setNotice({
         kind: 'success',
-        message: `Publicado: ${saved.count} productos guardados en vestidos.json con la lista de precios «${activeListName}»${
+        message: `Publicado: ${saved.count} productos guardados en vestidos.json ${pricingSummary}${
+          offersCount > 0 ? ` con ${offersCount} oferta(s)` : ''
+        }${
           uploaded > 0 ? ` y ${uploaded} imagen(es) subidas a Cloudflare R2` : ''
         }. En desarrollo la tienda se actualiza al instante; para producción haz commit y push/deploy.`,
       })
@@ -850,6 +862,8 @@ function AdminIndex() {
     0,
   )
   const activePriceList = getActivePriceList(pricing)
+  const pricingLabel = pricing.showPrices !== false ? activePriceList.name : 'Sin precios'
+  const offersCount = Object.keys(pricing.offers ?? {}).length
 
   if (authState === 'checking') {
     return (
@@ -975,7 +989,8 @@ function AdminIndex() {
             <p className={styles.topbarSubtitle}>
               Catálogo local · {drafts.length} producto(s) · {queuedDrafts.length} en cola
               {savedDrafts.length > 0 ? ` · ${savedDrafts.length} borrador(es) guardado(s)` : ''}
-              {` · Precios: ${activePriceList.name}`}
+              {` · Precios: ${pricingLabel}`}
+              {offersCount > 0 ? ` · ${offersCount} oferta(s)` : ''}
               {hasChanges ? ' · cambios sin publicar' : ''}
             </p>
           </div>
@@ -993,6 +1008,16 @@ function AdminIndex() {
             title="Gestionar listas de precios y editar precios por producto"
           >
             <FaTag aria-hidden="true" /> Precios
+          </button>
+          <button
+            type="button"
+            className={styles.secondaryButton}
+            onClick={() => setOffersOpen(true)}
+            disabled={publishing}
+            title="Seleccionar vestidos y aplicarles un descuento"
+          >
+            <FaPercent aria-hidden="true" /> Ofertas
+            {offersCount > 0 ? ` (${offersCount})` : ''}
           </button>
           <button
             type="button"
@@ -1429,6 +1454,22 @@ function AdminIndex() {
           onChangePricing={handlePricingChange}
           onStandardPriceChange={handleStandardPriceChange}
           onClose={() => setPricingOpen(false)}
+          onPublish={() => void handlePublish()}
+          publishing={publishing}
+          hasChanges={hasChanges}
+          notice={notice}
+          notify={notify}
+          onDismissNotice={() => setNotice(null)}
+          publishProgress={publishProgress}
+        />
+      )}
+
+      {offersOpen && (
+        <OffersPanel
+          drafts={drafts}
+          pricing={pricing}
+          onChangePricing={handlePricingChange}
+          onClose={() => setOffersOpen(false)}
           onPublish={() => void handlePublish()}
           publishing={publishing}
           hasChanges={hasChanges}

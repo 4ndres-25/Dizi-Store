@@ -1709,7 +1709,8 @@
   background: #151b27;
 }
 
-.pricingListCardEditing {
+.pricingListCardEditing,
+.pricingNoPricesCardActive {
   border-color: #8a6d2f;
   background: #1b1a15;
   box-shadow: 0 0 0 1px rgba(211, 174, 98, 0.15);
@@ -2068,6 +2069,270 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* ---------- Offers panel ---------- */
+
+.offersPanel {
+  width: min(1320px, 100%);
+}
+
+.offersBody {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 20px;
+  overflow: hidden;
+}
+
+.offersToolbar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #2b3342;
+  border-radius: 12px;
+  background: #151b27;
+}
+
+.offersToolbarTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.offersSearch {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.offersSearch .searchWrap {
+  width: 100%;
+  max-width: none;
+}
+
+.offersSelectActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.offersSelectActions .secondaryButton {
+  padding: 7px 10px;
+  font-size: 11.5px;
+}
+
+.offersDiscountBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.offersSelectionInfo {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #9aa4b8;
+}
+
+.offersDiscountControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.offersDiscountControls .label {
+  margin: 0;
+  font-size: 10.5px;
+  color: #9aa4b8;
+}
+
+.offersPercentWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.offersPercentWrap .input {
+  width: 74px;
+  padding: 8px 9px;
+  text-align: right;
+}
+
+.offersPercentWrap span {
+  font-size: 12px;
+  color: #9aa4b8;
+}
+
+.offersDiscountControls .primaryButton,
+.offersDiscountControls .secondaryButton {
+  padding: 8px 11px;
+  font-size: 11.5px;
+}
+
+.offersDiscountBar .pricingFormError {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.offersGallery {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 12px;
+  padding: 2px 4px 4px 2px;
+  align-content: start;
+}
+
+.offerCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #2b3342;
+  border-radius: 12px;
+  background: #151b27;
+  color: #e7eaf1;
+  text-align: left;
+  font: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.offerCard:hover {
+  border-color: #46516a;
+  background: #18202d;
+}
+
+.offerCardSelected,
+.offerCardSelected:hover {
+  border-color: #d3ae62;
+  background: #1b1a15;
+  box-shadow: 0 0 0 2px rgba(211, 174, 98, 0.32);
+}
+
+.offerImageWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #0b0d12;
+  overflow: hidden;
+}
+
+.offerImageWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.offerImageEmpty {
+  color: #768096;
+  font-size: 13px;
+}
+
+.offerCheck {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(11, 13, 18, 0.55);
+  color: #17130a;
+  font-size: 11px;
+}
+
+.offerCardSelected .offerCheck {
+  border-color: #d3ae62;
+  background: #d3ae62;
+}
+
+.offerBadge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid #ef5350;
+  background: #c62828;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.offerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 10px 10px;
+}
+
+.offerName {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e7eaf1;
+  overflow-wrap: anywhere;
+}
+
+.offerMeta {
+  font-size: 9.5px;
+  color: #7f8a9f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.offerPriceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.offerPrice {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d3ae62;
+}
+
+.offerPriceOld {
+  font-size: 10.5px;
+  color: #8f99ad;
+  text-decoration: line-through;
+}
+
+.offerPriceNew {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ff8a80;
 }
 
 /* ---------- Responsive ---------- */
@@ -2480,6 +2745,56 @@
     flex: 1 1 140px;
     justify-content: center;
   }
+
+  .offersPanel {
+    width: 100%;
+    height: calc(100dvh - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+
+  .offersBody {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .offersToolbar {
+    padding: 10px;
+  }
+
+  .offersSearch {
+    flex: 1 1 100%;
+  }
+
+  .offersSelectActions {
+    width: 100%;
+  }
+
+  .offersSelectActions .secondaryButton {
+    flex: 1 1 120px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .offersDiscountControls {
+    width: 100%;
+  }
+
+  .offersDiscountControls .primaryButton,
+  .offersDiscountControls .secondaryButton {
+    flex: 1 1 100%;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .offersPanel .input,
+  .offersPanel .searchInput {
+    font-size: 16px;
+  }
+
+  .offersGallery {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 9px;
+  }
 }
 
 @media (max-width: 440px) {
@@ -2538,6 +2853,15 @@
   .pricingFooterActions .secondaryButton,
   .pricingFooterActions .primaryButton {
     flex-basis: 100%;
+  }
+
+  .offersGallery {
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 8px;
+  }
+
+  .offerInfo {
+    padding: 8px 8px 9px;
   }
 }
 

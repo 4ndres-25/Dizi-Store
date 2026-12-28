@@ -1,6 +1,6 @@
 import Header from '../../components/Header/Index';
 import vestidos from '../../data/vestidos.json'
-import { precioDeCatalogo } from '../../utils/precioCatalogo'
+import { infoPrecioCatalogo } from '../../utils/precioCatalogo'
 import type {Vestido} from "../../types/Vestidos"
 import TarjetaHome from '../../components/TarjetaHome/Index';
 import { useState, useEffect } from 'react';
@@ -70,7 +70,9 @@ function Favoritos({}: Props) {
         </div>
         }
         <div className={styles.favorito__elemento}>
-          {datosVestidos.map((item, index: number) => (
+          {datosVestidos.map((item, index: number) => {
+            const precio = infoPrecioCatalogo(item)
+            return (
           <>
             {
             idFavoritos.some(elem => elem === item.id ) &&
@@ -81,12 +83,14 @@ function Favoritos({}: Props) {
             imagen={item.image[0]} 
             nombreProducto={item.name} 
             slug={item.slug} 
-            precio={precioDeCatalogo(item)}
+            precio={precio.mostrar ? precio.precio : null}
+            precioAnterior={precio.mostrar ? precio.precioAnterior : null}
             handleFavoritos={()=>funcionFavoritos(item.id)}
             id={item.id}></TarjetaHome>
           }
           </>
-          ))}
+            )
+          })}
         </div>
       </div>
     </>

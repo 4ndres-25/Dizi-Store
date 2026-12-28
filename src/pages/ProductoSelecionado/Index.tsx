@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 import type {Vestido} from '../../types/Vestidos'
 import vestidos from '../../data/vestidos.json'
-import { precioDeCatalogo } from '../../utils/precioCatalogo'
+import { infoPrecioCatalogo } from '../../utils/precioCatalogo'
 import { formatPrice } from '../../utils/precios'
 import styles from './ProductoSeleccionado.module.css'
 import TarjetaHome from '../../components/TarjetaHome/Index'
@@ -106,19 +106,37 @@ function ProductoSeleccionado({}: Props) {
         .sort((a, b) => b.matches - a.matches)
         .map(entry => entry.item);
     }, [datosProducto, data]);
+
+  const infoPrecio = datosProducto ? infoPrecioCatalogo(datosProducto) : null;
+  const productoAgotado = datosProducto?.estado === "Agotado";
   
   return (
     <div className={styles.productoSeleccionado}>
         <NotificacionFavoritos estado={notificacionFavoritos} coincide={coincide}></NotificacionFavoritos>
         <h1 className={styles.productoSeleccionado__h1NameProducto}>{datosProducto?.name}</h1>
-        {datosProducto && (
-            <div className={styles.productoSeleccionado__precioWrap}>
-                <div className={styles.productoSeleccionado__precioTag}>
-                    <span className={styles.productoSeleccionado__precioValor}>
-                        {formatPrice(precioDeCatalogo(datosProducto))}
-                    </span>
+        {datosProducto && infoPrecio && infoPrecio.mostrar && (
+            infoPrecio.precioAnterior !== null ? (
+                <div className={`${styles.productoSeleccionado__precioWrap} ${styles.productoSeleccionado__precioWrapOferta}`}>
+                    <div className={`${styles.productoSeleccionado__precioTag} ${styles.productoSeleccionado__precioTagTachado}`}>
+                        <span className={`${styles.productoSeleccionado__precioValor} ${styles.productoSeleccionado__precioValorTachado}`}>
+                            {formatPrice(infoPrecio.precioAnterior)}
+                        </span>
+                    </div>
+                    <div className={`${styles.productoSeleccionado__precioTag} ${styles.productoSeleccionado__precioTagOferta}`}>
+                        <span className={styles.productoSeleccionado__precioValor}>
+                            {formatPrice(infoPrecio.precio)}
+                        </span>
+                    </div>
                 </div>
-            </div>
+            ) : (
+                <div className={styles.productoSeleccionado__precioWrap}>
+                    <div className={styles.productoSeleccionado__precioTag}>
+                        <span className={styles.productoSeleccionado__precioValor}>
+                            {formatPrice(infoPrecio.precio)}
+                        </span>
+                    </div>
+                </div>
+            )
         )}
         <div className={styles.productoSeleccionado__filaH3}>
             <h3 className={styles.productoSeleccionado__tallas}> Tallas: {tallas} </h3>
@@ -149,6 +167,11 @@ function ProductoSeleccionado({}: Props) {
                 </div>
                 <div className={styles.productoSeleccionado__ContainerImagenPrincipal}>
                     <img className={styles.productoSeleccionado__ImagenPrincipal} src={datosProducto?.image[indexImg]} alt="Imagen del Producto Seleccionado" onClick={openModalImg} loading='lazy'/>
+                    {productoAgotado && (
+                        <span className={styles.productoSeleccionado__agotadoRibbon} aria-label="Producto agotado">
+                            Agotado
+                        </span>
+                    )}
                 </div>
                 <div className={styles.productoSeleccionado__otrasImagenes}>
                     {datosProducto?.image.map((element, key)=>(
@@ -202,19 +225,23 @@ function ProductoSeleccionado({}: Props) {
 
         <h3 className={styles.productoSeleccionado__h3ProductoRelacionado}>PRODUCTOS RELACIONADOS</h3>
         <div className={styles.carrusel__container}>
-            {dataFiltrado.map((element, key) => (
+            {dataFiltrado.map((element, key) => {
+                const precio = infoPrecioCatalogo(element);
+                return (
                 <div key={element.id || key} className={styles.carrusel__containerimg}>
                     <TarjetaHome 
                         imagen={element.image[0]} 
                         nombreProducto={element.name} 
                         slug={element.slug}
-                        precio={precioDeCatalogo(element)}
+                        precio={precio.mostrar ? precio.precio : null}
+                        precioAnterior={precio.mostrar ? precio.precioAnterior : null}
                         clase='tarjetaHome__container--carrusel'
                         handleFavoritos={()=>funcionFavoritos(element.id)}
                         id={element.id}
                     />
                 </div>
-            ))}
+                )
+            })}
         </div>
         <Footer></Footer>
     </div>

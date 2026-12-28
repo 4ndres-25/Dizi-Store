@@ -484,6 +484,39 @@ function validatePricing(input: unknown): PricingConfig {
   const activeListId = typeof input.activeListId === 'string' ? input.activeListId.trim() : ''
   if (!activeListId) errors.push('"activeListId" debe ser el id de una lista de precios.')
 
+  let showPrices = true
+  if (input.showPrices !== undefined) {
+    if (typeof input.showPrices !== 'boolean') {
+      errors.push('"showPrices" debe ser booleano.')
+    } else {
+      showPrices = input.showPrices
+    }
+  }
+
+  const offers: Record<string, number> = {}
+  if (input.offers !== undefined) {
+    if (!isRecord(input.offers)) {
+      errors.push('"offers" debe ser un objeto por ID de producto.')
+    } else {
+      for (const [productId, value] of Object.entries(input.offers)) {
+        if (!/^\d+$/.test(productId)) {
+          errors.push(`ID de producto inválido en ofertas: "${productId}".`)
+        } else if (
+          typeof value !== 'number' ||
+          !Number.isFinite(value) ||
+          value <= 0 ||
+          value >= 100
+        ) {
+          errors.push(
+            `El descuento del producto ${productId} debe ser un porcentaje mayor que 0 y menor que 100.`,
+          )
+        } else {
+          offers[productId] = value
+        }
+      }
+    }
+  }
+
   const lists: PriceList[] = []
   const seenIds = new Set<string>()
 
@@ -572,7 +605,9 @@ function validatePricing(input: unknown): PricingConfig {
   return {
     version: 1,
     activeListId: activeListId || STANDARD_LIST_ID,
+    showPrices,
     lists,
+    offers,
   }
 }
 
@@ -589,6 +624,9 @@ function prunePricing(pricing: PricingConfig, products: Vestido[]): PricingConfi
               Object.entries(list.overrides).filter(([productId]) => productIds.has(productId)),
             ),
           },
+    ),
+    offers: Object.fromEntries(
+      Object.entries(pricing.offers ?? {}).filter(([productId]) => productIds.has(productId)),
     ),
   }
 }
