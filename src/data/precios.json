@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "activeListId": "estandar",
-  "showPrices": false,
+  "activeListId": "lista-my94rq84-yot2nu",
+  "showPrices": true,
   "lists": [
     {
       "id": "estandar",
@@ -11,9 +11,9 @@
       "overrides": {}
     },
     {
-      "id": "lista-my68dkhq-brp6kz",
-      "name": "precion nuevo",
-      "percent": 50,
+      "id": "lista-my94rq84-yot2nu",
+      "name": "Aumento 15%",
+      "percent": 15,
       "isStandard": false,
       "overrides": {}
     }

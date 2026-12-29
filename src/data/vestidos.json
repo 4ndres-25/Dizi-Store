@@ -12,7 +12,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "sirena",
@@ -50,7 +50,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "celeste",
@@ -87,7 +87,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 360,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -128,7 +128,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 900,
+    "price": 330,
     "currency": "BOB",
     "tags": [
       "pasarela",
@@ -176,7 +176,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -228,7 +228,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -264,7 +264,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -310,7 +310,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -349,7 +349,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -389,7 +389,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -428,7 +428,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 240,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -469,7 +469,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -512,7 +512,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 150,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -568,7 +568,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -612,7 +612,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 170,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -654,7 +654,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -693,7 +693,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -733,7 +733,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -771,7 +771,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -813,7 +813,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 180,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -853,7 +853,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 170,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -893,7 +893,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -932,7 +932,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 170,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -974,7 +974,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 150,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1015,7 +1015,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1052,7 +1052,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 180,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1093,7 +1093,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "blanco",
@@ -1203,7 +1203,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 500,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "blanco",
@@ -1249,7 +1249,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1286,7 +1286,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 390,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1329,7 +1329,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 400,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1366,7 +1366,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 180,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1407,7 +1407,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 190,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -1451,7 +1451,7 @@
       "XXS"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -1488,7 +1488,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 180,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -1526,7 +1526,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 180,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1563,7 +1563,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -1600,7 +1600,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -1677,7 +1677,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 500,
+    "price": 330,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1718,7 +1718,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -1755,7 +1755,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "largo",
@@ -1835,7 +1835,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 120,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -1921,7 +1921,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -1964,7 +1964,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "elegante",
@@ -2010,7 +2010,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 220,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -2050,7 +2050,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 210,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "dia",
@@ -2089,7 +2089,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 700,
+    "price": 350,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -2141,7 +2141,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 170,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "sirena",
@@ -2180,7 +2180,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "gala",
@@ -2221,7 +2221,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2261,7 +2261,7 @@
       "XXL"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2307,7 +2307,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2350,7 +2350,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 690,
+    "price": 350,
     "currency": "BOB",
     "tags": [
       "pasarela",
@@ -2400,7 +2400,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2439,7 +2439,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2484,7 +2484,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "casual",
@@ -2525,7 +2525,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 180,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2567,7 +2567,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "casual",
@@ -2608,7 +2608,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 210,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2649,7 +2649,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2690,7 +2690,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2733,7 +2733,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 170,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2777,7 +2777,7 @@
       "XXS"
     ],
     "estado": "Disponible",
-    "price": 690,
+    "price": 500,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2826,7 +2826,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 160,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2865,7 +2865,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 210,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2953,7 +2953,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -2993,7 +2993,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 220,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3037,7 +3037,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3081,7 +3081,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3125,7 +3125,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 200,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3166,7 +3166,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 450,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3204,7 +3204,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3242,7 +3242,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3317,7 +3317,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 510,
+    "price": 330,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3354,7 +3354,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3430,7 +3430,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3467,7 +3467,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3504,7 +3504,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3541,7 +3541,7 @@
       "XXL"
     ],
     "estado": "Disponible",
-    "price": 120,
+    "price": 100,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3578,7 +3578,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3614,7 +3614,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3650,7 +3650,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3686,7 +3686,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 510,
+    "price": 500,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3723,7 +3723,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 510,
+    "price": 450,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3761,7 +3761,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 510,
+    "price": 450,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3800,7 +3800,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 310,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3838,7 +3838,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 510,
+    "price": 450,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3877,7 +3877,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3917,7 +3917,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 310,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3957,7 +3957,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 410,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -3996,7 +3996,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4035,7 +4035,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4072,7 +4072,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4109,7 +4109,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4146,7 +4146,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4183,7 +4183,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4220,7 +4220,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4257,7 +4257,7 @@
       "XXL"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 220,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4332,7 +4332,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4370,7 +4370,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4446,7 +4446,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4485,7 +4485,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4523,7 +4523,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4561,7 +4561,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4638,7 +4638,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4677,7 +4677,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4716,7 +4716,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4794,7 +4794,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4833,7 +4833,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4872,7 +4872,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4911,7 +4911,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 550,
+    "price": 650,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4953,7 +4953,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -4994,7 +4994,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 550,
+    "price": 350,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5035,7 +5035,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5073,7 +5073,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 150,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5099,44 +5099,6 @@
     "slug": "Vestido-3/4-negro-de-tela-sastre"
   },
   {
-    "id": 200,
-    "name": "Vestido verde agua largo corte sirena strapless",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido verde agua largo corte sirena strapless, corte tipo ursula, con push uo y cierre",
-    "color": "Verde",
-    "tono": "Agua",
-    "tipo_tela": "Licra",
-    "tallas": [
-      "XL"
-    ],
-    "estado": "Disponible",
-    "price": 280,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "verde agua",
-      "verdes",
-      "verde",
-      "push up",
-      "largo",
-      "strapless",
-      "sin abertura"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260713_204101.png",
-      "https://cdn.dizi-store.com/IMG_20260713_204221.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-verde-agua-largo-corte-sirena-strapless"
-  },
-  {
     "id": 201,
     "name": "Vestido corto cafe de lentejeulas con espalda abierta",
     "category": "vestidos",
@@ -5149,7 +5111,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5186,7 +5148,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 320,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5226,7 +5188,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 220,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5267,7 +5229,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5308,7 +5270,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 220,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5336,45 +5298,6 @@
     "slug": "Vestido-semi-largo-corte-A-con-perlas-y-lentejuelas"
   },
   {
-    "id": 207,
-    "name": "Vestido largo guindo corte sirena asimetrico sin abertura",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo guindo corte sirena asimetrico sin abertura",
-    "color": "Guindo",
-    "tono": "Guindo",
-    "tipo_tela": "Licra",
-    "tallas": [
-      "XS"
-    ],
-    "estado": "Disponible",
-    "price": 290,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "guindo",
-      "guindos",
-      "asimetrico",
-      "sin abertura",
-      "sirena",
-      "sirenas",
-      "licra",
-      "rojo vino"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260918_154610.png",
-      "https://cdn.dizi-store.com/IMG_20260918_154659.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Cierre"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-guindo-corte-sirena-asimetrico-sin-abertura"
-  },
-  {
     "id": 208,
     "name": "Vestido largo verde oscuro asimetrico de gamuza",
     "category": "vestidos",
@@ -5387,7 +5310,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5469,7 +5392,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 450,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5508,7 +5431,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 300,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5548,7 +5471,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 380,
+    "price": 350,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5576,43 +5499,6 @@
     "slug": "Vestido-largo-verde-limon-con-perlas-y-mostazillas"
   },
   {
-    "id": 216,
-    "name": "Vestido corto color rosa salmon de lentejuelas con corset",
-    "category": "vestidos",
-    "largo_del_producto": "Corto",
-    "descripcion": "Vestido corto color rosa salmon de lentejuelas con corset",
-    "color": "Rosa",
-    "tono": "Salmón",
-    "tipo_tela": "Lentejuela",
-    "tallas": [
-      "S"
-    ],
-    "estado": "Disponible",
-    "price": 280,
-    "currency": "BOB",
-    "tags": [
-      "fiesta",
-      "noche",
-      "rosa",
-      "rosado",
-      "rosados",
-      "corto",
-      "cortos",
-      "corset",
-      "push up"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/IMG_20260728_222204.png"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Corset"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Recto",
-    "slug": "Vestido-corto-color-rosa-salmon-de-lentejuelas-con-corset"
-  },
-  {
     "id": 217,
     "name": "Vestido corto rojo de lentejuelas y mostazillas con corset",
     "category": "vestidos",
@@ -5625,7 +5511,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5663,7 +5549,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5701,7 +5587,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5779,7 +5665,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5819,7 +5705,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5858,7 +5744,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5936,7 +5822,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -5975,7 +5861,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6053,7 +5939,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6132,7 +6018,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 210,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6170,7 +6056,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 370,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6211,7 +6097,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6251,7 +6137,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 300,
+    "price": 330,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6331,7 +6217,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6369,7 +6255,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 210,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6407,7 +6293,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6446,7 +6332,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6485,7 +6371,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6524,7 +6410,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6562,7 +6448,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 400,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -6600,7 +6486,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 500,
+    "price": 650,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6643,7 +6529,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 400,
+    "price": 220,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -6683,7 +6569,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 500,
+    "price": 650,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6726,7 +6612,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -6893,7 +6779,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -6932,7 +6818,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7012,7 +6898,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 300,
+    "price": 350,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7052,7 +6938,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7090,7 +6976,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7129,7 +7015,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7166,7 +7052,7 @@
       "1XL"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7202,7 +7088,7 @@
       "2XL"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7239,7 +7125,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 240,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7276,7 +7162,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 240,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7315,7 +7201,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 240,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7354,7 +7240,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7428,7 +7314,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7465,7 +7351,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -7502,7 +7388,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7545,7 +7431,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7584,7 +7470,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7623,7 +7509,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7662,7 +7548,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7701,7 +7587,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 180,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7740,7 +7626,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 130,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7819,7 +7705,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7857,7 +7743,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 350,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7895,7 +7781,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 190,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7935,7 +7821,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 220,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -7974,7 +7860,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8012,7 +7898,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8050,7 +7936,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8087,7 +7973,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 330,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8112,43 +7998,6 @@
     "slug": "Vestido-largo-corte-en-A-sin-abertura-con-lentejuela-plateada-y-azul-con-cierre"
   },
   {
-    "id": 289,
-    "name": "Vestido largo corte recto dorado champange con moño y lentejuela con abertura",
-    "category": "vestidos",
-    "largo_del_producto": "Largo",
-    "descripcion": "Vestido largo corte recto dorado champange con moño y lentejuela con abertura",
-    "color": "Negro",
-    "tono": "Negro",
-    "tipo_tela": "Lentejuela",
-    "tallas": [
-      "M"
-    ],
-    "estado": "Disponible",
-    "price": 230,
-    "currency": "BOB",
-    "tags": [
-      "noche",
-      "gala",
-      "lentejela",
-      "dorado",
-      "lentejuelas",
-      "beige",
-      "corset",
-      "abertura"
-    ],
-    "image": [
-      "https://cdn.dizi-store.com/7190b016-060d-492b-82e6-02dd24c3a0bd.jpg",
-      "https://cdn.dizi-store.com/d2a253b4-260f-43b7-9ff7-be4354f738d7.jpg"
-    ],
-    "stock": 1,
-    "materiales": [
-      "Corset"
-    ],
-    "mangas": "Sin mangas",
-    "corte": "Sirena",
-    "slug": "Vestido-largo-corte-recto-dorado-champange-con-moño-y-lentejuela-con-abertura"
-  },
-  {
     "id": 290,
     "name": "Vestido largo corte sirena con abertura con mangas de gaza y piedras",
     "category": "vestidos",
@@ -8161,7 +8010,7 @@
       "XL"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8197,7 +8046,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8234,7 +8083,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8358,7 +8207,7 @@
       "tiras regulables"
     ],
     "image": [
-      "https://cdn.dizi-store.com/IMG_20261213_221936.png",
+      "https://cdn.dizi-store.com/0c6e6e7b-8fce-44de-b2a3-24d85e51036a.jpg",
       "https://cdn.dizi-store.com/IMG_20261213_221936.png"
     ],
     "stock": 1,
@@ -8382,7 +8231,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 300,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8420,7 +8269,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8458,7 +8307,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8496,7 +8345,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8532,7 +8381,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "fiesta",
@@ -8570,7 +8419,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 260,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8607,7 +8456,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 200,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8644,7 +8493,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 260,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8681,7 +8530,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 285,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8754,7 +8603,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8828,7 +8677,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8864,7 +8713,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8900,7 +8749,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8936,7 +8785,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 300,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -8973,7 +8822,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 290,
+    "price": 280,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9010,7 +8859,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 280,
+    "price": 270,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9046,7 +8895,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9118,7 +8967,7 @@
       "L"
     ],
     "estado": "Disponible",
-    "price": 320,
+    "price": 330,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9154,7 +9003,7 @@
       "M"
     ],
     "estado": "Disponible",
-    "price": 250,
+    "price": 230,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9225,7 +9074,7 @@
       "S"
     ],
     "estado": "Disponible",
-    "price": 270,
+    "price": 250,
     "currency": "BOB",
     "tags": [
       "noche",
@@ -9261,7 +9110,7 @@
       "XS"
     ],
     "estado": "Disponible",
-    "price": 230,
+    "price": 290,
     "currency": "BOB",
     "tags": [
       "noche",
